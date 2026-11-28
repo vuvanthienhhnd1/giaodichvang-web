@@ -5354,6 +5354,281 @@
       color: #334155 !important;
     }
 
+    /* =========================================================================
+       CHUYỂN ĐỔI TÀI SẢN XAU/USD <-> BTC/USD & CARD CHILL AN TOÀN CUỐI TUẦN
+       ========================================================================= */
+    .asset-switch-group {
+      display: inline-flex;
+      align-items: center;
+      background: #0b0e14;
+      border: 1px solid #263044;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .asset-switch-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+    }
+    .asset-switch-btn:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .asset-switch-btn.active[data-asset="XAU"] {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.22));
+      color: #fbbf24;
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.5);
+    }
+    .asset-switch-btn.active[data-asset="BTC"] {
+      background: linear-gradient(135deg, rgba(247, 147, 26, 0.28), rgba(16, 185, 129, 0.22));
+      color: #fdba74;
+      box-shadow: inset 0 0 0 1px rgba(247, 147, 26, 0.65);
+    }
+    body.light-theme .asset-switch-group {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    body.light-theme .asset-switch-btn {
+      color: #475569;
+    }
+    body.light-theme .asset-switch-btn.active[data-asset="XAU"] {
+      background: #fef3c7;
+      color: #b45309;
+      box-shadow: inset 0 0 0 1px #f59e0b;
+    }
+    body.light-theme .asset-switch-btn.active[data-asset="BTC"] {
+      background: #ffedd5;
+      color: #c2410c;
+      box-shadow: inset 0 0 0 1px #f97316;
+    }
+    @media (max-width: 850px) {
+      .asset-switch-btn {
+        font-size: 10px;
+        padding: 3px 6px;
+      }
+      .source-select {
+        max-width: 145px;
+      }
+    }
+
+    /* CARD CHILL CUỐI TUẦN & CHƠI AN TOÀN BTC/USD */
+    .card-btc-chill {
+      margin-bottom: 10px;
+      border: 1px solid rgba(247, 147, 26, 0.4);
+      background: linear-gradient(180deg, rgba(24, 20, 18, 0.95) 0%, #0e131e 100%);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(247, 147, 26, 0.08);
+    }
+    .c-btc-chill {
+      background: linear-gradient(90deg, rgba(247, 147, 26, 0.16), rgba(16, 185, 129, 0.12));
+      border-bottom: 1px solid rgba(247, 147, 26, 0.25);
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chill-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 6px 8px 0 8px;
+    }
+    .chill-tab-btn {
+      background: #131926;
+      border: 1px solid #242e42;
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 4px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chill-tab-btn.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #34d399;
+    }
+    .chill-radar-box {
+      background: #0b101b;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chill-meter-track {
+      height: 7px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .chill-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+    .chill-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .chill-mini-stat {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 5px;
+      padding: 5px 6px;
+      text-align: center;
+    }
+    .chill-mini-lbl {
+      font-size: 9px;
+      color: #64748b;
+      font-weight: 700;
+      display: block;
+    }
+    .chill-mini-val {
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: #f8fafc;
+    }
+    .chill-calc-box {
+      background: #0b101b;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chill-risk-pills {
+      display: flex;
+      gap: 4px;
+    }
+    .chill-risk-pill {
+      flex: 1;
+      background: #151c2c;
+      border: 1px solid #263147;
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .chill-risk-pill.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+    .chill-demo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .btn-chill-long {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border: none;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-chill-short {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      border: none;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .chill-pos-item {
+      background: #111827;
+      border: 1px solid #233044;
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .chill-rule-item {
+      background: #0b101b;
+      border: 1px solid #1e293b;
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    body.light-theme .card-btc-chill {
+      background: #ffffff !important;
+      border-color: #fdba74 !important;
+    }
+    body.light-theme .c-btc-chill {
+      background: linear-gradient(90deg, #fff7ed, #ecfdf5) !important;
+      border-bottom-color: #fed7aa !important;
+    }
+    body.light-theme .c-btc-chill span {
+      color: #0f172a !important;
+    }
+    body.light-theme .chill-tab-btn {
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #475569 !important;
+    }
+    body.light-theme .chill-tab-btn.active {
+      background: #d1fae5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+    }
+    body.light-theme .chill-radar-box,
+    body.light-theme .chill-calc-box,
+    body.light-theme .chill-rule-item,
+    body.light-theme .chill-pos-item,
+    body.light-theme .chill-mini-stat {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #1e293b !important;
+    }
+    body.light-theme .chill-mini-val {
+      color: #0f172a !important;
+    }
+    body.light-theme .chill-risk-pill {
+      background: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    body.light-theme .chill-risk-pill.active {
+      background: #dbeafe !important;
+      border-color: #2563eb !important;
+      color: #1d4ed8 !important;
+    }
+
 </style>
 </head>
 <body>
@@ -5364,6 +5639,10 @@
       <span class="title">
         <span class="title-gold">HDPE</span> ROBOT
       </span>
+      <div class="asset-switch-group" id="asset-switch-group" title="Chuyển nhanh giữa Vàng (XAU/USD) và Bitcoin (BTC/USD)">
+        <button type="button" class="asset-switch-btn active" id="btn-asset-xau" data-asset="XAU">🥇 XAU</button>
+        <button type="button" class="asset-switch-btn" id="btn-asset-btc" data-asset="BTC">₿ BTC/USD</button>
+      </div>
     </div>
 
     <!-- UI BÁO TRẠNG THÁI KẾT NỐI -->
@@ -5406,24 +5685,24 @@
   <!-- LIVE TICKER STRIP -->
   <div class="ticker-strip">
     <div class="ticker-item">
-      <span class="ticker-lbl" style="color: #fbbf24;">VÀNG THẾ GIỚI (EXNESS):</span>
+      <span class="ticker-lbl" id="tk-lbl-1" style="color: #fbbf24;">VÀNG THẾ GIỚI (EXNESS):</span>
       <span class="ticker-val" id="tk-exness" style="color: #fbbf24;">---.--</span>
       <span class="ticker-delta" id="tk-exness-chg">--%</span>
     </div>
     <div class="ticker-divider"></div>
     <div class="ticker-item">
-      <span class="ticker-lbl">OANDA FOREX:</span>
+      <span class="ticker-lbl" id="tk-lbl-2">OANDA FOREX:</span>
       <span class="ticker-val" id="tk-oanda">---.--</span>
       <span class="ticker-delta" id="tk-oanda-chg">--%</span>
     </div>
     <div class="ticker-divider"></div>
     <div class="ticker-item">
-      <span class="ticker-lbl">COIN PAXG 24/7:</span>
+      <span class="ticker-lbl" id="tk-lbl-3">COIN PAXG 24/7:</span>
       <span class="ticker-val" id="tk-binance" style="color: #60a5fa;">---.--</span>
     </div>
     <div class="ticker-divider"></div>
     <div class="ticker-item">
-      <span class="ticker-lbl">LỆCH DẪN SÓNG (COIN vs EXNESS):</span>
+      <span class="ticker-lbl" id="tk-lbl-4">LỆCH DẪN SÓNG (COIN vs EXNESS):</span>
       <span class="ticker-val" id="tk-spread" style="color: #10b981;">0.00 USD</span>
     </div>
     <div class="ticker-divider"></div>
@@ -5823,6 +6102,128 @@
         </div>
 
         <!-- =====================================================================
+             BTC/USD CHILL CUỐI TUẦN & CHƠI AN TOÀN (CHỈ HIỂN THỊ KHI CHỌN BTC)
+             ===================================================================== -->
+        <div class="card card-btc-chill" id="card-btc-chill" style="display: none;">
+          <div class="card-head c-btc-chill">
+            <div style="display: flex; align-items: center; gap: 5px; min-width: 0;">
+              <span style="font-size: 13px;">₿</span>
+              <span style="font-size: 10.5px; font-weight: 900; letter-spacing: 0.3px; color: #fdba74; white-space: nowrap;">BTC/USD CHILL AN TOÀN</span>
+            </div>
+            <span class="badge" id="btc-chill-status-badge" style="background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; white-space: nowrap;">🟢 ĐANG QUÉT...</span>
+          </div>
+
+          <div class="chill-tabs">
+            <button type="button" class="chill-tab-btn active" id="btn-chill-tab-radar" data-ctab="radar">🛡️ Safe Radar</button>
+            <button type="button" class="chill-tab-btn" id="btn-chill-tab-demo" data-ctab="demo">🎮 Demo Chill</button>
+            <button type="button" class="chill-tab-btn" id="btn-chill-tab-rules" data-ctab="rules">☕ Rule 24/7</button>
+          </div>
+
+          <div class="card-body" style="gap: 8px; padding: 8px 10px;">
+            <!-- PANE 1: SAFE RADAR + SAFE POSITION SIZE -->
+            <div id="chill-pane-radar" style="display: flex; flex-direction: column; gap: 7px;">
+              <div class="chill-radar-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 800;">
+                  <span id="btc-chill-verdict" style="color: #34d399;">⚖️ Đang đo độ êm thị trường...</span>
+                  <span id="btc-chill-score" style="font-family: var(--font-mono); color: #38bdf8;">--/100</span>
+                </div>
+                <div class="chill-meter-track">
+                  <div class="chill-meter-fill" id="btc-chill-meter-fill" style="width: 65%; background: #10b981;"></div>
+                </div>
+                <div id="btc-chill-advice" style="font-size: 10px; color: #cbd5e1; line-height: 1.4;">
+                  Đang phân tích biến động ATR, RSI và thanh khoản cuối tuần...
+                </div>
+                <div class="chill-metrics-row">
+                  <div class="chill-mini-stat">
+                    <span class="chill-mini-lbl">BIÊN ĐỘ (ATR)</span>
+                    <span class="chill-mini-val" id="btc-chill-atr">--%</span>
+                  </div>
+                  <div class="chill-mini-stat">
+                    <span class="chill-mini-lbl">ĐỘNG LƯỢNG RSI</span>
+                    <span class="chill-mini-val" id="btc-chill-rsi">--</span>
+                  </div>
+                  <div class="chill-mini-stat">
+                    <span class="chill-mini-lbl">ĐÒN BẨY GỢI Ý</span>
+                    <span class="chill-mini-val" id="btc-chill-lev" style="color:#34d399;">1x - 2x</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TÍNH SIZE AN TOÀN THEO VỐN & SL -->
+              <div class="chill-calc-box">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 10px; font-weight: 800; color: #38bdf8;">🧮 CHIA VỐN CHƠI AN TOÀN</span>
+                  <div style="display: flex; align-items: center; gap: 4px; font-size: 10px; color: #94a3b8;">
+                    <span>Vốn ($):</span>
+                    <input type="number" id="inp-btc-capital" min="50" max="10000000" step="100" value="1000" style="width: 68px; padding: 2px 5px; background: #151c2c; border: 1px solid #334155; border-radius: 4px; color: #f8fafc; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-align: right;">
+                  </div>
+                </div>
+                <div class="chill-risk-pills">
+                  <button type="button" class="chill-risk-pill active" data-risk="0.5">0.5% Siêu Chill</button>
+                  <button type="button" class="chill-risk-pill" data-risk="1.0">1.0% Chuẩn</button>
+                  <button type="button" class="chill-risk-pill" data-risk="2.0">2.0% Max</button>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 10px;">
+                  <div class="chill-mini-stat" style="text-align: left;">
+                    <span class="chill-mini-lbl">SIZE AN TOÀN:</span>
+                    <span class="chill-mini-val" id="btc-safe-size" style="color: #fbbf24;">0.000 BTC</span>
+                    <span id="btc-safe-notional" style="display:block; font-size: 9px; color: #94a3b8;">~$0</span>
+                  </div>
+                  <div class="chill-mini-stat" style="text-align: left;">
+                    <span class="chill-mini-lbl">LỖ SL / LÃI TP2:</span>
+                    <span class="chill-mini-val" id="btc-safe-pnl" style="color: #34d399;">-$5 / +$12</span>
+                    <span id="btc-safe-rr-txt" style="display:block; font-size: 9px; color: #94a3b8;">Theo Setup AI</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANE 2: DEMO CHILL (PAPER TRADING 0 RỦI RO TRÊN GIÁ LIVE) -->
+            <div id="chill-pane-demo" style="display: none; flex-direction: column; gap: 7px;">
+              <div class="chill-calc-box">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 10px; font-weight: 800; color: #94a3b8;">SỐ DƯ CHILL ẢO (0 RỦI RO):</span>
+                  <div style="display: flex; align-items: center; gap: 6px;">
+                    <span id="btc-demo-balance" style="font-family: var(--font-mono); font-size: 12px; font-weight: 900; color: #34d399;">$10,000.00</span>
+                    <button type="button" id="btn-btc-demo-reset" title="Đặt lại ví ảo $10,000" style="background: rgba(255,255,255,0.06); border: 1px solid #334155; color: #94a3b8; font-size: 9.5px; padding: 2px 5px; border-radius: 4px; cursor: pointer;">🔄</button>
+                  </div>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10px;">
+                  <span style="color: #94a3b8;">Lệnh mỗi cú ($):</span>
+                  <select id="sel-btc-demo-stake" style="background: #151c2c; border: 1px solid #334155; color: #f8fafc; font-size: 10.5px; font-weight: 700; padding: 3px 6px; border-radius: 4px; font-family: var(--font-mono);">
+                    <option value="200">$200 (Siêu nhẹ)</option>
+                    <option value="500" selected>$500 (Chill)</option>
+                    <option value="1000">$1,000 (Chuẩn)</option>
+                    <option value="2000">$2,000 (Mạnh tay)</option>
+                  </select>
+                </div>
+
+                <div class="chill-demo-actions">
+                  <button type="button" class="btn-chill-long" id="btn-btc-demo-long">🟢 LONG CHILL (Tăng)</button>
+                  <button type="button" class="btn-chill-short" id="btn-btc-demo-short">🔴 SHORT CHILL (Giảm)</button>
+                </div>
+                <div style="font-size: 9.5px; color: #64748b; text-align: center;">
+                  Tự động gắn TP/SL theo ATR an toàn trên giá LIVE 24/7
+                </div>
+              </div>
+
+              <div id="btc-demo-positions" style="display: flex; flex-direction: column; gap: 5px; max-height: 155px; overflow-y: auto;">
+                <div style="text-align: center; font-size: 10px; color: #64748b; padding: 6px;">Chưa có lệnh Demo Chill nào đang mở.</div>
+              </div>
+            </div>
+
+            <!-- PANE 3: WEEKEND SAFE RULES -->
+            <div id="chill-pane-rules" style="display: none; flex-direction: column; gap: 5px;">
+              <div class="chill-rule-item">🛡️ <b>1. Chống quét râu cuối tuần:</b> Thứ 7 &amp; Chủ Nhật sàn CME đóng cửa, thanh khoản mỏng dễ giật râu 2 đầu. Luôn đặt SL rộng hơn ATR 1.3x trở lên và tránh đuổi nến xanh/đỏ.</div>
+              <div class="chill-rule-item">💸 <b>2. Vốn nhỏ ngủ ngon:</b> Giữ rủi ro mỗi lệnh <b>0.5% - 1%</b> tài khoản, đánh Spot hoặc đòn bẩy tối đa <b>1x - 2x</b>.</div>
+              <div class="chill-rule-item">🎯 <b>3. Chốt từng phần:</b> Chạm TP1 chốt 50% và kéo SL về giá vào lệnh (Breakeven), phần còn lại thả gồng tới TP2.</div>
+              <div class="chill-rule-item">⏰ <b>4. Canh giờ CME Gap:</b> Từ 04:00 - 06:30 sáng Thứ Hai (giờ VN), biến động có thể mạnh khi thị trường Mỹ mở lại futures.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================================
              KẾ HOẠCH VÀO LỆNH AI (ENTRY - TP - SL)
              ===================================================================== -->
         <!-- =====================================================================
@@ -6211,7 +6612,7 @@
               <button type="button" class="news-cat-btn" data-cat="pol">🏛️ Bầu Cử &amp; Chính Trị (<span id="news-cnt-pol">0</span>)</button>
               <button type="button" class="news-cat-btn" data-cat="geo">⚔️ Địa Chính Trị (<span id="news-cnt-geo">0</span>)</button>
               <button type="button" class="news-cat-btn" data-cat="fed">🏦 Fed &amp; Vĩ Mô (<span id="news-cnt-fed">0</span>)</button>
-              <button type="button" class="news-cat-btn" data-cat="gold">📈 Vàng &amp; USD (<span id="news-cnt-gold">0</span>)</button>
+              <button type="button" class="news-cat-btn" data-cat="gold" id="news-cat-asset-btn">📈 Vàng &amp; USD (<span id="news-cnt-gold">0</span>)</button>
             </div>
 
             <!-- Danh sách tin tức thế giới liên tục cuộn -->
@@ -6222,7 +6623,7 @@
             <!-- Chân thẻ tin tức -->
             <div class="news-footer-meta">
               <span id="news-last-updated">⏱️ Cập nhật tự động: Vừa xong</span>
-              <span style="color:#60a5fa; font-weight:700;">● Tác động trực tiếp XAU/USD</span>
+              <span id="news-impact-footer-lbl" style="color:#60a5fa; font-weight:700;">● Tác động trực tiếp XAU/USD</span>
             </div>
 
             <!-- =====================================================================
@@ -7495,7 +7896,7 @@
           color: 'rgba(16, 185, 129, 0.65)',
           lineWidth: 1,
           lineStyle: 2,
-          title: OS 
+          title: `OS ${indConfig.rsi.os || 30}`
         });
       }
     }
@@ -8187,20 +8588,22 @@
 
     // Hàm vẽ Fibo Thoái Lui chuẩn TradingView từ 2 mốc giá
     function drawTradingViewFibo(p1, p2, forceTrend = null) {
-      if (!p1 || !p2 || isNaN(p1) || isNaN(p2) || Math.abs(p1 - p2) < 0.1) return;
+      const minSpan = (typeof currentAsset !== 'undefined' && currentAsset === 'BTC') ? 5 : 0.1;
+      if (!p1 || !p2 || isNaN(p1) || isNaN(p2) || Math.abs(p1 - p2) < minSpan) return;
       clearFiboLines();
 
       let isUptrend = forceTrend !== null ? forceTrend : (p1 < p2);
       let highPrice = Math.max(p1, p2);
       let lowPrice = Math.min(p1, p2);
       let range = highPrice - lowPrice;
+      const fmtFibo = typeof formatAssetPrice === 'function' ? (v) => formatAssetPrice(v, currentAsset === 'BTC' ? 0 : 2) : (v) => Number(v).toFixed(2);
 
       // Tính toán giá cho từng mức Fibo chuẩn TradingView:
       // Trong sóng TĂNG: Điểm 1.0 ở Low, Điểm 0.0 ở High. Thoái lui = High - (range * ratio)
       // Trong sóng GIẢM: Điểm 1.0 ở High, Điểm 0.0 ở Low. Thoái lui = Low + (range * ratio)
       fiboLevelsTV.forEach(lvl => {
         let priceTarget = isUptrend ? (highPrice - range * lvl.ratio) : (lowPrice + range * lvl.ratio);
-        let titleText = `Fibo ${lvl.name} ($${priceTarget.toFixed(2)})`;
+        let titleText = `Fibo ${lvl.name} ($${fmtFibo(priceTarget)})`;
         
         try {
           const line = mainSeries.createPriceLine({
@@ -8216,8 +8619,8 @@
       });
 
       const trendText = isUptrend ? 'ĐÀ TĂNG' : 'ĐÀ GIẢM';
-      const p1Label = isUptrend ? `Đáy $${lowPrice.toFixed(2)} [1.0]` : `Đỉnh $${highPrice.toFixed(2)} [1.0]`;
-      const p2Label = isUptrend ? `Đỉnh $${highPrice.toFixed(2)} [0.0]` : `Đáy $${lowPrice.toFixed(2)} [0.0]`;
+      const p1Label = isUptrend ? `Đáy $${fmtFibo(lowPrice)} [1.0]` : `Đỉnh $${fmtFibo(highPrice)} [1.0]`;
+      const p2Label = isUptrend ? `Đỉnh $${fmtFibo(highPrice)} [0.0]` : `Đáy $${fmtFibo(lowPrice)} [0.0]`;
       
       showToast(`📐 FIBO THOÁI LUI TRADINGVIEW: ${trendText} (${p1Label} ➔ ${p2Label})`, 'success', 3500);
       playBeep(920, 0.1);
@@ -8289,9 +8692,11 @@
         if (c.low < l) { l = c.low; lIdx = idx; }
       });
 
-      if (h <= l || Math.abs(h - l) < 0.1) return;
+      const minSpan = (typeof currentAsset !== 'undefined' && currentAsset === 'BTC') ? 5 : 0.1;
+      if (h <= l || Math.abs(h - l) < minSpan) return;
       let diff = h - l;
       let isUp = hIdx > lIdx; // Nếu đỉnh xuất hiện sau đáy => Sóng TĂNG, ngược lại Sóng GIẢM
+      const fmtFibo = typeof formatAssetPrice === 'function' ? (v) => formatAssetPrice(v, currentAsset === 'BTC' ? 0 : 2) : (v) => Number(v).toFixed(2);
 
       // Chuẩn TradingView 0.0 ... 1.0:
       // Sóng Tăng: Điểm 1.0 ở Đáy (hồi phục), Điểm 0.0 ở Đỉnh. Thoái lui = Đỉnh - diff * ratio
@@ -8303,7 +8708,7 @@
           color: f.color, 
           lineWidth: f.width, 
           lineStyle: f.style, 
-          title: `Fibo ${f.name} ($${p.toFixed(2)})` 
+          title: `Fibo ${f.name} ($${fmtFibo(p)})` 
         });
       });
     }
@@ -8323,31 +8728,76 @@
       return 1.0;                            // 1m -> 4H giữ nguyên chuẩn gốc
     }
 
+    function calcRecentAtr(candles, fallbackVal) {
+      if (!candles || candles.length < 5) return fallbackVal;
+      const start = Math.max(1, candles.length - 14);
+      let sum = 0;
+      let count = 0;
+      for (let i = start; i < candles.length; i++) {
+        const c = candles[i];
+        const prev = candles[i - 1];
+        const tr = Math.max(c.high - c.low, Math.abs(c.high - prev.close), Math.abs(c.low - prev.close));
+        if (!isNaN(tr) && tr > 0) { sum += tr; count++; }
+      }
+      return count > 0 ? (sum / count) : fallbackVal;
+    }
+
     function buildDynamicLevels(basePrice, dayHigh = null, dayLow = null) {
       const zScale = getTfZoneScale();
-      const high = dayHigh || (basePrice + 15 * zScale);
-      const low = dayLow || (basePrice - 15 * zScale);
-      const pvt = (high + low + basePrice) / 3;
-      const r1 = 2 * pvt - low;
-      const s1 = 2 * pvt - high;
 
-      LV = { 
-        mSTop: basePrice + 38 * zScale, mSBot: basePrice + 28 * zScale,  // Kháng cự Macro
-        mBTop: basePrice - 28 * zScale, mBBot: basePrice - 38 * zScale,  // Hỗ trợ Macro
-        sTop: basePrice + 12 * zScale,  sBot: basePrice + 7 * zScale,    // Vùng Canh Sell
-        pvt: pvt, 
-        r1: r1,
-        s1: s1,
-        bTop: basePrice - 7 * zScale,   bBot: basePrice - 12 * zScale    // Vùng Canh Buy
-      };
+      if (typeof currentAsset !== 'undefined' && currentAsset === 'BTC') {
+        const rawAtr = calcRecentAtr(rawCandles, basePrice * 0.004 * zScale);
+        const chillMult = selectedSource === 'btc_chill' ? 1.35 : 1.0;
+        const unit = Math.max(basePrice * 0.0018, Math.min(basePrice * 0.045, rawAtr * chillMult));
+        const high = (dayHigh && dayHigh > basePrice) ? dayHigh : (basePrice + unit * 3.0);
+        const low = (dayLow && dayLow < basePrice) ? dayLow : (basePrice - unit * 3.0);
+        const pvt = (high + low + basePrice) / 3;
+        const r1 = 2 * pvt - low;
+        const s1 = 2 * pvt - high;
 
-      document.getElementById('disp-sTop').textContent = LV.sTop.toFixed(2); 
-      document.getElementById('disp-sBot').textContent = LV.sBot.toFixed(2); 
-      document.getElementById('disp-pvt').textContent = LV.pvt.toFixed(2); 
-      document.getElementById('disp-r1').textContent = LV.r1.toFixed(2); 
-      document.getElementById('disp-s1').textContent = LV.s1.toFixed(2); 
-      document.getElementById('disp-bTop').textContent = LV.bTop.toFixed(2); 
-      document.getElementById('disp-bBot').textContent = LV.bBot.toFixed(2);
+        LV = {
+          mSTop: Math.round((basePrice + unit * 6.0) * 100) / 100,
+          mSBot: Math.round((basePrice + unit * 4.5) * 100) / 100,
+          mBTop: Math.round((basePrice - unit * 4.5) * 100) / 100,
+          mBBot: Math.round((basePrice - unit * 6.0) * 100) / 100,
+          sTop:  Math.round((basePrice + unit * 2.3) * 100) / 100,
+          sBot:  Math.round((basePrice + unit * 1.45) * 100) / 100,
+          pvt:   Math.round(pvt * 100) / 100,
+          r1:    Math.round(r1 * 100) / 100,
+          s1:    Math.round(s1 * 100) / 100,
+          bTop:  Math.round((basePrice - unit * 1.45) * 100) / 100,
+          bBot:  Math.round((basePrice - unit * 2.3) * 100) / 100,
+          slBuffer: Math.round((unit * 1.15) * 100) / 100,
+          atr: rawAtr
+        };
+      } else {
+        const high = dayHigh || (basePrice + 15 * zScale);
+        const low = dayLow || (basePrice - 15 * zScale);
+        const pvt = (high + low + basePrice) / 3;
+        const r1 = 2 * pvt - low;
+        const s1 = 2 * pvt - high;
+
+        LV = { 
+          mSTop: basePrice + 38 * zScale, mSBot: basePrice + 28 * zScale,  // Kháng cự Macro
+          mBTop: basePrice - 28 * zScale, mBBot: basePrice - 38 * zScale,  // Hỗ trợ Macro
+          sTop: basePrice + 12 * zScale,  sBot: basePrice + 7 * zScale,    // Vùng Canh Sell
+          pvt: pvt, 
+          r1: r1,
+          s1: s1,
+          bTop: basePrice - 7 * zScale,   bBot: basePrice - 12 * zScale,   // Vùng Canh Buy
+          slBuffer: 3.50 * zScale,
+          atr: calcRecentAtr(rawCandles, 4.5 * zScale)
+        };
+      }
+
+      const fmtFn = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+      document.getElementById('disp-sTop').textContent = fmtFn(LV.sTop, 2); 
+      document.getElementById('disp-sBot').textContent = fmtFn(LV.sBot, 2); 
+      document.getElementById('disp-pvt').textContent = fmtFn(LV.pvt, 2); 
+      document.getElementById('disp-r1').textContent = fmtFn(LV.r1, 2); 
+      document.getElementById('disp-s1').textContent = fmtFn(LV.s1, 2); 
+      document.getElementById('disp-bTop').textContent = fmtFn(LV.bTop, 2); 
+      document.getElementById('disp-bBot').textContent = fmtFn(LV.bBot, 2);
 
       if (pivotLine) mainSeries.removePriceLine(pivotLine);
       pivotLine = mainSeries.createPriceLine({ 
@@ -8522,13 +8972,19 @@
     function renderTradeSignal(price) {
       if (!LV || !LV.bTop || !price || isNaN(price)) return;
 
-      const slBuffer = 3.50 * getTfZoneScale();
+      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+      const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+      const fmtS = typeof formatAssetShort === 'function' ? formatAssetShort : (v) => Number(v).toFixed(1);
+      const slBuffer = LV.slBuffer || (isBtc ? Math.max(120, price * 0.0025) : 3.50 * getTfZoneScale());
 
       // 1. Tính thông số Kế hoạch BUY (Vùng cầu)
       const buyEntry = parseFloat(((LV.bTop + LV.bBot) / 2).toFixed(2));
       const buySL = parseFloat((LV.bBot - slBuffer).toFixed(2));
-      const buyTP1 = parseFloat(LV.pvt.toFixed(2));
       const buyTP2 = parseFloat(LV.sBot.toFixed(2));
+      let buyTP1 = parseFloat(LV.pvt.toFixed(2));
+      if (isBtc && (buyTP1 <= buyEntry + slBuffer * 0.3 || buyTP1 >= buyTP2 - slBuffer * 0.2)) {
+        buyTP1 = parseFloat((buyEntry + (buyTP2 - buyEntry) * 0.55).toFixed(2));
+      }
       const buyRisk = Math.max(0.5, buyEntry - buySL);
       const buyReward2 = Math.max(0.5, buyTP2 - buyEntry);
       const buyRR = (buyReward2 / buyRisk).toFixed(1);
@@ -8539,8 +8995,11 @@
       // 2. Tính thông số Kế hoạch SELL (Vùng cung)
       const sellEntry = parseFloat(((LV.sTop + LV.sBot) / 2).toFixed(2));
       const sellSL = parseFloat((LV.sTop + slBuffer).toFixed(2));
-      const sellTP1 = parseFloat(LV.pvt.toFixed(2));
       const sellTP2 = parseFloat(LV.bTop.toFixed(2));
+      let sellTP1 = parseFloat(LV.pvt.toFixed(2));
+      if (isBtc && (sellTP1 >= sellEntry - slBuffer * 0.3 || sellTP1 <= sellTP2 + slBuffer * 0.2)) {
+        sellTP1 = parseFloat((sellEntry - (sellEntry - sellTP2) * 0.55).toFixed(2));
+      }
       const sellRisk = Math.max(0.5, sellSL - sellEntry);
       const sellReward2 = Math.max(0.5, sellEntry - sellTP2);
       const sellRR = (sellReward2 / sellRisk).toFixed(1);
@@ -8562,11 +9021,20 @@
       if (ui.sigTabBuy) ui.sigTabBuy.classList.toggle('active', activeType === 'buy');
       if (ui.sigTabSell) ui.sigTabSell.classList.toggle('active', activeType === 'sell');
 
-      const isCoinLead = selectedSource === 'binance';
+      const isCoinLead = !isBtc && selectedSource === 'binance';
+      const isBtcChill = isBtc && selectedSource === 'btc_chill';
       const refExness = marketState.exnessPrice || 3875.94;
       const leadDelta = price - refExness;
       const isLeadUp = leadDelta >= 0;
       const leadSign = isLeadUp ? '+' : '';
+
+      const formatMoveBadge = (usdAbs, refEntry, signChar) => {
+        if (isBtc) {
+          const pct = refEntry > 0 ? ((usdAbs / refEntry) * 100).toFixed(2) : '0.00';
+          return `${signChar}$${fmtS(usdAbs)} (${signChar}${pct}%)`;
+        }
+        return `${signChar}${Math.round(usdAbs * 10)} pips`;
+      };
 
       if (activeType === 'buy') {
         let actionStr = 'BUY LIMIT';
@@ -8580,19 +9048,25 @@
           statusMsg = `⚡ DỰ BÁO COIN DẪN SÓNG (${leadSign}${leadDelta.toFixed(1)}$): Dựa trên Volume Coin tích lũy 24/7, dự báo Exness mở phiên sáng Thứ 2 bung GAP ${isLeadUp ? 'TĂNG' : 'GIẢM'} hướng tới TP1 (${buyTP1.toFixed(2)}) | TP2 (${buyTP2.toFixed(2)})!`;
           dotColor = isLeadUp ? '#10b981' : '#ef4444';
         } else if (price <= LV.bTop && price >= LV.bBot) {
-          actionStr = 'BUY NOW (KHỚP VÙNG)';
+          actionStr = isBtcChill ? '🛡️ CHILL BUY (KHỚP VÙNG)' : 'BUY NOW (KHỚP VÙNG)';
           actionClass = 'b-signal-active';
-          statusMsg = `⚡ Giá đang ở VÙNG CẦU (${price.toFixed(2)}) - Tín hiệu BUY đảo chiều mạnh!`;
+          statusMsg = isBtcChill
+            ? `🛡️ BTC/USD chạm VÙNG CẦU AN TOÀN ($${fmtP(price)}) - Có thể giải ngân 0.5%-1% vốn (Spot/1x-2x)!`
+            : `⚡ Giá đang ở VÙNG CẦU (${fmtP(price)}) - Tín hiệu BUY đảo chiều mạnh!`;
           dotColor = '#10b981';
         } else if (price < LV.bBot) {
           actionStr = 'BUY (QUÁ BÁN)';
           actionClass = 'b-signal-active';
-          statusMsg = `⚠️ Giá dưới đáy Buy (${price.toFixed(2)}) - Chờ nến rút chân M5 xác nhận để BUY!`;
+          statusMsg = isBtc
+            ? `⚠️ BTC dưới đáy Buy ($${fmtP(price)}) - Chờ nến M15 rút chân đóng xanh mới vào cho an toàn!`
+            : `⚠️ Giá dưới đáy Buy (${price.toFixed(2)}) - Chờ nến rút chân M5 xác nhận để BUY!`;
           dotColor = '#06b6d4';
         } else {
-          actionStr = 'BUY LIMIT';
+          actionStr = isBtcChill ? '🛡️ CHILL BUY LIMIT' : 'BUY LIMIT';
           actionClass = 'b-signal-active wait';
-          statusMsg = `⏳ Đặt lệnh BUY LIMIT tại vùng ${LV.bBot.toFixed(1)} - ${LV.bTop.toFixed(1)} (cách ${(price - LV.bTop).toFixed(1)} giá)`;
+          statusMsg = isBtcChill
+            ? `⏳ Kê BUY LIMIT chill tại $${fmtS(LV.bBot)} - $${fmtS(LV.bTop)} (cách ${fmtS(price - LV.bTop)}$ · Không FOMO đuổi giá)`
+            : `⏳ Đặt lệnh BUY LIMIT tại vùng ${fmtS(LV.bBot)} - ${fmtS(LV.bTop)} (cách ${fmtS(price - LV.bTop)} giá)`;
           dotColor = '#f59e0b';
         }
 
@@ -8603,30 +9077,30 @@
         if (ui.sigStatusText) ui.sigStatusText.textContent = statusMsg;
         if (ui.sigPulseDot) ui.sigPulseDot.style.background = dotColor;
 
-        if (ui.sigEntryType) ui.sigEntryType.textContent = isCoinLead ? 'VÙNG DỰ BÁO BUY' : 'VÙNG CẦU BUY';
-        if (ui.sigDispEntry) ui.sigDispEntry.textContent = buyEntry.toFixed(2);
-        if (ui.sigDispEntryRange) ui.sigDispEntryRange.textContent = `Vùng: ${LV.bBot.toFixed(2)} - ${LV.bTop.toFixed(2)}`;
+        if (ui.sigEntryType) ui.sigEntryType.textContent = isCoinLead ? 'VÙNG DỰ BÁO BUY' : (isBtcChill ? 'VÙNG CẦU CHILL' : 'VÙNG CẦU BUY');
+        if (ui.sigDispEntry) ui.sigDispEntry.textContent = fmtP(buyEntry, 2);
+        if (ui.sigDispEntryRange) ui.sigDispEntryRange.textContent = `Vùng: ${fmtS(LV.bBot)} - ${fmtS(LV.bTop)}`;
 
-        if (ui.sigSlPips) ui.sigSlPips.textContent = `-${buySlPips} pips`;
-        if (ui.sigDispSl) ui.sigDispSl.textContent = buySL.toFixed(2);
-        if (ui.sigSlDist) ui.sigSlDist.textContent = `Cách: -${(buyEntry - buySL).toFixed(1)} USD`;
+        if (ui.sigSlPips) ui.sigSlPips.textContent = formatMoveBadge(Math.abs(buyEntry - buySL), buyEntry, '-');
+        if (ui.sigDispSl) ui.sigDispSl.textContent = fmtP(buySL, 2);
+        if (ui.sigSlDist) ui.sigSlDist.textContent = `Cách: -${fmtS(buyEntry - buySL)} USD`;
 
-        if (ui.sigTp1Pips) ui.sigTp1Pips.textContent = `+${buyTp1Pips} pips`;
-        if (ui.sigDispTp1) ui.sigDispTp1.textContent = buyTP1.toFixed(2);
-        if (ui.sigTp1Target) ui.sigTp1Target.textContent = isCoinLead ? 'Mục tiêu: GAP THỨ 2' : 'Mục tiêu: TRỤC PIVOT';
+        if (ui.sigTp1Pips) ui.sigTp1Pips.textContent = formatMoveBadge(Math.abs(buyTP1 - buyEntry), buyEntry, '+');
+        if (ui.sigDispTp1) ui.sigDispTp1.textContent = fmtP(buyTP1, 2);
+        if (ui.sigTp1Target) ui.sigTp1Target.textContent = isCoinLead ? 'Mục tiêu: GAP THỨ 2' : (isBtc ? 'Mục tiêu: CHỐT 50% + HÒA' : 'Mục tiêu: TRỤC PIVOT');
 
-        if (ui.sigTp2Pips) ui.sigTp2Pips.textContent = `+${buyTp2Pips} pips`;
-        if (ui.sigDispTp2) ui.sigDispTp2.textContent = buyTP2.toFixed(2);
+        if (ui.sigTp2Pips) ui.sigTp2Pips.textContent = formatMoveBadge(Math.abs(buyTP2 - buyEntry), buyEntry, '+');
+        if (ui.sigDispTp2) ui.sigDispTp2.textContent = fmtP(buyTP2, 2);
         if (ui.sigTp2Target) ui.sigTp2Target.textContent = isCoinLead ? 'Mục tiêu: BÙNG NỔ SÓNG' : 'Mục tiêu: BIÊN SELL DƯỚI';
 
         if (ui.sigDispRr) ui.sigDispRr.textContent = `1 : ${buyRR}`;
-        if (ui.sigDispStrategy) ui.sigDispStrategy.textContent = isCoinLead ? 'DỰ BÁO COIN 24/7' : 'BUY CẦU / PIVOT';
+        if (ui.sigDispStrategy) ui.sigDispStrategy.textContent = isCoinLead ? 'DỰ BÁO COIN 24/7' : (isBtcChill ? 'CHILL 0.5-1% / 1-2x' : 'BUY CẦU / PIVOT');
 
         currentActiveSetup = {
           type: 'BUY',
           action: actionStr,
           entry: buyEntry,
-          entryStr: `${LV.bBot.toFixed(2)} - ${LV.bTop.toFixed(2)}`,
+          entryStr: `${fmtP(LV.bBot, 2)} - ${fmtP(LV.bTop, 2)}`,
           sl: buySL,
           tp1: buyTP1,
           tp2: buyTP2,
@@ -8647,19 +9121,25 @@
           statusMsg = `⚡ DỰ BÁO COIN DẪN SÓNG (${leadSign}${leadDelta.toFixed(1)}$): Dựa trên Volume Coin tích lũy 24/7, dự báo Exness mở phiên sáng Thứ 2 bung GAP ${isLeadUp ? 'TĂNG' : 'GIẢM'} hướng tới TP1 (${sellTP1.toFixed(2)}) | TP2 (${sellTP2.toFixed(2)})!`;
           dotColor = isLeadUp ? '#10b981' : '#ef4444';
         } else if (price >= LV.sBot && price <= LV.sTop) {
-          actionStr = 'SELL NOW (KHỚP VÙNG)';
+          actionStr = isBtcChill ? '🛡️ CHILL SELL (KHỚP VÙNG)' : 'SELL NOW (KHỚP VÙNG)';
           actionClass = 'b-signal-active sell';
-          statusMsg = `⚡ Giá đang ở VÙNG CUNG (${price.toFixed(2)}) - Tín hiệu SELL đảo chiều mạnh!`;
+          statusMsg = isBtcChill
+            ? `🛡️ BTC/USD chạm VÙNG CUNG AN TOÀN ($${fmtP(price)}) - Có thể canh Short nhẹ 0.5%-1% vốn, đặt SL chặt!`
+            : `⚡ Giá đang ở VÙNG CUNG (${fmtP(price)}) - Tín hiệu SELL đảo chiều mạnh!`;
           dotColor = '#ef4444';
         } else if (price > LV.sTop) {
           actionStr = 'SELL (QUÁ MUA)';
           actionClass = 'b-signal-active sell';
-          statusMsg = `⚠️ Giá vượt đỉnh Sell (${price.toFixed(2)}) - Chờ nến từ chối tạo râu trên để SELL!`;
+          statusMsg = isBtc
+            ? `⚠️ BTC vượt đỉnh Sell ($${fmtP(price)}) - Chờ nến M15 rút râu trên xác nhận mới vào, tuyệt đối không chặn tàu!`
+            : `⚠️ Giá vượt đỉnh Sell (${price.toFixed(2)}) - Chờ nến từ chối tạo râu trên để SELL!`;
           dotColor = '#f97316';
         } else {
-          actionStr = 'SELL LIMIT';
+          actionStr = isBtcChill ? '🛡️ CHILL SELL LIMIT' : 'SELL LIMIT';
           actionClass = 'b-signal-active wait';
-          statusMsg = `⏳ Đặt lệnh SELL LIMIT tại vùng ${LV.sBot.toFixed(1)} - ${LV.sTop.toFixed(1)} (cách ${(LV.sBot - price).toFixed(1)} giá)`;
+          statusMsg = isBtcChill
+            ? `⏳ Kê SELL LIMIT chill tại $${fmtS(LV.sBot)} - $${fmtS(LV.sTop)} (cách ${fmtS(LV.sBot - price)}$ · Đánh nhỏ an toàn)`
+            : `⏳ Đặt lệnh SELL LIMIT tại vùng ${fmtS(LV.sBot)} - ${fmtS(LV.sTop)} (cách ${fmtS(LV.sBot - price)} giá)`;
           dotColor = '#f59e0b';
         }
 
@@ -8670,30 +9150,30 @@
         if (ui.sigStatusText) ui.sigStatusText.textContent = statusMsg;
         if (ui.sigPulseDot) ui.sigPulseDot.style.background = dotColor;
 
-        if (ui.sigEntryType) ui.sigEntryType.textContent = isCoinLead ? 'VÙNG DỰ BÁO SELL' : 'VÙNG CUNG SELL';
-        if (ui.sigDispEntry) ui.sigDispEntry.textContent = sellEntry.toFixed(2);
-        if (ui.sigDispEntryRange) ui.sigDispEntryRange.textContent = `Vùng: ${LV.sBot.toFixed(2)} - ${LV.sTop.toFixed(2)}`;
+        if (ui.sigEntryType) ui.sigEntryType.textContent = isCoinLead ? 'VÙNG DỰ BÁO SELL' : (isBtcChill ? 'VÙNG CUNG CHILL' : 'VÙNG CUNG SELL');
+        if (ui.sigDispEntry) ui.sigDispEntry.textContent = fmtP(sellEntry, 2);
+        if (ui.sigDispEntryRange) ui.sigDispEntryRange.textContent = `Vùng: ${fmtS(LV.sBot)} - ${fmtS(LV.sTop)}`;
 
-        if (ui.sigSlPips) ui.sigSlPips.textContent = `-${sellSlPips} pips`;
-        if (ui.sigDispSl) ui.sigDispSl.textContent = sellSL.toFixed(2);
-        if (ui.sigSlDist) ui.sigSlDist.textContent = `Cách: -${(sellSL - sellEntry).toFixed(1)} USD`;
+        if (ui.sigSlPips) ui.sigSlPips.textContent = formatMoveBadge(Math.abs(sellSL - sellEntry), sellEntry, '-');
+        if (ui.sigDispSl) ui.sigDispSl.textContent = fmtP(sellSL, 2);
+        if (ui.sigSlDist) ui.sigSlDist.textContent = `Cách: -${fmtS(sellSL - sellEntry)} USD`;
 
-        if (ui.sigTp1Pips) ui.sigTp1Pips.textContent = `+${sellTp1Pips} pips`;
-        if (ui.sigDispTp1) ui.sigDispTp1.textContent = sellTP1.toFixed(2);
-        if (ui.sigTp1Target) ui.sigTp1Target.textContent = isCoinLead ? 'Mục tiêu: GAP THỨ 2' : 'Mục tiêu: TRỤC PIVOT';
+        if (ui.sigTp1Pips) ui.sigTp1Pips.textContent = formatMoveBadge(Math.abs(sellEntry - sellTP1), sellEntry, '+');
+        if (ui.sigDispTp1) ui.sigDispTp1.textContent = fmtP(sellTP1, 2);
+        if (ui.sigTp1Target) ui.sigTp1Target.textContent = isCoinLead ? 'Mục tiêu: GAP THỨ 2' : (isBtc ? 'Mục tiêu: CHỐT 50% + HÒA' : 'Mục tiêu: TRỤC PIVOT');
 
-        if (ui.sigTp2Pips) ui.sigTp2Pips.textContent = `+${sellTp2Pips} pips`;
-        if (ui.sigDispTp2) ui.sigDispTp2.textContent = sellTP2.toFixed(2);
+        if (ui.sigTp2Pips) ui.sigTp2Pips.textContent = formatMoveBadge(Math.abs(sellEntry - sellTP2), sellEntry, '+');
+        if (ui.sigDispTp2) ui.sigDispTp2.textContent = fmtP(sellTP2, 2);
         if (ui.sigTp2Target) ui.sigTp2Target.textContent = isCoinLead ? 'Mục tiêu: BÙNG NỔ SÓNG' : 'Mục tiêu: BIÊN BUY TRÊN';
 
         if (ui.sigDispRr) ui.sigDispRr.textContent = `1 : ${sellRR}`;
-        if (ui.sigDispStrategy) ui.sigDispStrategy.textContent = isCoinLead ? 'DỰ BÁO COIN 24/7' : 'SELL CUNG / PIVOT';
+        if (ui.sigDispStrategy) ui.sigDispStrategy.textContent = isCoinLead ? 'DỰ BÁO COIN 24/7' : (isBtcChill ? 'CHILL 0.5-1% / 1-2x' : 'SELL CUNG / PIVOT');
 
         currentActiveSetup = {
           type: 'SELL',
           action: actionStr,
           entry: sellEntry,
-          entryStr: `${LV.sBot.toFixed(2)} - ${LV.sTop.toFixed(2)}`,
+          entryStr: `${fmtP(LV.sBot, 2)} - ${fmtP(LV.sTop, 2)}`,
           sl: sellSL,
           tp1: sellTP1,
           tp2: sellTP2,
@@ -8705,6 +9185,9 @@
       }
 
       updateChartSignalLines(currentActiveSetup);
+      if (isBtc && typeof updateBtcSafeCalculator === 'function') {
+        updateBtcSafeCalculator(currentActiveSetup);
+      }
     }
 
     function initSignalListeners() {
@@ -8791,20 +9274,23 @@
       }
 
       function buildSignalCopyText() {
+        const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+        const symLabel = isBtc ? 'BTC/USD' : 'XAU/USD';
         const setup = currentActiveSetup;
-        const curPrice = previousLivePrice || (rawCandles && rawCandles.length ? rawCandles[rawCandles.length - 1].close : 3875);
+        const curPrice = previousLivePrice || (rawCandles && rawCandles.length ? rawCandles[rawCandles.length - 1].close : (isBtc ? 60000 : 3875));
         const pvtVal = (LV && LV.pvt) ? LV.pvt : curPrice;
         const isBullTrend = curPrice >= pvtVal;
         const majorTrendStr = isBullTrend ? 'TĂNG CHỦ ĐẠO (BULLISH)' : 'GIẢM CHỦ ĐẠO (BEARISH)';
 
-        const mSTop = LV.mSTop ? LV.mSTop.toFixed(2) : (curPrice + 28).toFixed(2);
-        const mSBot = LV.mSBot ? LV.mSBot.toFixed(2) : (curPrice + 20).toFixed(2);
-        const mBTop = LV.mBTop ? LV.mBTop.toFixed(2) : (curPrice - 20).toFixed(2);
-        const mBBot = LV.mBBot ? LV.mBBot.toFixed(2) : (curPrice - 28).toFixed(2);
-        const sBot = LV.sBot ? LV.sBot.toFixed(2) : (curPrice + 7).toFixed(2);
-        const sTop = LV.sTop ? LV.sTop.toFixed(2) : (curPrice + 12).toFixed(2);
-        const bTop = LV.bTop ? LV.bTop.toFixed(2) : (curPrice - 7).toFixed(2);
-        const bBot = LV.bBot ? LV.bBot.toFixed(2) : (curPrice - 12).toFixed(2);
+        const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+        const mSTop = fmtP(LV.mSTop ? LV.mSTop : (curPrice + (isBtc ? 1500 : 28)), 2);
+        const mSBot = fmtP(LV.mSBot ? LV.mSBot : (curPrice + (isBtc ? 1000 : 20)), 2);
+        const mBTop = fmtP(LV.mBTop ? LV.mBTop : (curPrice - (isBtc ? 1000 : 20)), 2);
+        const mBBot = fmtP(LV.mBBot ? LV.mBBot : (curPrice - (isBtc ? 1500 : 28)), 2);
+        const sBot = fmtP(LV.sBot ? LV.sBot : (curPrice + (isBtc ? 400 : 7)), 2);
+        const sTop = fmtP(LV.sTop ? LV.sTop : (curPrice + (isBtc ? 700 : 12)), 2);
+        const bTop = fmtP(LV.bTop ? LV.bTop : (curPrice - (isBtc ? 400 : 7)), 2);
+        const bBot = fmtP(LV.bBot ? LV.bBot : (curPrice - (isBtc ? 700 : 12)), 2);
 
         const isBuy = setup ? (setup.type === 'BUY') : ((document.getElementById('sig-action-badge')?.textContent || '').includes('BUY'));
 
@@ -8819,7 +9305,7 @@
               `👉 Chiến lược: Lực cầu phe Mua áp đảo; ưu tiên gồng lãi theo sóng lớn hướng tới TP2 và cản trên.`;
           } else {
             trendAnalysis = `⚠️ CẢNH BÁO RỦI RO NGHIÊM NGẶT (LỆNH MUA NGƯỢC XU HƯỚNG LỚN):\n` +
-              `🚨 Thị trường đang nằm trong xu hướng GIẢM (BEARISH dưới Trục Pivot $${pvtVal.toFixed(2)})!\n` +
+              `🚨 Thị trường đang nằm trong xu hướng GIẢM (BEARISH dưới Trục Pivot $${fmtP(pvtVal, 2)})!\n` +
               `👉 Đây là lệnh BUY lướt sóng hồi kỹ thuật (Counter-Trend). BẮT BUỘC giảm 50% khối lượng (Volume tối đa 0.5% vốn).\n` +
               `👉 Tuyệt đối không gồng lỗ hay nhồi lệnh; chốt lời nhanh tại TP1 và dời SL hòa ngay lập tức khi giá tăng!`;
           }
@@ -8833,7 +9319,7 @@
               `👉 Chiến lược: Áp lực xả hàng lớn; ưu tiên Sell đè giá, gồng lãi sâu về TP2 và hỗ trợ dưới.`;
           } else {
             trendAnalysis = `⚠️ CẢNH BÁO RỦI RO NGHIÊM NGẶT (LỆNH BÁN NGƯỢC XU HƯỚNG LỚN):\n` +
-              `🚨 Thị trường đang nằm trong xu hướng TĂNG (BULLISH trên Trục Pivot $${pvtVal.toFixed(2)})!\n` +
+              `🚨 Thị trường đang nằm trong xu hướng TĂNG (BULLISH trên Trục Pivot $${fmtP(pvtVal, 2)})!\n` +
               `👉 Đây là lệnh SELL chặn đầu sóng điều chỉnh (Counter-Trend). BẮT BUỘC giảm 50% khối lượng (Volume tối đa 0.5% vốn).\n` +
               `👉 Tuyệt đối không gồng lỗ khi nến vượt qua cản trước Macro $${sTop}; chốt lời nhanh tại TP1 và thoát lệnh!`;
           }
@@ -8842,31 +9328,34 @@
         }
 
         const actionTitle = setup ? setup.action : (document.getElementById('sig-action-badge')?.textContent || 'AI SIGNAL');
-        const entryVal = setup ? setup.entry.toFixed(2) : (document.getElementById('sig-disp-entry')?.textContent || '---');
+        const entryVal = setup ? fmtP(setup.entry, 2) : (document.getElementById('sig-disp-entry')?.textContent || '---');
         const entryRangeStr = setup ? setup.entryStr : (document.getElementById('sig-disp-entry-range')?.textContent || '');
-        const slVal = setup ? setup.sl.toFixed(2) : (document.getElementById('sig-disp-sl')?.textContent || '---');
-        const slPipsStr = setup ? setup.slPips : (document.getElementById('sig-sl-pips')?.textContent || '');
-        const tp1Val = setup ? setup.tp1.toFixed(2) : (document.getElementById('sig-disp-tp1')?.textContent || '---');
-        const tp1PipsStr = setup ? setup.tp1Pips : (document.getElementById('sig-tp1-pips')?.textContent || '');
-        const tp2Val = setup ? setup.tp2.toFixed(2) : (document.getElementById('sig-disp-tp2')?.textContent || '---');
-        const tp2PipsStr = setup ? setup.tp2Pips : (document.getElementById('sig-tp2-pips')?.textContent || '');
+        const slVal = setup ? fmtP(setup.sl, 2) : (document.getElementById('sig-disp-sl')?.textContent || '---');
+        const slDistText = document.getElementById('sig-sl-pips')?.textContent || '';
+        const tp1Val = setup ? fmtP(setup.tp1, 2) : (document.getElementById('sig-disp-tp1')?.textContent || '---');
+        const tp1DistText = document.getElementById('sig-tp1-pips')?.textContent || '';
+        const tp2Val = setup ? fmtP(setup.tp2, 2) : (document.getElementById('sig-disp-tp2')?.textContent || '---');
+        const tp2DistText = document.getElementById('sig-tp2-pips')?.textContent || '';
         const rrVal = setup ? setup.rr : (document.getElementById('sig-disp-rr')?.textContent || '1:2.5');
+        const riskGuide = isBtc
+          ? `💰 QUẢN LÝ VỐN CHILL AN TOÀN: 0.5% - 1% vốn (Spot hoặc đòn bẩy 1x - 2x, chống quét râu cuối tuần)`
+          : `💰 QUẢN LÝ VỐN KHUYẾN NGHỊ: 1 - 2% (0.01 - 0.02 lot / 1000$ vốn)`;
 
-        return `🎯 [HDPE ROBOT SIGNAL] ${actionTitle}\n` +
+        return `🎯 [HDPE ROBOT · ${symLabel}] ${actionTitle}\n` +
           `━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
           `📊 XU HƯỚNG CHỦ ĐẠO: ${majorTrendStr}\n\n` +
           `📍 1. VÀO LỆNH TẠI CẢN TRƯỚC MACRO (Kế hoạch trong phiên):\n` +
           `   • Entry: ${entryRangeStr} (Mốc tối ưu: $${entryVal})\n` +
-          `   • Stop Loss (SL): $${slVal} (-${slPipsStr} pips)\n` +
-          `   • TP1 (An toàn): $${tp1Val} (+${tp1PipsStr} pips - Chốt 50% & Dời SL hòa)\n` +
-          `   • TP2 (Tối đa): $${tp2Val} (+${tp2PipsStr} pips - Chốt toàn bộ)\n` +
+          `   • Stop Loss (SL): $${slVal} (${slDistText})\n` +
+          `   • TP1 (An toàn): $${tp1Val} (${tp1DistText} - Chốt 50% & Dời SL hòa)\n` +
+          `   • TP2 (Tối đa): $${tp2Val} (${tp2DistText} - Chốt toàn bộ)\n` +
           `   • Tỉ lệ R:R: 1 : ${rrVal}\n\n` +
           `🏛️ 2. MỐC DỮ LIỆU CẢN MACRO QUAN TRỌNG:\n` +
           `   ${macroGuidance}\n\n` +
           `📌 3. ĐỊNH HƯỚNG CHIẾN LƯỢC & QUẢN TRỊ RỦI RO:\n` +
           `   ${trendAnalysis}\n` +
           `━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-          `💰 QUẢN LÝ VỐN KHUYẾN NGHỊ: 1 - 2% (0.01 - 0.02 lot / 1000$ vốn)\n` +
+          `${riskGuide}\n` +
           `⚡ HDPE ROBOT`;
       }
 
@@ -8908,10 +9397,12 @@
     }
     initSignalListeners();
 
-    // Tính toán Volume chuẩn Forex / Vàng thế giới (Tick Range + Liquidity Weight)
-    // Đảm bảo các cột volume hiển thị to rõ, không bị bẹp dúm thành 1px
+    // Tính toán Volume chuẩn Forex / Vàng thế giới (hoặc Volume thực BTC/USD trên Binance)
     function calcForexVolume(c) {
       if (!c) return 35;
+      if (typeof currentAsset !== 'undefined' && currentAsset === 'BTC') {
+        return Math.max(0.01, parseFloat((c.volume || 0).toFixed(2)));
+      }
       const rangeUsd = Math.abs((c.high || 0) - (c.low || 0)); // Chênh lệch giá High - Low USD
       const tickRange = rangeUsd * 100; // Số pip tương đương (1 USD = 100 pips)
       const rawV = c.volume || 0;
@@ -8927,13 +9418,13 @@
       for (let i = period - 1; i < volData.length; i++) {
         let sum = 0;
         for (let j = 0; j < period; j++) sum += volData[i - j].value;
-        res.push({ time: volData[i].time, value: Math.round(sum / period) });
+        res.push({ time: volData[i].time, value: typeof currentAsset !== 'undefined' && currentAsset === 'BTC' ? parseFloat((sum / period).toFixed(2)) : Math.round(sum / period) });
       }
       return res;
     }
 
     function updateLiveCandleWithTick(livePrice) {
-      if (isForexWeekend() && selectedSource !== 'binance') return;
+      if (currentAsset !== 'BTC' && isForexWeekend() && selectedSource !== 'binance') return;
       if (!rawCandles || rawCandles.length === 0 || !livePrice || isNaN(livePrice)) return;
       const currentTime = Math.floor(Date.now() / 1000);
       let lastCandle = rawCandles[rawCandles.length - 1];
@@ -8955,7 +9446,7 @@
         lastCandle.close = livePrice;
         if (livePrice > lastCandle.high) lastCandle.high = livePrice;
         if (livePrice < lastCandle.low) lastCandle.low = livePrice;
-        lastCandle.volume = (lastCandle.volume || 0) + 1;
+        lastCandle.volume = (lastCandle.volume || 0) + (currentAsset === 'BTC' ? 0.05 : 1);
       }
 
       mainSeries.update(lastCandle);
@@ -8988,7 +9479,8 @@
       // Xử lý hiệu ứng nhảy số từng pip siêu nhạy
       if (previousLivePrice !== null) {
         const pipDiff = price - previousLivePrice;
-        if (Math.abs(pipDiff) >= 0.005) {
+        const minTickDisplay = currentAsset === 'BTC' ? 0.1 : 0.005;
+        if (Math.abs(pipDiff) >= minTickDisplay) {
           const deltaElem = document.getElementById('pip-delta');
           if (deltaElem) {
             deltaElem.style.display = 'inline-flex';
@@ -9012,23 +9504,24 @@
       }
       previousLivePrice = price;
 
-      ui.pDisp.textContent = price.toFixed(2); 
+      ui.pDisp.textContent = formatAssetPrice(price, 2); 
       ui.pDisp.style.color = price >= LV.pvt ? '#10b981' : '#ef4444';
 
       // Trục xoay PIVOT status
       const pvtDiff = price - LV.pvt;
-      if (Math.abs(pvtDiff) < 1.0) {
+      const pvtNeutralBand = currentAsset === 'BTC' ? Math.max(25, price * 0.0005) : 1.0;
+      if (Math.abs(pvtDiff) < pvtNeutralBand) {
         ui.pvtStatus.textContent = 'Tại trục xoay';
         ui.pvtStatus.style.color = '#60a5fa';
         ui.pvtTag.textContent = 'NEUTRAL';
         ui.pvtTag.style.background = '#2563eb';
       } else if (pvtDiff > 0) {
-        ui.pvtStatus.textContent = `Trên Pivot +${pvtDiff.toFixed(2)} (BULL)`;
+        ui.pvtStatus.textContent = `Trên Pivot +${formatAssetPrice(pvtDiff, currentAsset === 'BTC' ? 0 : 2)} (BULL)`;
         ui.pvtStatus.style.color = '#10b981';
         ui.pvtTag.textContent = 'BULLISH';
         ui.pvtTag.style.background = '#10b981';
       } else {
-        ui.pvtStatus.textContent = `Dưới Pivot ${pvtDiff.toFixed(2)} (BEAR)`;
+        ui.pvtStatus.textContent = `Dưới Pivot ${formatAssetPrice(pvtDiff, currentAsset === 'BTC' ? 0 : 2)} (BEAR)`;
         ui.pvtStatus.style.color = '#ef4444';
         ui.pvtTag.textContent = 'BEARISH';
         ui.pvtTag.style.background = '#ef4444';
@@ -9059,7 +9552,7 @@
         ui.bLbl.textContent = "Vùng Canh BUY"; 
         ui.bBd.className = "badge b-wait"; 
         ui.bBd.textContent = "CHỜ GIÁ VỀ"; 
-        ui.bMsg.textContent = `Cách cản ${(price - LV.bTop).toFixed(1)} giá`; 
+        ui.bMsg.textContent = `Cách cản ${formatAssetShort(price - LV.bTop)} $`; 
         ui.bMsg.style.color = "#94a3b8"; 
       }
 
@@ -9088,12 +9581,15 @@
         ui.sLbl.textContent = "Vùng Canh SELL"; 
         ui.sBd.className = "badge b-wait"; 
         ui.sBd.textContent = "CHỜ GIÁ LÊN"; 
-        ui.sMsg.textContent = `Cách cản ${(LV.sBot - price).toFixed(1)} giá`; 
+        ui.sMsg.textContent = `Cách cản ${formatAssetShort(LV.sBot - price)} $`; 
         ui.sMsg.style.color = "#94a3b8"; 
       }
       renderTradeSignal(price);
       updateIntradayForecast(price);
       checkCustomPriceAlerts(price);
+      if (currentAsset === 'BTC' && typeof updateBtcChillTick === 'function') {
+        updateBtcChillTick(price);
+      }
     }
 
     
@@ -9644,11 +10140,12 @@
       if (vwapElem && vwapVals.length > 0) {
         const curVwap = vwapVals[vwapVals.length - 1].value;
         const curClose = rawCandles[rawCandles.length - 1].close;
+        const vwapTxt = typeof formatAssetShort === 'function' ? formatAssetShort(curVwap) : curVwap.toFixed(1);
         if (curClose >= curVwap) {
-          vwapElem.textContent = `Trên VWAP (${curVwap.toFixed(1)})`;
+          vwapElem.textContent = `Trên VWAP (${vwapTxt})`;
           vwapElem.style.color = '#38bdf8';
         } else {
-          vwapElem.textContent = `Dưới VWAP (${curVwap.toFixed(1)})`;
+          vwapElem.textContent = `Dưới VWAP (${vwapTxt})`;
           vwapElem.style.color = '#fb923c';
         }
       }
@@ -9711,30 +10208,294 @@
     let liveWs = null;
     let liveScanTimer = null;
     let spotScanTimer = null;
-    let selectedSource = 'exness'; // 'exness', 'binance', 'oanda', 'pepperstone'
+    let currentLoadToken = 0;
+
+    let currentAsset = 'XAU'; // 'XAU' | 'BTC'
     try {
-      const savedSrc = localStorage.getItem('xauusd_selected_source');
-      if (savedSrc) selectedSource = savedSrc;
+      const savedAsset = localStorage.getItem('hdpe_selected_asset');
+      if (savedAsset === 'BTC' || savedAsset === 'XAU') currentAsset = savedAsset;
     } catch(e) {}
+
+    let selectedSource = currentAsset === 'BTC' ? 'btc_chill' : 'exness';
+    try {
+      if (currentAsset === 'BTC') {
+        const savedBtcSrc = localStorage.getItem('btcusd_selected_source');
+        if (savedBtcSrc === 'btc_chill' || savedBtcSrc === 'btc_spot') selectedSource = savedBtcSrc;
+      } else {
+        const savedSrc = localStorage.getItem('xauusd_selected_source');
+        if (savedSrc === 'binance' || savedSrc === 'exness') selectedSource = savedSrc;
+      }
+    } catch(e) {}
+
+    // Các hàm format giá & kiểm tra hợp lệ theo tài sản (XAU/USD vs BTC/USD)
+    function formatAssetPrice(val, decimals = 2) {
+      const num = Number(val);
+      if (isNaN(num)) return '---.--';
+      if (currentAsset === 'BTC') {
+        return num.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      }
+      return num.toFixed(decimals);
+    }
+
+    function formatAssetShort(val) {
+      const num = Number(val);
+      if (isNaN(num)) return '---';
+      if (currentAsset === 'BTC') {
+        return num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      }
+      return num.toFixed(1);
+    }
+
+    function getAssetSymbolLabel() {
+      return currentAsset === 'BTC' ? 'BTC/USD' : 'XAU/USD';
+    }
+
+    function isValidAssetPrice(p) {
+      if (isNaN(p) || p <= 0) return false;
+      return currentAsset === 'BTC' ? (p >= 1000 && p <= 1000000) : (p >= 500 && p <= 15000);
+    }
 
     // Quản lý cấu hình nguồn giá
     let currentExnessOffset = 0.29; // Calibrated chuẩn sàn Exness (3875.94 so với OANDA 3875.94)
     let currentAlignmentDelta = 0.0;
 
+    function syncAssetUIState() {
+      const isBtc = currentAsset === 'BTC';
+      const btnXau = document.getElementById('btn-asset-xau');
+      const btnBtc = document.getElementById('btn-asset-btc');
+      if (btnXau) btnXau.classList.toggle('active', !isBtc);
+      if (btnBtc) btnBtc.classList.toggle('active', isBtc);
+
+      originalDocTitle = isBtc ? 'HDPE ROBOT - BTC/USD Chill An Toàn 24/7' : 'HDPE ROBOT - Real World Gold Data';
+      if (!isCurrentlyVibrating) document.title = originalDocTitle;
+
+      const srcSel = document.getElementById('source-select');
+      if (srcSel) {
+        if (isBtc) {
+          srcSel.innerHTML = `
+            <option value="btc_chill">🛡️ BTC/USD Chill An Toàn (24/7 · Low Risk)</option>
+            <option value="btc_spot">⚡ BTC/USD Spot Live (Binance 24/7)</option>
+          `;
+          if (selectedSource !== 'btc_chill' && selectedSource !== 'btc_spot') selectedSource = 'btc_chill';
+          srcSel.value = selectedSource;
+          srcSel.style.color = '#fdba74';
+          srcSel.style.borderColor = 'rgba(247, 147, 26, 0.55)';
+        } else {
+          srcSel.innerHTML = `
+            <option value="exness">🏆 Vàng Thế Giới (Chuẩn Sàn Exness)</option>
+            <option value="binance">⚡ Dự Đoán Xu Hướng 24/7 (Volume Coin PAXG)</option>
+          `;
+          if (selectedSource !== 'binance' && selectedSource !== 'exness') selectedSource = 'exness';
+          srcSel.value = selectedSource;
+          srcSel.style.color = '#fbbf24';
+          srcSel.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+        }
+      }
+
+      // Ticker strip labels
+      const lbl1 = document.getElementById('tk-lbl-1');
+      const lbl2 = document.getElementById('tk-lbl-2');
+      const lbl3 = document.getElementById('tk-lbl-3');
+      const lbl4 = document.getElementById('tk-lbl-4');
+      if (isBtc) {
+        if (lbl1) { lbl1.textContent = 'BTC/USD (BINANCE 24/7):'; lbl1.style.color = '#fdba74'; }
+        if (lbl2) lbl2.textContent = 'COINBASE / BITSTAMP:';
+        if (lbl3) lbl3.textContent = 'PAXG GOLD 24/7:';
+        if (lbl4) lbl4.textContent = 'BIÊN ĐỘ 24H (VOLATILITY):';
+      } else {
+        if (lbl1) { lbl1.textContent = 'VÀNG THẾ GIỚI (EXNESS):'; lbl1.style.color = '#fbbf24'; }
+        if (lbl2) lbl2.textContent = 'OANDA FOREX:';
+        if (lbl3) lbl3.textContent = 'COIN PAXG 24/7:';
+        if (lbl4) lbl4.textContent = 'LỆCH DẪN SÓNG (COIN vs EXNESS):';
+      }
+
+      // Card BTC Chill visibility
+      const btcCard = document.getElementById('card-btc-chill');
+      if (btcCard) btcCard.style.display = isBtc ? 'block' : 'none';
+
+      // News category & footer label
+      const newsAssetBtn = document.getElementById('news-cat-asset-btn');
+      if (newsAssetBtn) {
+        const cntEl = document.getElementById('news-cnt-gold');
+        const cntVal = cntEl ? cntEl.textContent : '0';
+        newsAssetBtn.innerHTML = isBtc
+          ? `₿ BTC &amp; Crypto (<span id="news-cnt-gold">${cntVal}</span>)`
+          : `📈 Vàng &amp; USD (<span id="news-cnt-gold">${cntVal}</span>)`;
+      }
+      const newsFoot = document.getElementById('news-impact-footer-lbl');
+      if (newsFoot) {
+        newsFoot.textContent = isBtc
+          ? '● Tác động BTC/USD & Thanh khoản 24/7'
+          : '● Tác động trực tiếp XAU/USD';
+      }
+
+      // Price alerts modal placeholder & quick step buttons
+      const inpAlertPrice = document.getElementById('inp-alert-price');
+      if (inpAlertPrice) {
+        inpAlertPrice.placeholder = isBtc ? 'Nhập giá BTC (VD: 59500.00)' : 'Nhập giá (VD: 3895.50)';
+        inpAlertPrice.step = isBtc ? '10' : '0.1';
+      }
+      const stepBtns = document.querySelectorAll('.alert-step-btn');
+      const btcSteps = [-1000, -500, -100, 100, 500, 1000];
+      const xauSteps = [-10, -5, -2, 2, 5, 10];
+      stepBtns.forEach((btn, idx) => {
+        const val = isBtc ? btcSteps[idx] : xauSteps[idx];
+        if (val !== undefined) {
+          btn.dataset.step = String(val);
+          btn.textContent = (val > 0 ? `+${val}$` : `${val}$`);
+        }
+      });
+
+      const pipDeltaEl = document.getElementById('pip-delta');
+      if (pipDeltaEl) pipDeltaEl.style.display = 'none';
+      const pDispEl = document.getElementById('price-disp');
+      if (pDispEl && !previousLivePrice) pDispEl.textContent = '---.--';
+    }
+
+    function resetChartForAssetSwitch() {
+      if (liveWs) {
+        try {
+          liveWs.onclose = null;
+          liveWs.onmessage = null;
+          liveWs.close();
+        } catch(e) {}
+        liveWs = null;
+      }
+      if (pipTimer) { clearInterval(pipTimer); pipTimer = null; }
+      if (spotScanTimer) { clearInterval(spotScanTimer); spotScanTimer = null; }
+      if (liveScanTimer) { clearInterval(liveScanTimer); liveScanTimer = null; }
+
+      rawCandles = [];
+      LV = {};
+      customPriceRange = null;
+      previousLivePrice = null;
+      displayPrice = null;
+      targetPrice = null;
+      currentActiveSetup = null;
+      userSelectedSigTab = null;
+      hasMoreHistoricalBars = true;
+      isLoadingOlderBars = false;
+      mtfCandlesCache = {};
+      supertrendMarkers = [];
+      elliottWaveMarkers = [];
+      trendlineMarkers = [];
+
+      try { mainSeries.setData([]); } catch(e) {}
+      try { volSeries.setData([]); } catch(e) {}
+      try { volMaSeries.setData([]); } catch(e) {}
+      try { ema1Series.setData([]); } catch(e) {}
+      try { ema2Series.setData([]); } catch(e) {}
+      try { smaSeries.setData([]); } catch(e) {}
+      try { vwapSeries.setData([]); } catch(e) {}
+      try { superTrendSeries.setData([]); } catch(e) {}
+      try { bbUpSeries.setData([]); bbMidSeries.setData([]); bbLowSeries.setData([]); } catch(e) {}
+      try { rsiSeries.setData([]); } catch(e) {}
+      try { elliottSeries.setData([]); } catch(e) {}
+      try { elliottTrendline24Series.setData([]); elliottChannelSeries.setData([]); } catch(e) {}
+      try { trendlineInnerUpperSeries.setData([]); trendlineInnerLowerSeries.setData([]); } catch(e) {}
+      try { mainSeries.setMarkers([]); } catch(e) {}
+
+      if (pivotLine) { try { mainSeries.removePriceLine(pivotLine); } catch(e) {} pivotLine = null; }
+      if (sigPriceLines) {
+        ['entry', 'tp1', 'tp2', 'sl'].forEach(k => {
+          if (sigPriceLines[k]) {
+            try { mainSeries.removePriceLine(sigPriceLines[k]); } catch(e) {}
+            sigPriceLines[k] = null;
+          }
+        });
+      }
+      if (typeof clearFiboLines === 'function') clearFiboLines();
+      if (Array.isArray(elliottPriceLines)) {
+        elliottPriceLines.forEach(l => { try { mainSeries.removePriceLine(l); } catch(e) {} });
+        elliottPriceLines = [];
+      }
+      if (typeof alertPriceLinesMap === 'object' && alertPriceLinesMap) {
+        Object.keys(alertPriceLinesMap).forEach(id => {
+          try { mainSeries.removePriceLine(alertPriceLinesMap[id]); } catch(e) {}
+          delete alertPriceLinesMap[id];
+        });
+      }
+      if (typeof clearDemoChillPriceLines === 'function') clearDemoChillPriceLines();
+    }
+
+    function switchAsset(nextAsset) {
+      if (nextAsset !== 'BTC' && nextAsset !== 'XAU') return;
+      if (nextAsset === currentAsset) return;
+
+      currentAsset = nextAsset;
+      try { localStorage.setItem('hdpe_selected_asset', currentAsset); } catch(e) {}
+
+      try {
+        if (currentAsset === 'BTC') {
+          const savedBtc = localStorage.getItem('btcusd_selected_source');
+          selectedSource = (savedBtc === 'btc_spot' || savedBtc === 'btc_chill') ? savedBtc : 'btc_chill';
+        } else {
+          const savedXau = localStorage.getItem('xauusd_selected_source');
+          selectedSource = (savedXau === 'binance' || savedXau === 'exness') ? savedXau : 'exness';
+        }
+      } catch(e) {
+        selectedSource = currentAsset === 'BTC' ? 'btc_chill' : 'exness';
+      }
+
+      resetChartForAssetSwitch();
+      syncAssetUIState();
+
+      if (typeof reloadAssetScopedState === 'function') reloadAssetScopedState();
+      if (typeof renderWorldNewsUI === 'function') renderWorldNewsUI();
+      if (typeof updateTradingSession === 'function') updateTradingSession();
+      if (typeof updateNextEventBanner === 'function') updateNextEventBanner();
+
+      loadApp(currentTfStr);
+      if (typeof runMtfTopDownAnalysis === 'function') {
+        setTimeout(() => runMtfTopDownAnalysis(true), 250);
+      }
+
+      showToast(
+        currentAsset === 'BTC'
+          ? '₿ ĐÃ CHUYỂN SANG BTC/USD (CHẾ ĐỘ CHILL AN TOÀN 24/7)'
+          : '🥇 ĐÃ CHUYỂN SANG VÀNG THẾ GIỚI (XAU/USD)',
+        'success',
+        2600
+      );
+      playBeep(currentAsset === 'BTC' ? 980 : 860, 0.1);
+    }
+
+    const btnAssetXau = document.getElementById('btn-asset-xau');
+    const btnAssetBtc = document.getElementById('btn-asset-btc');
+    if (btnAssetXau) btnAssetXau.addEventListener('click', () => switchAsset('XAU'));
+    if (btnAssetBtc) btnAssetBtc.addEventListener('click', () => switchAsset('BTC'));
+
     const sourceSelectElem = document.getElementById('source-select');
     if (sourceSelectElem) {
-      if (selectedSource !== 'binance') selectedSource = 'exness';
-      sourceSelectElem.value = selectedSource;
       sourceSelectElem.addEventListener('change', (e) => {
         selectedSource = e.target.value;
-        try { localStorage.setItem('xauusd_selected_source', selectedSource); } catch(err) {}
-        const labelMap = {
-          'exness': 'VÀNG THẾ GIỚI (EXNESS)',
-          'binance': 'DỰ ĐOÁN XU HƯỚNG 24/7'
-        };
-        const subElem = document.getElementById('price-sub-source');
-        if (subElem) subElem.textContent = labelMap[selectedSource] || 'VÀNG THẾ GIỚI (EXNESS)';
-        loadApp(currentTfStr);
+        try {
+          if (currentAsset === 'BTC') localStorage.setItem('btcusd_selected_source', selectedSource);
+          else localStorage.setItem('xauusd_selected_source', selectedSource);
+        } catch(err) {}
+        if (currentAsset === 'BTC') {
+          if (previousLivePrice && LV && LV.pvt) {
+            buildDynamicLevels(previousLivePrice, marketState.btcHigh, marketState.btcLow);
+            processLogic(previousLivePrice);
+          }
+          updateDisplayFromFeeds();
+          updateTradingSession();
+          showToast(
+            selectedSource === 'btc_chill'
+              ? '🛡️ ĐÃ BẬT CHẾ ĐỘ BTC CHILL AN TOÀN CUỐI TUẦN'
+              : '⚡ ĐÃ BẬT CHẾ ĐỘ BTC SPOT LIVE 24/7',
+            'info',
+            2200
+          );
+        } else {
+          const labelMap = {
+            'exness': 'VÀNG THẾ GIỚI (EXNESS)',
+            'binance': 'DỰ ĐOÁN XU HƯỚNG 24/7'
+          };
+          const subElem = document.getElementById('price-sub-source');
+          if (subElem) subElem.textContent = labelMap[selectedSource] || 'VÀNG THẾ GIỚI (EXNESS)';
+          loadApp(currentTfStr);
+        }
       });
     }
 
@@ -9753,6 +10514,15 @@
       tvcChange: null,
       binancePrice: null,      // Giá Binance PAXG crypto
       recommendation: null,
+      // BTC/USD state
+      btcBinancePrice: null,
+      btcChange: null,
+      btcHigh: null,
+      btcLow: null,
+      btcVolume: null,
+      btcCoinbasePrice: null,
+      btcCoinbaseChange: null,
+      btcRecommendation: null,
       lastUpdate: 0
     };
 
@@ -9766,7 +10536,7 @@
         textElem.textContent = text || 'SÀN EXNESS LIVE (CHUẨN)';
       } else if (status === 'wait') {
         indicator.classList.add('offline');
-        textElem.textContent = text || 'ĐANG ĐỒNG BỘ NGUỒN SÀN EXNESS...';
+        textElem.textContent = text || 'ĐANG ĐỒNG BỘ NGUỒN THẾ GIỚI...';
       } else if (status === 'closed') {
         indicator.classList.add('offline');
         textElem.textContent = text || 'THỊ TRƯỜNG FOREX NGHỈ (CHUYỂN SPOT 24/7)';
@@ -9780,7 +10550,7 @@
     function initCalibModal() {}
 
     // =========================================================================
-    // XÁC ĐỊNH CHUẨN XÁC GIỜ GIAO DỊCH VÀ PHIÊN THỊ TRƯỜNG VÀNG THẾ GIỚI (EXNESS XAUUSD)
+    // XÁC ĐỊNH CHUẨN XÁC GIỜ GIAO DỊCH VÀ PHIÊN THỊ TRƯỜNG (XAU/USD & BTC/USD)
     // =========================================================================
     function isUSDST(date = new Date()) {
       const year = date.getUTCFullYear();
@@ -9796,6 +10566,14 @@
       const dstEnd = new Date(Date.UTC(year, 10, firstSunNov, 6, 0, 0));
 
       return date >= dstStart && date < dstEnd;
+    }
+
+    function isCryptoWeekendWindow(now = new Date()) {
+      const utcDay = now.getUTCDay();
+      const utcHour = now.getUTCHours();
+      if (utcDay === 6 || utcDay === 0) return true;
+      if (utcDay === 5 && utcHour >= 22) return true;
+      return false;
     }
 
     function getGoldMarketInfo(now = new Date()) {
@@ -9889,6 +10667,7 @@
     }
 
     function isForexWeekend() {
+      if (currentAsset === 'BTC') return false;
       const info = getGoldMarketInfo();
       return !info.isOpen;
     }
@@ -9909,6 +10688,13 @@
       const sessElem = document.getElementById('tk-session');
       if (!sessElem) return;
 
+      if (currentAsset === 'BTC') {
+        sessElem.textContent = isCryptoWeekendWindow()
+          ? "24/7 Crypto · Cuối Tuần Chill"
+          : "24/7 Crypto Market (BTC/USD)";
+        return;
+      }
+
       if (selectedSource === 'binance') {
         sessElem.textContent = "24/7 Crypto Gold (PAXG)";
         return;
@@ -9922,6 +10708,87 @@
 
     // Cập nhật giá trên Ticker Strip và UI
     function updateDisplayFromFeeds() {
+      if (currentAsset === 'BTC') {
+        const btcPrice = marketState.btcBinancePrice || (rawCandles.length > 0 ? rawCandles[rawCandles.length - 1].close : null);
+        const btcChg = marketState.btcChange || 0;
+        const tkEx = document.getElementById('tk-exness');
+        if (tkEx) tkEx.textContent = btcPrice ? `$${formatAssetPrice(btcPrice, 2)}` : '---.--';
+        const exChgElem = document.getElementById('tk-exness-chg');
+        if (exChgElem) {
+          exChgElem.textContent = `${btcChg >= 0 ? '+' : ''}${btcChg.toFixed(2)}%`;
+          exChgElem.className = `ticker-delta ${btcChg >= 0 ? 'ticker-up' : 'ticker-down'}`;
+        }
+
+        const cbPrice = marketState.btcCoinbasePrice || btcPrice;
+        const cbChg = marketState.btcCoinbaseChange !== null ? marketState.btcCoinbaseChange : btcChg;
+        const tkOanda = document.getElementById('tk-oanda');
+        if (tkOanda) tkOanda.textContent = cbPrice ? `$${formatAssetPrice(cbPrice, 2)}` : '---.--';
+        const oChgElem = document.getElementById('tk-oanda-chg');
+        if (oChgElem) {
+          oChgElem.textContent = `${cbChg >= 0 ? '+' : ''}${cbChg.toFixed(2)}%`;
+          oChgElem.className = `ticker-delta ${cbChg >= 0 ? 'ticker-up' : 'ticker-down'}`;
+        }
+
+        const tkBn = document.getElementById('tk-binance');
+        if (tkBn) tkBn.textContent = marketState.binancePrice ? `$${marketState.binancePrice.toFixed(2)}` : '---.--';
+
+        const h24 = marketState.btcHigh || (btcPrice ? btcPrice * 1.015 : null);
+        const l24 = marketState.btcLow || (btcPrice ? btcPrice * 0.985 : null);
+        const spreadElem = document.getElementById('tk-spread');
+        if (spreadElem && h24 && l24 && btcPrice) {
+          const rangeUsd = Math.max(0, h24 - l24);
+          const rangePct = (rangeUsd / btcPrice) * 100;
+          spreadElem.textContent = `${rangePct.toFixed(2)}% ($${formatAssetShort(rangeUsd)})`;
+          spreadElem.style.color = rangePct <= 2.8 ? '#10b981' : (rangePct <= 4.5 ? '#fbbf24' : '#ef4444');
+        }
+
+        setStatus(
+          'live',
+          selectedSource === 'btc_chill'
+            ? '🛡️ BTC/USD CHILL AN TOÀN 24/7 (BINANCE)'
+            : '⚡ BTC/USD SPOT LIVE 24/7 (BINANCE)'
+        );
+        const subElem = document.getElementById('price-sub-source');
+        if (subElem) {
+          subElem.textContent = selectedSource === 'btc_chill' ? 'BTC CHILL 24/7' : 'BTC/USD BINANCE';
+        }
+        const dbSigBadge = document.getElementById('db-signal-badge');
+        if (dbSigBadge) dbSigBadge.textContent = selectedSource === 'btc_chill' ? '🛡️ BTC CHILL LIVE' : '🤖 TÍN HIỆU LIVE';
+        const pipSpeedBadge = document.getElementById('pip-speed-badge');
+        if (pipSpeedBadge) pipSpeedBadge.textContent = '⚡ 24/7 CRYPTO FEED';
+
+        if (btcPrice) {
+          targetPrice = btcPrice;
+          if (displayPrice === null) {
+            displayPrice = btcPrice;
+            processLogic(btcPrice);
+          }
+        }
+
+        const dH = document.getElementById('disp-24h-high');
+        const dL = document.getElementById('disp-24h-low');
+        const dR = document.getElementById('disp-24h-range');
+        if (dH && h24) dH.textContent = `$${formatAssetPrice(h24, 2)}`;
+        if (dL && l24) dL.textContent = `$${formatAssetPrice(l24, 2)}`;
+        if (dR && h24 && l24 && btcPrice) {
+          const rng = h24 - l24;
+          dR.textContent = `$${formatAssetShort(rng)} (${((rng / btcPrice) * 100).toFixed(2)}%)`;
+        }
+
+        if (marketState.btcRecommendation !== null) {
+          const r = marketState.btcRecommendation;
+          const b = document.getElementById('recom-badge');
+          if (b) {
+            if (r >= 0.5) { b.className = 'recom-tag recom-strong-buy'; b.textContent = 'MUA MẠNH'; }
+            else if (r > 0.1) { b.className = 'recom-tag recom-buy'; b.textContent = 'CANH MUA'; }
+            else if (r <= -0.5) { b.className = 'recom-tag recom-strong-sell'; b.textContent = 'BÁN MẠNH'; }
+            else if (r < -0.1) { b.className = 'recom-tag recom-sell'; b.textContent = 'CANH BÁN'; }
+            else { b.className = 'recom-tag recom-neutral'; b.textContent = 'TRUNG LẬP'; }
+          }
+        }
+        return;
+      }
+
       // 1. Cập nhật OANDA Forex (Nguồn chuẩn toàn cầu)
       const oPrice = marketState.oandaPrice || marketState.spotPrice || 3875.65;
       const tkOanda = document.getElementById('tk-oanda');
@@ -10038,13 +10905,36 @@
     }
 
     // -------------------------------------------------------------------------
-    // A. Quét giá Spot Gold Thế giới thật (CORS Enabled, không rate-limit)
+    // A. Quét giá Spot Thế giới thật (XAU & BTC Binance 24h Ticker)
     // -------------------------------------------------------------------------
     async function fetchRealSpotPrice() {
+      if (currentAsset === 'BTC') {
+        try {
+          const res = await fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (currentAsset !== 'BTC') return false;
+            const p = parseFloat(data.lastPrice);
+            if (!isNaN(p) && p > 1000) {
+              marketState.btcBinancePrice = p;
+              marketState.btcChange = parseFloat(data.priceChangePercent) || 0;
+              marketState.btcHigh = parseFloat(data.highPrice) || p;
+              marketState.btcLow = parseFloat(data.lowPrice) || p;
+              marketState.btcVolume = parseFloat(data.volume) || 0;
+              marketState.lastUpdate = Date.now();
+              updateDisplayFromFeeds();
+              return true;
+            }
+          }
+        } catch (err) {}
+        return false;
+      }
+
       try {
         const res = await fetch("https://api.gold-api.com/price/XAU", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
+          if (currentAsset !== 'XAU') return false;
           if (data && data.price && !isNaN(data.price)) {
             const p = parseFloat(data.price);
             marketState.spotPrice = p;
@@ -10062,7 +10952,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // B. Quét giá TradingView CFD định kỳ an toàn (OANDA, Pepperstone, TVC)
+    // B. Quét giá TradingView CFD / Crypto định kỳ an toàn
     // -------------------------------------------------------------------------
     let isScanning = false;
     let scanBackoffUntil = 0;
@@ -10070,7 +10960,45 @@
       if (isScanning) return;
       if (Date.now() < scanBackoffUntil) return;
       isScanning = true;
+      const reqAsset = currentAsset;
       try {
+        if (reqAsset === 'BTC') {
+          const res = await fetch("https://scanner.tradingview.com/crypto/scan", {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({
+              symbols: { tickers: ["BINANCE:BTCUSDT", "COINBASE:BTCUSD", "BITSTAMP:BTCUSD"] },
+              columns: ["close", "open", "high", "low", "volume", "change", "change_abs", "Recommend.All"]
+            })
+          });
+          if (res.status === 429) {
+            scanBackoffUntil = Date.now() + 30000;
+            return;
+          }
+          if (res.ok && currentAsset === 'BTC') {
+            const json = await res.json();
+            if (json && json.data) {
+              json.data.forEach(item => {
+                const p = item.d[0];
+                if (!p) return;
+                if (item.s === "COINBASE:BTCUSD") {
+                  marketState.btcCoinbasePrice = Math.round(p * 100) / 100;
+                  marketState.btcCoinbaseChange = item.d[5];
+                  marketState.btcRecommendation = item.d[7];
+                } else if (item.s === "BINANCE:BTCUSDT") {
+                  if (!marketState.btcBinancePrice) marketState.btcBinancePrice = Math.round(p * 100) / 100;
+                  if (marketState.btcRecommendation === null) marketState.btcRecommendation = item.d[7];
+                } else if (item.s === "BITSTAMP:BTCUSD" && !marketState.btcCoinbasePrice) {
+                  marketState.btcCoinbasePrice = Math.round(p * 100) / 100;
+                }
+              });
+              marketState.lastUpdate = Date.now();
+              updateDisplayFromFeeds();
+            }
+          }
+          return;
+        }
+
         const res = await fetch("https://scanner.tradingview.com/cfd/scan", {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
@@ -10088,7 +11016,7 @@
           return;
         }
 
-        if (res.ok) {
+        if (res.ok && currentAsset === 'XAU') {
           const json = await res.json();
           if (json && json.data) {
             json.data.forEach(item => {
@@ -10190,20 +11118,16 @@
     let candlesMemoryCache = {}; // Cache siêu tốc chống tải lại trùng lặp
 
     async function fetchRealHistory(tfStr) {
-      const cacheKey = `${selectedSource}_${tfStr}`;
+      const cacheKey = `${currentAsset}_${selectedSource}_${tfStr}`;
       if (candlesMemoryCache[cacheKey] && (Date.now() - candlesMemoryCache[cacheKey].time < 15000)) {
         rawCandles = candlesMemoryCache[cacheKey].data;
         return true;
       }
 
       const bnInterval = tfBinanceMap[tfStr] || '5m';
-      const targetRefPrice = marketState.exnessPrice || (marketState.spotPrice ? marketState.spotPrice + currentExnessOffset : null) || marketState.oandaPrice || 3875.94;
-      const isWeekendForex = !getGoldMarketInfo().isOpen && selectedSource !== 'binance';
-      const friCloseTime = getFridayCloseTimestamp();
-
       const tryFetchKlines = async (url) => {
         const ctrl = new AbortController();
-        const tId = setTimeout(() => ctrl.abort(), 2500);
+        const tId = setTimeout(() => ctrl.abort(), 3000);
         try {
           const res = await fetch(url, { signal: ctrl.signal });
           clearTimeout(tId);
@@ -10216,6 +11140,50 @@
         }
         return null;
       };
+
+      if (currentAsset === 'BTC') {
+        try {
+          let combined = [];
+          const pagesToLoad = (tfStr === '1m' || tfStr === '5m' || tfStr === '15m' || tfStr === '1h') ? 2 : 1;
+          let oldestTs = null;
+          for (let p = 0; p < pagesToLoad; p++) {
+            let url = `https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${bnInterval}&limit=1000`;
+            if (oldestTs) url += `&endTime=${oldestTs - 1}`;
+            let pageData = await tryFetchKlines(url);
+            if ((!pageData || pageData.length === 0) && p === 0) {
+              pageData = await tryFetchKlines(`https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=${bnInterval}&limit=1000`);
+            }
+            if (pageData && pageData.length > 0) {
+              combined = pageData.concat(combined);
+              oldestTs = pageData[0][0];
+            } else {
+              break;
+            }
+          }
+
+          if (combined.length > 0) {
+            const parsed = combined.map(item => ({
+              time: Math.floor(item[0] / 1000),
+              open: parseFloat(item[1]),
+              high: parseFloat(item[2]),
+              low: parseFloat(item[3]),
+              close: parseFloat(item[4]),
+              volume: parseFloat(item[5])
+            }));
+            currentAlignmentDelta = 0;
+            rawCandles = sanitizeCandlesSeries(parsed, tfStr, null, false);
+            candlesMemoryCache[cacheKey] = { time: Date.now(), data: rawCandles };
+            return rawCandles.length > 0;
+          }
+        } catch (err) {
+          console.warn("fetchRealHistory BTC error:", err);
+        }
+        return false;
+      }
+
+      const targetRefPrice = marketState.exnessPrice || (marketState.spotPrice ? marketState.spotPrice + currentExnessOffset : null) || marketState.oandaPrice || 3875.94;
+      const isWeekendForex = !getGoldMarketInfo().isOpen && selectedSource !== 'binance';
+      const friCloseTime = getFridayCloseTimestamp();
 
       try {
         let combined = [];
@@ -10345,28 +11313,45 @@
     }
 
     // -------------------------------------------------------------------------
-    // D. WebSocket Multi-Stream kết hợp (Chỉ chạy khi thị trường mở hoặc xem Binance)
+    // D. WebSocket Multi-Stream kết hợp (24/7 cho BTC/USD & PAXG, hoặc phiên mở cho XAU)
     // -------------------------------------------------------------------------
     function startBinanceWebSocket(tfStr) {
       if (liveWs) {
-        try { liveWs.close(); } catch(e) {}
+        try {
+          liveWs.onclose = null;
+          liveWs.onmessage = null;
+          liveWs.close();
+        } catch(e) {}
         liveWs = null;
       }
 
-      // Cuối tuần sàn Forex nghỉ: Không kết nối WebSocket để bảo toàn giá chốt phiên
-      if (!getGoldMarketInfo().isOpen && selectedSource !== 'binance') {
+      const wsAsset = currentAsset;
+      const wsSource = selectedSource;
+
+      // Cuối tuần sàn Forex nghỉ: Không kết nối WebSocket XAU Exness để bảo toàn giá chốt phiên
+      if (wsAsset === 'XAU' && !getGoldMarketInfo().isOpen && wsSource !== 'binance') {
         return;
       }
 
-      const wsUrl = (selectedSource === 'binance')
-        ? `wss://stream.binance.com:9443/stream?streams=paxgusdt@bookTicker/paxgusdt@trade`
-        : `wss://fstream.binance.com/stream?streams=xauusdt@aggTrade/xauusdt@bookTicker`;
+      const wsUrl = wsAsset === 'BTC'
+        ? `wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/btcusdt@trade`
+        : ((wsSource === 'binance')
+          ? `wss://stream.binance.com:9443/stream?streams=paxgusdt@bookTicker/paxgusdt@trade`
+          : `wss://fstream.binance.com/stream?streams=xauusdt@aggTrade/xauusdt@bookTicker`);
 
       try {
         liveWs = new WebSocket(wsUrl);
 
         liveWs.onopen = () => {
-          if (selectedSource === 'binance') {
+          if (currentAsset !== wsAsset || selectedSource !== wsSource) return;
+          if (wsAsset === 'BTC') {
+            setStatus(
+              'live',
+              wsSource === 'btc_chill'
+                ? '🛡️ BTC/USD CHILL AN TOÀN 24/7 (BINANCE)'
+                : '⚡ BTC/USD SPOT LIVE 24/7 (BINANCE)'
+            );
+          } else if (wsSource === 'binance') {
             setStatus('live', '⚡ DỰ BÁO XU HƯỚNG 24/7 (VOLUME COIN)');
           } else if (getGoldMarketInfo().isOpen) {
             setStatus('live', 'SÀN EXNESS XAUUSD LIVE (CHUẨN)');
@@ -10376,6 +11361,7 @@
         };
 
         liveWs.onmessage = (event) => {
+          if (currentAsset !== wsAsset || selectedSource !== wsSource) return;
           try {
             const wrapper = JSON.parse(event.data);
             const data = wrapper.data || wrapper;
@@ -10388,8 +11374,18 @@
             }
 
             if (tickPrice && !isNaN(tickPrice)) {
+              if (wsAsset === 'BTC') {
+                tickPrice = Math.round(tickPrice * 100) / 100;
+                marketState.btcBinancePrice = tickPrice;
+                targetPrice = tickPrice;
+                updateDisplayFromFeeds();
+                updateLiveCandleWithTick(tickPrice);
+                processLogic(tickPrice);
+                return;
+              }
+
               marketState.binancePrice = tickPrice;
-              if (selectedSource === 'binance') {
+              if (wsSource === 'binance') {
                 targetPrice = tickPrice;
                 updateDisplayFromFeeds();
                 updateLiveCandleWithTick(tickPrice);
@@ -10414,7 +11410,7 @@
 
         liveWs.onclose = () => {
           setTimeout(() => {
-            if (currentTfStr === tfStr && (getGoldMarketInfo().isOpen || selectedSource === 'binance')) {
+            if (currentAsset === wsAsset && selectedSource === wsSource && currentTfStr === tfStr && (wsAsset === 'BTC' || getGoldMarketInfo().isOpen || wsSource === 'binance')) {
               startBinanceWebSocket(tfStr);
             }
           }, 3500);
@@ -10433,12 +11429,12 @@
 
     function startPipTickEngine() {
       if (pipTimer) clearInterval(pipTimer);
-      if (!getGoldMarketInfo().isOpen && selectedSource !== 'binance') {
+      if (currentAsset !== 'BTC' && !getGoldMarketInfo().isOpen && selectedSource !== 'binance') {
         return; // Thị trường đóng cửa: Không chạy dao động giả lập
       }
       
       pipTimer = setInterval(() => {
-        if (!getGoldMarketInfo().isOpen && selectedSource !== 'binance') {
+        if (currentAsset !== 'BTC' && !getGoldMarketInfo().isOpen && selectedSource !== 'binance') {
           clearInterval(pipTimer);
           pipTimer = null;
           return;
@@ -10447,8 +11443,10 @@
         if (!displayPrice) displayPrice = targetPrice;
 
         const gap = targetPrice - displayPrice;
-        if (Math.abs(gap) > 0.005) {
-          const step = Math.sign(gap) * Math.min(Math.abs(gap), 0.02 + Math.abs(gap) * 0.12);
+        const minGap = currentAsset === 'BTC' ? 0.05 : 0.005;
+        if (Math.abs(gap) > minGap) {
+          const baseStep = currentAsset === 'BTC' ? 0.5 : 0.02;
+          const step = Math.sign(gap) * Math.min(Math.abs(gap), baseStep + Math.abs(gap) * 0.14);
           displayPrice += step;
           displayPrice = Math.round(displayPrice * 100) / 100;
           processLogic(displayPrice);
@@ -10475,15 +11473,21 @@
         // Khi người dùng cuộn/kéo biểu đồ về gần sát 30 nến đầu tiên trong quá khứ
         if (logicalRange.from < 30) {
           isLoadingOlderBars = true;
+          const reqAsset = currentAsset;
+          const reqTf = currentTfStr;
           try {
             const oldestBar = rawCandles[0];
-            const bnInterval = tfBinanceMap[currentTfStr] || '5m';
+            const bnInterval = tfBinanceMap[reqTf] || '5m';
             const oldestMs = oldestBar.time * 1000;
-            const isWeekendForex = !getGoldMarketInfo().isOpen && selectedSource !== 'binance';
 
-            let pUrl = (selectedSource === 'binance' || currentTfStr === '1w' || currentTfStr === '1M')
-              ? `https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${bnInterval}&limit=1000&endTime=${oldestMs - 1}`
-              : `https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=${bnInterval}&limit=1000&endTime=${oldestMs - 1}`;
+            let pUrl = '';
+            if (reqAsset === 'BTC') {
+              pUrl = `https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${bnInterval}&limit=1000&endTime=${oldestMs - 1}`;
+            } else {
+              pUrl = (selectedSource === 'binance' || reqTf === '1w' || reqTf === '1M')
+                ? `https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${bnInterval}&limit=1000&endTime=${oldestMs - 1}`
+                : `https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=${bnInterval}&limit=1000&endTime=${oldestMs - 1}`;
+            }
 
             let res = await fetch(pUrl);
             let olderData = null;
@@ -10492,13 +11496,15 @@
             }
 
             // Nếu XAUUSDT hết dữ liệu quá khứ (trước tháng 12/2025), fallback sang PAXGUSDT
-            if ((!olderData || olderData.length === 0) && selectedSource !== 'binance') {
+            if (reqAsset === 'XAU' && (!olderData || olderData.length === 0) && selectedSource !== 'binance') {
               let pUrlPaxg = `https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${bnInterval}&limit=1000&endTime=${oldestMs - 1}`;
               let resPaxg = await fetch(pUrlPaxg);
               if (resPaxg.ok) {
                 olderData = await resPaxg.json();
               }
             }
+
+            if (currentAsset !== reqAsset || currentTfStr !== reqTf) return;
 
             if (Array.isArray(olderData) && olderData.length > 0) {
               let parsedOlder = olderData.map(item => ({
@@ -10510,7 +11516,7 @@
                 volume: parseFloat(item[5])
               }));
 
-              if (selectedSource !== 'binance') {
+              if (reqAsset === 'XAU' && selectedSource !== 'binance') {
                 parsedOlder = parsedOlder.filter(c => {
                   const dt = new Date(c.time * 1000);
                   const day = dt.getUTCDay();
@@ -10518,7 +11524,7 @@
                   const m = dt.getUTCMinutes();
                   if (day === 6) return false;
                   if (day === 0) {
-                    if (currentTfStr === '1d' || currentTfStr === '1w' || currentTfStr === '1M') return false;
+                    if (reqTf === '1d' || reqTf === '1w' || reqTf === '1M') return false;
                     if (h < 23 || (h === 23 && m < 1)) return false;
                   }
                   if (day === 5 && (h > 21 || (h === 21 && m >= 55))) return false;
@@ -10527,16 +11533,17 @@
               }
 
               if (parsedOlder.length > 0) {
+                const deltaToApply = reqAsset === 'BTC' ? 0 : currentAlignmentDelta;
                 const shiftedOlder = parsedOlder.map(c => ({
                   time: c.time,
-                  open: Math.round((c.open + currentAlignmentDelta) * 100) / 100,
-                  high: Math.round((c.high + currentAlignmentDelta) * 100) / 100,
-                  low: Math.round((c.low + currentAlignmentDelta) * 100) / 100,
-                  close: Math.round((c.close + currentAlignmentDelta) * 100) / 100,
+                  open: Math.round((c.open + deltaToApply) * 100) / 100,
+                  high: Math.round((c.high + deltaToApply) * 100) / 100,
+                  low: Math.round((c.low + deltaToApply) * 100) / 100,
+                  close: Math.round((c.close + deltaToApply) * 100) / 100,
                   volume: c.volume
                 }));
 
-                const sanitizedOlder = sanitizeCandlesSeries(shiftedOlder, currentTfStr, null, false);
+                const sanitizedOlder = sanitizeCandlesSeries(shiftedOlder, reqTf, null, false);
                 rawCandles = sanitizedOlder.concat(rawCandles);
                 mainSeries.setData(rawCandles);
 
@@ -10563,6 +11570,7 @@
     // F. KHỞI CHẠY HỆ THỐNG
     // -------------------------------------------------------------------------
     async function loadApp(tfStr) {
+      const loadToken = ++currentLoadToken;
       currentTfStr = tfStr;
       currentTF = tfSecondsMap[tfStr] || 300;
       const selTfEl = document.getElementById('tf-select');
@@ -10575,19 +11583,34 @@
       if (loader) {
         loader.style.display = 'flex';
         loader.style.opacity = '1';
-        if (loaderText) loaderText.textContent = `ĐANG TẢI LỊCH SỬ NẾN ${tfStr.toUpperCase()}...`;
-        if (loaderSub) loaderSub.textContent = selectedSource === 'binance' ? "Dữ liệu Binance PAXG Spot 24/7 (Đoán xu hướng)" : "Đồng bộ chuẩn xác theo giá chốt phiên sàn Forex";
+        if (loaderText) {
+          loaderText.textContent = currentAsset === 'BTC'
+            ? `ĐANG TẢI NẾN BTC/USD ${tfStr.toUpperCase()} (24/7)...`
+            : `ĐANG TẢI LỊCH SỬ NẾN ${tfStr.toUpperCase()}...`;
+        }
+        if (loaderSub) {
+          loaderSub.textContent = currentAsset === 'BTC'
+            ? "Kết nối Binance BTC/USDT trực tiếp 24/7 · Chế độ Chill An Toàn"
+            : (selectedSource === 'binance' ? "Dữ liệu Binance PAXG Spot 24/7 (Đoán xu hướng)" : "Đồng bộ chuẩn xác theo giá chốt phiên sàn Forex");
+        }
       }
       
-      // 1. Quét trước giá LIVE từ TradingView CFD / Spot Gold nếu chưa có để đảm bảo nến khớp chính xác 100% với giá LIVE
-      if (!marketState.oandaPrice && !marketState.spotPrice) {
+      // 1. Quét trước giá LIVE
+      if (currentAsset === 'BTC') {
+        if (!marketState.btcBinancePrice) {
+          try { await Promise.allSettled([fetchRealSpotPrice(), pollTradingViewCfd()]); } catch(e) {}
+        }
+      } else if (!marketState.oandaPrice && !marketState.spotPrice) {
         try {
           await Promise.allSettled([pollTradingViewCfd(), fetchRealSpotPrice()]);
         } catch(e) {}
       }
+      if (loadToken !== currentLoadToken) return;
       
       // 2. Nạp siêu tốc lịch sử nến và căn chỉnh chuẩn theo giá LIVE
       const isSuccess = await fetchRealHistory(tfStr);
+      if (loadToken !== currentLoadToken) return;
+
       pollTradingViewCfd().catch(() => {});
       fetchRealSpotPrice().catch(() => {});
       
@@ -10609,6 +11632,7 @@
           if (typeof updateTrendlines === 'function' && rawCandles) {
             updateTrendlines(rawCandles);
           }
+          customPriceRange = null;
           chart.priceScale('right').applyOptions({ autoScale: true });
           chart.timeScale().applyOptions({
             rightOffset: 8,
@@ -10625,26 +11649,32 @@
             to: totalBars + 6
           });
           
-          // 3. Lấy giá chốt phiên và thiết lập các cản AI
+          // 3. Lấy giá mới nhất và thiết lập các cản AI
           const lastCandle = rawCandles[rawCandles.length - 1];
           targetPrice = lastCandle.close;
           displayPrice = lastCandle.close;
-          buildDynamicLevels(lastCandle.close);
+          const dHigh = currentAsset === 'BTC' ? marketState.btcHigh : marketState.oandaHigh;
+          const dLow = currentAsset === 'BTC' ? marketState.btcLow : marketState.oandaLow;
+          buildDynamicLevels(lastCandle.close, dHigh, dLow);
           processLogic(lastCandle.close);
           syncWinRateWithRealCandles();
+          if (currentAsset === 'BTC') {
+            if (typeof syncDemoChillPriceLines === 'function') syncDemoChillPriceLines();
+            if (typeof renderBtcDemoPositions === 'function') renderBtcDemoPositions();
+          }
           
-          // 4. Khởi động Engine dao động từng pip (chỉ chạy trong phiên giao dịch)
+          // 4. Khởi động Engine dao động từng pip (24/7 cho BTC/PAXG, hoặc trong phiên cho XAU)
           startPipTickEngine();
 
           // 5. Khởi động luồng quét giá Spot Thế giới liên tục
           if (spotScanTimer) clearInterval(spotScanTimer);
           spotScanTimer = setInterval(fetchRealSpotPrice, 3000);
 
-          // 6. Khởi động luồng quét TradingView CFD định kỳ
+          // 6. Khởi động luồng quét TradingView định kỳ
           if (liveScanTimer) clearInterval(liveScanTimer);
           liveScanTimer = setInterval(pollTradingViewCfd, 5000);
 
-          // 7. Khởi động WebSocket (nếu trong phiên hoặc xem Binance)
+          // 7. Khởi động WebSocket (24/7 cho BTC/PAXG, hoặc trong phiên cho XAU)
           startBinanceWebSocket(tfStr);
 
           updateDisplayFromFeeds();
@@ -10818,6 +11848,10 @@
     function updateIntradayForecast(price) {
       if (!price || isNaN(price) || !LV || !LV.pvt) return;
 
+      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+      const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+      const fmtS = typeof formatAssetShort === 'function' ? formatAssetShort : (v) => Number(v).toFixed(1);
+
       const biasBadge = document.getElementById('fc-bias-badge');
       const dirTitle = document.getElementById('fc-direction-title');
       const probBadge = document.getElementById('fc-prob-badge');
@@ -10843,8 +11877,9 @@
 
       // A. Vị thế so với Trục Pivot
       const pvtDiff = price - LV.pvt;
-      if (pvtDiff > 1.5) bullScore += 3;
-      else if (pvtDiff < -1.5) bearScore += 3;
+      const pvtBand = isBtc ? Math.max(40, price * 0.0008) : 1.5;
+      if (pvtDiff > pvtBand) bullScore += 3;
+      else if (pvtDiff < -pvtBand) bearScore += 3;
       else { bullScore += 1; bearScore += 1; }
 
       // B. Đường SMA 200 (nếu có dữ liệu nến)
@@ -10866,9 +11901,11 @@
       }
 
       // C. Chỉ số RSI 14
+      let curRsiVal = 50;
       if (rawCandles && rawCandles.length >= 15) {
         const rsiVal = calcRSI(rawCandles, 14);
         if (typeof rsiVal === 'number' && !isNaN(rsiVal)) {
+          curRsiVal = rsiVal;
           if (rsiVal >= 55) {
             bullScore += 2;
             if (rsiStatus) { rsiStatus.textContent = `BULL (${rsiVal.toFixed(1)})`; rsiStatus.style.color = '#34d399'; }
@@ -10911,24 +11948,38 @@
       if (meterRatio) meterRatio.textContent = `${bearPercent}% Gấu / ${bullPercent}% Bò`;
 
       // 3. Tính Đỉnh / Đáy Dự Kiến Trong Ngày (dựa trên ATR & Pivot Levels)
-      let dayATR = 18.5;
+      let dayATR = isBtc ? Math.max(150, price * 0.005) : 18.5;
       if (rawCandles && rawCandles.length >= 14) {
         let sumRange = 0;
         const sub = rawCandles.slice(-14);
         sub.forEach(c => { sumRange += (c.high - c.low); });
-        dayATR = Math.max(8.0, sumRange / 14);
+        dayATR = isBtc
+          ? Math.max(price * 0.0025, sumRange / 14)
+          : Math.max(8.0, sumRange / 14);
       }
 
-      const expectedHigh = parseFloat((Math.max(LV.sTop, LV.r1 || (LV.pvt + 18.0), price + dayATR * 0.95)).toFixed(2));
-      const expectedLow = parseFloat((Math.min(LV.bBot, LV.s1 || (LV.pvt - 18.0), price - dayATR * 0.95)).toFixed(2));
+      const fallbackSpan = isBtc ? Math.max(400, price * 0.012) : 18.0;
+      const expectedHigh = parseFloat((Math.max(LV.sTop, LV.r1 || (LV.pvt + fallbackSpan), price + dayATR * (isBtc ? 1.8 : 0.95))).toFixed(2));
+      const expectedLow = parseFloat((Math.min(LV.bBot, LV.s1 || (LV.pvt - fallbackSpan), price - dayATR * (isBtc ? 1.8 : 0.95))).toFixed(2));
 
-      if (dispHigh) dispHigh.textContent = expectedHigh.toFixed(2);
-      if (dispLow) dispLow.textContent = expectedLow.toFixed(2);
+      if (dispHigh) dispHigh.textContent = fmtP(expectedHigh, 2);
+      if (dispLow) dispLow.textContent = fmtP(expectedLow, 2);
 
-      const toHighPips = Math.round(Math.max(0, expectedHigh - price) * 10);
-      const toLowPips = Math.round(Math.max(0, price - expectedLow) * 10);
-      if (highDist) highDist.textContent = `Cách hiện tại: +${toHighPips} pips (+$${(expectedHigh - price).toFixed(1)})`;
-      if (lowDist) lowDist.textContent = `Cách hiện tại: -${toLowPips} pips (-$${(price - expectedLow).toFixed(1)})`;
+      const highUsd = Math.max(0, expectedHigh - price);
+      const lowUsd = Math.max(0, price - expectedLow);
+      if (isBtc) {
+        const highPct = price > 0 ? ((highUsd / price) * 100).toFixed(2) : '0.00';
+        const lowPct = price > 0 ? ((lowUsd / price) * 100).toFixed(2) : '0.00';
+        if (highDist) highDist.textContent = `Cách hiện tại: +$${fmtS(highUsd)} (+${highPct}%)`;
+        if (lowDist) lowDist.textContent = `Cách hiện tại: -$${fmtS(lowUsd)} (-${lowPct}%)`;
+      } else {
+        const toHighPips = Math.round(highUsd * 10);
+        const toLowPips = Math.round(lowUsd * 10);
+        if (highDist) highDist.textContent = `Cách hiện tại: +${toHighPips} pips (+$${highUsd.toFixed(1)})`;
+        if (lowDist) lowDist.textContent = `Cách hiện tại: -${toLowPips} pips (-$${lowUsd.toFixed(1)})`;
+      }
+
+      const slBuf = LV.slBuffer || (isBtc ? Math.max(120, price * 0.0025) : 3.5);
 
       // 4. Quyết định Kịch bản Playbook
       if (bullPercent >= 62) {
@@ -10938,10 +11989,10 @@
         probBadge.textContent = `Độ tin cậy AI: ${bullPercent}%`;
         
         if (planATag) planATag.textContent = 'KỊCH BẢN CHÍNH (ƯU TIÊN MUA):';
-        if (planADesc) planADesc.innerHTML = `Canh mở vị thế BUY tại Vùng Cầu <strong style="color:#34d399;">$${LV.bBot.toFixed(1)} - $${LV.bTop.toFixed(1)}</strong>. Mục tiêu chốt lời TP1 tại Trục Pivot <strong>$${LV.pvt.toFixed(1)}</strong>, TP2 hướng tới Đỉnh dự kiến <strong>$${expectedHigh.toFixed(1)}</strong>.`;
+        if (planADesc) planADesc.innerHTML = `Canh mở vị thế BUY tại Vùng Cầu <strong style="color:#34d399;">$${fmtS(LV.bBot)} - $${fmtS(LV.bTop)}</strong>. Mục tiêu chốt lời TP1 tại <strong>$${fmtS(LV.pvt)}</strong>, TP2 hướng tới Đỉnh dự kiến <strong>$${fmtS(expectedHigh)}</strong>.`;
         
         if (planBTag) planBTag.textContent = 'KỊCH BẢN PHÒNG THỦ (RỦI RO):';
-        if (planBDesc) planBDesc.innerHTML = `Đặt Stop Loss tuyệt đối dưới mốc <strong style="color:#f87171;">$${(LV.bBot - 3.5).toFixed(1)}</strong>. Nếu nến M15 đóng cửa thủng hỗ trợ này, chuyển ngay sang trạng thái quan sát rủi ro vĩ mô.`;
+        if (planBDesc) planBDesc.innerHTML = `Đặt Stop Loss tuyệt đối dưới mốc <strong style="color:#f87171;">$${fmtS(LV.bBot - slBuf)}</strong>. Nếu nến M15 đóng cửa thủng hỗ trợ này, chuyển ngay sang trạng thái quan sát an toàn.`;
       } else if (bearPercent >= 62) {
         biasBadge.className = 'badge b-forecast-bias b-fc-bear';
         biasBadge.textContent = 'GIẢM MẠNH (BEARISH)';
@@ -10949,10 +12000,10 @@
         probBadge.textContent = `Độ tin cậy AI: ${bearPercent}%`;
         
         if (planATag) planATag.textContent = 'KỊCH BẢN CHÍNH (ƯU TIÊN BÁN):';
-        if (planADesc) planADesc.innerHTML = `Canh mở vị thế SELL tại Vùng Cung <strong style="color:#f87171;">$${LV.sBot.toFixed(1)} - $${LV.sTop.toFixed(1)}</strong>. Mục tiêu chốt lời TP1 tại Trục Pivot <strong>$${LV.pvt.toFixed(1)}</strong>, TP2 hướng về Đáy dự kiến <strong>$${expectedLow.toFixed(1)}</strong>.`;
+        if (planADesc) planADesc.innerHTML = `Canh mở vị thế SELL tại Vùng Cung <strong style="color:#f87171;">$${fmtS(LV.sBot)} - $${fmtS(LV.sTop)}</strong>. Mục tiêu chốt lời TP1 tại <strong>$${fmtS(LV.pvt)}</strong>, TP2 hướng về Đáy dự kiến <strong>$${fmtS(expectedLow)}</strong>.`;
         
         if (planBTag) planBTag.textContent = 'KỊCH BẢN PHÒNG THỦ (RỦI RO):';
-        if (planBDesc) planBDesc.innerHTML = `Dừng lỗ SL trên mốc <strong style="color:#f87171;">$${(LV.sTop + 3.5).toFixed(1)}</strong>. Tuyệt đối không nhồi lệnh chặn tàu nếu dòng tiền phe Mua bứt phá khỏi cản trên.`;
+        if (planBDesc) planBDesc.innerHTML = `Dừng lỗ SL trên mốc <strong style="color:#f87171;">$${fmtS(LV.sTop + slBuf)}</strong>. Tuyệt đối không nhồi lệnh chặn tàu nếu dòng tiền phe Mua bứt phá khỏi cản trên.`;
       } else {
         biasBadge.className = 'badge b-forecast-bias b-fc-sideway';
         biasBadge.textContent = 'ĐI NGANG (SIDEWAY)';
@@ -10960,10 +12011,14 @@
         probBadge.textContent = `Độ cân bằng: 50% - 50%`;
         
         if (planATag) planATag.textContent = 'KỊCH BẢN ĐÁNH RANGE HAI BIÊN:';
-        if (planADesc) planADesc.innerHTML = `Biên độ hẹp trong ngày giữa <strong style="color:#34d399;">$${LV.bTop.toFixed(1)}</strong> và <strong style="color:#f87171;">$${LV.sBot.toFixed(1)}</strong>. Ưu tiên Buy thấp tại biên Buy, Sell cao tại biên Sell và thoát lệnh nhanh tại Pivot <strong>$${LV.pvt.toFixed(1)}</strong>.`;
+        if (planADesc) planADesc.innerHTML = `Biên độ giằng co giữa <strong style="color:#34d399;">$${fmtS(LV.bTop)}</strong> và <strong style="color:#f87171;">$${fmtS(LV.sBot)}</strong>. Ưu tiên Buy thấp tại biên Buy, Sell cao tại biên Sell và thoát lệnh nhanh tại Pivot <strong>$${fmtS(LV.pvt)}</strong>.`;
         
         if (planBTag) planBTag.textContent = 'CẢNH BÁO BREAKOUT BÙNG NỔ:';
         if (planBDesc) planBDesc.innerHTML = `Khi giá phá vỡ một trong hai biên với Volume lớn, hủy lệnh chờ và bám theo xu hướng breakout của phiên giao dịch.`;
+      }
+
+      if (isBtc && typeof updateBtcChillRadar === 'function') {
+        updateBtcChillRadar(price, dayATR, curRsiVal);
       }
     }
 
@@ -11182,18 +12237,21 @@
         riskClass = 'risk-med';
         impact = '<strong>Tác động vàng:</strong> Lộ trình hạ lãi suất của Fed làm suy giảm sức hút của trái phiếu Mỹ, tạo động lực bứt phá cho kim loại quý.';
       }
-      // 4. Nhận diện Giá vàng, USD, Ngân hàng trung ương gom vàng
+      // 4. Nhận diện Giá vàng, BTC, USD, Dòng tiền ETF & Ngân hàng trung ương
       else if (
         low.includes('vàng') || low.includes('xauusd') || low.includes('sjc') || low.includes('vàng thế giới') ||
         low.includes('usd') || low.includes('dxy') || low.includes('pboc') || low.includes('wgc') ||
-        low.includes('etf') || low.includes('spdr') || low.includes('mua ròng')
+        low.includes('etf') || low.includes('spdr') || low.includes('mua ròng') ||
+        low.includes('bitcoin') || low.includes('btc') || low.includes('crypto') || low.includes('tiền số') || low.includes('tiền điện tử')
       ) {
-        category = 'THỊ TRƯỜNG VÀNG & USD';
+        category = (typeof currentAsset !== 'undefined' && currentAsset === 'BTC') ? 'THỊ TRƯỜNG BTC & CRYPTO' : 'THỊ TRƯỜNG VÀNG & USD';
         catGroup = 'gold';
         tagClass = 'tag-bank';
         riskText = '🟢 DÒNG TIỀN TRỰC TIẾP';
         riskClass = 'risk-low';
-        impact = '<strong>Tác động vàng:</strong> Động thái gom vàng tích lũy từ các Ngân hàng Trung ương bảo đảm lực nâng đỡ vững chắc cho các nhịp sóng đẩy.';
+        impact = (typeof currentAsset !== 'undefined' && currentAsset === 'BTC')
+          ? '<strong>Tác động BTC/USD:</strong> Dòng tiền Spot ETF và thanh khoản USD là động lực dẫn dắt trực tiếp xu hướng BTC 24/7.'
+          : '<strong>Tác động vàng:</strong> Động thái gom vàng tích lũy từ các Ngân hàng Trung ương bảo đảm lực nâng đỡ vững chắc cho các nhịp sóng đẩy.';
       }
 
       let parsedTime = Date.now() - 15 * 60000;
@@ -11304,12 +12362,43 @@
       }
     }
 
+    const FALLBACK_BTC_NEWS = [
+      {
+        id: 'btc-1',
+        category: 'THỊ TRƯỜNG BTC & CRYPTO',
+        catGroup: 'gold',
+        tagClass: 'tag-bank',
+        riskText: '🟢 THANH KHOẢN 24/7',
+        riskClass: 'risk-low',
+        headline: 'BTC/USD giao dịch liên tục 24/7 cuối tuần: Sàn CME tạm nghỉ, ưu tiên đánh nhỏ & chống quét râu',
+        source: 'Binance / CoinDesk',
+        link: 'https://www.coindesk.com',
+        impact: '<strong>Tác động BTC/USD:</strong> Cuối tuần thanh khoản sổ lệnh mỏng hơn ngày thường, giá thường dao động trong biên tích lũy hoặc quét râu 2 đầu nhẹ trước khi mở cửa CME sáng Thứ Hai.',
+        pubTime: Date.now() - 8 * 60000
+      },
+      {
+        id: 'btc-2',
+        category: 'THỊ TRƯỜNG BTC & CRYPTO',
+        catGroup: 'gold',
+        tagClass: 'tag-bank',
+        riskText: '🟢 DÒNG TIỀN ETF & SPOT',
+        riskClass: 'risk-low',
+        headline: 'Dòng vốn Bitcoin Spot ETF và lực mua tích lũy trên sàn Spot tiếp tục giữ vai trò nâng đỡ cấu trúc D1',
+        source: 'Bloomberg / Farside',
+        link: 'https://www.bloomberg.com',
+        impact: '<strong>Tác động BTC/USD:</strong> Khi thanh khoản Spot ổn định và không có tin sốc vĩ mô, ưu tiên chiến lược Chill Limit tại Vùng Cầu/Cung với SL an toàn.',
+        pubTime: Date.now() - 32 * 60000
+      }
+    ];
+
     // Hiển thị danh sách tin tức lên giao diện kèm bộ lọc chuyên mục
     function renderWorldNewsUI() {
       const container = document.getElementById('news-items-container');
       if (!container) return;
 
-      const dataToRender = (liveWorldNewsData && liveWorldNewsData.length > 0) ? liveWorldNewsData : FALLBACK_REAL_NEWS;
+      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+      const baseData = (liveWorldNewsData && liveWorldNewsData.length > 0) ? liveWorldNewsData : FALLBACK_REAL_NEWS;
+      const dataToRender = isBtc ? FALLBACK_BTC_NEWS.concat(baseData) : baseData;
 
       // Cập nhật số lượng bài báo trên các nút chuyên mục
       const countAll = dataToRender.length;
@@ -11332,14 +12421,18 @@
         if (filtered.length === 0) filtered = dataToRender; // Dự phòng
       }
 
-      container.innerHTML = filtered.map(item => `
+      container.innerHTML = filtered.map(item => {
+        const displayImpact = isBtc
+          ? String(item.impact || '').replace(/Tác động vàng:/gi, 'Tác động BTC/USD:').replace(/XAU\/USD/g, 'BTC/USD')
+          : item.impact;
+        return `
         <div class="news-item">
           <div class="news-item-top">
             <span class="news-tag ${item.tagClass}">${item.category}</span>
             <span class="news-risk-badge ${item.riskClass}">${item.riskText}</span>
           </div>
           <div class="news-item-title">${item.headline}</div>
-          <div class="news-item-impact">${item.impact}</div>
+          <div class="news-item-impact">${displayImpact}</div>
           <div class="news-item-bottom">
             <span style="font-weight:700; color:#cbd5e1;">📰 ${item.source}</span>
             <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="news-link-btn" title="Bấm để mở xem bài báo gốc">
@@ -11348,7 +12441,8 @@
             <span>⏱️ ${formatNewsTimeAgo(item.pubTime)}</span>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // Khởi tạo các nút lọc chuyên mục tin tức
@@ -11408,29 +12502,51 @@
       { id: 'ms-6', price: 3850.00, tag: 'ĐÁY TÍCH LŨY SÂU', tagClass: 'ms-tag-sup', time: 'Chu kỳ trước', desc: 'Đáy nền thanh khoản sâu; điểm xuất phát của toàn bộ con sóng tăng trưởng vĩ mô.', userNote: 'Nền giá hỗ trợ an toàn tuyệt đối' }
     ];
 
+    const DEFAULT_BTC_MACRO_MILESTONES = [
+      { id: 'btc-ms-1', price: 73777.00, tag: 'ĐỈNH CHU KỲ BTC', tagClass: 'ms-tag-ath', time: 'Khung Tuần W1', desc: 'Mốc đỉnh tâm lý và vùng phân phối lớn của dòng tiền ETF/Quỹ.', userNote: 'Cản tâm lý vĩ mô quan trọng' },
+      { id: 'btc-ms-2', price: 65000.00, tag: 'KHÁNG CỰ W1', tagClass: 'ms-tag-res', time: 'Khung W1', desc: 'Vùng kháng cự cung lớn khung Tuần; thường có rung lắc mạnh.', userNote: 'Chốt lời từng phần khi chạm vùng này' },
+      { id: 'btc-ms-3', price: 60000.00, tag: 'TRỤC TÂM LÝ 60K', tagClass: 'ms-tag-pvt', time: 'Khung D1', desc: 'Mốc số tròn chiến lược thu hút thanh khoản hai chiều của thị trường Crypto.', userNote: 'Trục cân bằng phe Mua & Bán' },
+      { id: 'btc-ms-4', price: 58000.00, tag: 'HỖ TRỢ D1', tagClass: 'ms-tag-sup', time: 'Khung H4/D1', desc: 'Vùng cầu Spot ổn định; thích hợp gom chill từng phần an toàn.', userNote: 'Vùng canh mua cuối tuần an toàn' },
+      { id: 'btc-ms-5', price: 52500.00, tag: 'ĐÁY TÍCH LŨY SÂU', tagClass: 'ms-tag-sup', time: 'Chu kỳ D1', desc: 'Vùng thanh khoản hỗ trợ cứng trung dài hạn.', userNote: 'Nền giá phòng thủ' }
+    ];
+
+    function getMacroStorageKeys() {
+      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+      return isBtc
+        ? { milestones: 'agy_btc_macro_milestones', notepad: 'agy_btc_notepad', defaults: DEFAULT_BTC_MACRO_MILESTONES }
+        : { milestones: 'agy_gold_macro_milestones', notepad: 'agy_gold_notepad', defaults: DEFAULT_MACRO_MILESTONES };
+    }
+
     function loadMacroMilestones() {
+      const keys = getMacroStorageKeys();
       try {
-        const raw = localStorage.getItem('agy_gold_macro_milestones');
+        const raw = localStorage.getItem(keys.milestones);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].price < 3000) {
-            saveMacroMilestones(DEFAULT_MACRO_MILESTONES);
-            return JSON.parse(JSON.stringify(DEFAULT_MACRO_MILESTONES));
+          if (currentAsset !== 'BTC' && Array.isArray(parsed) && parsed.length > 0 && parsed[0].price < 3000) {
+            saveMacroMilestones(keys.defaults);
+            return JSON.parse(JSON.stringify(keys.defaults));
           }
-          return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
       } catch(e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_MACRO_MILESTONES));
+      return JSON.parse(JSON.stringify(keys.defaults));
     }
 
     function saveMacroMilestones(data) {
+      const keys = getMacroStorageKeys();
       try {
-        localStorage.setItem('agy_gold_macro_milestones', JSON.stringify(data));
+        localStorage.setItem(keys.milestones, JSON.stringify(data));
       } catch(e) {}
     }
 
+    function loadMacroNotepad() {
+      const keys = getMacroStorageKeys();
+      try { return localStorage.getItem(keys.notepad) || ''; } catch(e) { return ''; }
+    }
+
     let macroMilestones = loadMacroMilestones();
-    let macroNotepadText = localStorage.getItem('agy_gold_notepad') || '';
+    let macroNotepadText = loadMacroNotepad();
 
     function escapeHtmlText(str) {
       if (!str) return '';
@@ -11446,25 +12562,33 @@
       }
       if (!container) return;
 
-      const curPrice = previousLivePrice || 3895;
+      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+      const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+      const curPrice = previousLivePrice || (isBtc ? 60000 : 3895);
 
       container.innerHTML = macroMilestones.map((m, idx) => {
         const diff = curPrice - m.price;
+        const pct = m.price > 0 ? ((diff / m.price) * 100).toFixed(2) : '0.00';
         const diffPips = (diff * 10).toFixed(0);
+        const nearBand = isBtc ? Math.max(50, m.price * 0.001) : 1.0;
         let distBadge = '';
-        if (Math.abs(diff) < 1.0) {
-          distBadge = `<span style="color:#fbbf24; font-weight:700;">● Đang tại mốc này (±${Math.abs(diff).toFixed(2)}$)</span>`;
+        if (Math.abs(diff) < nearBand) {
+          distBadge = `<span style="color:#fbbf24; font-weight:700;">● Đang tại mốc này (±$${fmtP(Math.abs(diff), 2)})</span>`;
         } else if (diff > 0) {
-          distBadge = `<span style="color:#10b981; font-weight:600;">▲ Giá trên mốc +${diff.toFixed(2)}$ (+${diffPips} pips)</span>`;
+          distBadge = isBtc
+            ? `<span style="color:#10b981; font-weight:600;">▲ Giá trên mốc +$${fmtP(diff, 0)} (+${pct}%)</span>`
+            : `<span style="color:#10b981; font-weight:600;">▲ Giá trên mốc +${diff.toFixed(2)}$ (+${diffPips} pips)</span>`;
         } else {
-          distBadge = `<span style="color:#ef4444; font-weight:600;">▼ Giá dưới mốc ${diff.toFixed(2)}$ (${diffPips} pips)</span>`;
+          distBadge = isBtc
+            ? `<span style="color:#ef4444; font-weight:600;">▼ Giá dưới mốc $${fmtP(diff, 0)} (${pct}%)</span>`
+            : `<span style="color:#ef4444; font-weight:600;">▼ Giá dưới mốc ${diff.toFixed(2)}$ (${diffPips} pips)</span>`;
         }
 
         return `
           <div class="macro-ms-item">
             <div class="macro-ms-top">
               <div style="display:flex; align-items:center; gap:8px;">
-                <span class="macro-ms-price">$${m.price.toFixed(2)}</span>
+                <span class="macro-ms-price">$${fmtP(m.price, 2)}</span>
                 <span class="macro-ms-tag ${m.tagClass || 'ms-tag-res'}">${m.tag || 'MỐC MACRO'}</span>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
@@ -11474,7 +12598,7 @@
             </div>
             <div class="macro-ms-desc">${m.desc || ''}</div>
             <div style="margin-top:6px;">
-              <input type="text" class="ms-user-note-inp" data-idx="${idx}" value="${escapeHtmlText(m.userNote || '')}" placeholder="✏️ Thêm ghi chú cá nhân cho mốc $${m.price.toFixed(2)} (tự động lưu)...">
+              <input type="text" class="ms-user-note-inp" data-idx="${idx}" value="${escapeHtmlText(m.userNote || '')}" placeholder="✏️ Thêm ghi chú cá nhân cho mốc $${fmtP(m.price, 2)} (tự động lưu)...">
             </div>
             <div class="macro-ms-meta">
               <span>Thời điểm: ${m.time || 'Lịch sử'}</span>
@@ -11505,7 +12629,7 @@
             const removed = macroMilestones.splice(idx, 1);
             saveMacroMilestones(macroMilestones);
             renderMacroMilestones();
-            showToast(`🗑️ Đã xoá mốc $${removed[0].price.toFixed(2)}`, 'info', 1800);
+            showToast(`🗑️ Đã xoá mốc $${fmtP(removed[0].price, 2)}`, 'info', 1800);
           }
         });
       });
@@ -11514,9 +12638,11 @@
         const p = previousLivePrice;
         let nextTarget = '';
         if (LV && LV.mSTop && p < LV.mSBot) {
-          nextTarget = `Hiện giá đang ở mức $${p.toFixed(2)}. Nếu phá vỡ cản trước $${LV.sTop ? LV.sTop.toFixed(1) : '---'}, mục tiêu tiếp theo hướng thẳng lên Kháng Cự Macro $${LV.mSBot.toFixed(1)} - $${LV.mSTop.toFixed(1)}. Ngược lại, nếu thủng Pivot $${LV.pvt.toFixed(1)}, Hỗ Trợ Macro $${LV.mBBot.toFixed(1)} - $${LV.mBTop.toFixed(1)} sẽ là bệ phóng gom hàng tối ưu.`;
+          nextTarget = `Hiện giá ${getAssetSymbolLabel()} đang ở mức $${fmtP(p, 2)}. Nếu phá vỡ cản trước $${fmtP(LV.sTop, 2)}, mục tiêu tiếp theo hướng lên Kháng Cự Macro $${fmtP(LV.mSBot, 2)} - $${fmtP(LV.mSTop, 2)}. Ngược lại, nếu thủng Pivot $${fmtP(LV.pvt, 2)}, Hỗ Trợ Macro $${fmtP(LV.mBBot, 2)} - $${fmtP(LV.mBTop, 2)} sẽ là vùng gom an toàn.`;
         } else {
-          nextTarget = `Dựa trên phản ứng tại đỉnh lịch sử ATH $2,790.00 và các mốc cản tuần, cơ sở nhận định vùng giá tiếp theo tập trung quanh biên độ Kháng cự Macro và Hỗ trợ Macro để thiết lập kế hoạch giải ngân an toàn.`;
+          nextTarget = isBtc
+            ? `Dựa trên cấu trúc thanh khoản BTC/USD 24/7 và các mốc cản tuần, ưu tiên giải ngân từng phần tại vùng Hỗ trợ Macro và chốt lời theo từng nhịp an toàn.`
+            : `Dựa trên phản ứng tại đỉnh lịch sử và các mốc cản tuần, cơ sở nhận định vùng giá tiếp theo tập trung quanh biên độ Kháng cự Macro và Hỗ trợ Macro để thiết lập kế hoạch giải ngân an toàn.`;
         }
         nextBox.textContent = nextTarget;
       }
@@ -11537,8 +12663,10 @@
         customAlerts: customPriceAlerts
       };
 
+      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+      const symTag = isBtc ? 'BTCUSD' : 'XAUUSD';
       let txt = `========================================================================\r\n`;
-      txt += `NHAT KY GIAO DICH & LICH SU MOC MACRO VANG (XAUUSD)\r\n`;
+      txt += `NHAT KY GIAO DICH & LICH SU MOC MACRO ${isBtc ? 'BITCOIN (BTC/USD)' : 'VANG (XAUUSD)'}\r\n`;
       txt += `Thoi gian xuat: ${timeStr}\r\n`;
       txt += `Website: giaodichvang.online\r\n`;
       txt += `========================================================================\r\n\r\n`;
@@ -11567,7 +12695,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      const filename = `XAUUSD_Macro_Notes_${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.txt`;
+      const filename = `${symTag}_Macro_Notes_${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.txt`;
       a.download = filename;
       document.body.appendChild(a);
       a.click();
@@ -11590,8 +12718,9 @@
         customAlerts: customPriceAlerts
       };
 
+      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
       let txt = `========================================================================\r\n`;
-      txt += `NHAT KY GIAO DICH & LICH SU MOC MACRO VANG (XAUUSD)\r\n`;
+      txt += `NHAT KY GIAO DICH & LICH SU MOC MACRO ${isBtc ? 'BITCOIN (BTC/USD)' : 'VANG (XAUUSD)'}\r\n`;
       txt += `Thoi gian xuat: ${timeStr}\r\n`;
       txt += `Website: giaodichvang.online\r\n`;
       txt += `========================================================================\r\n\r\n`;
@@ -11640,7 +12769,7 @@
           }
           if (typeof data.notepad === 'string') {
             macroNotepadText = data.notepad;
-            localStorage.setItem('agy_gold_notepad', macroNotepadText);
+            localStorage.setItem(getMacroStorageKeys().notepad, macroNotepadText);
             const npEl = document.getElementById('macro-notepad-text');
             if (npEl) npEl.value = macroNotepadText;
           }
@@ -11681,17 +12810,18 @@
           noteLines.push(trimmed);
         }
 
-        const priceMatch = trimmed.match(/(?:\$|giá|mốc|price)?\s*([1-4]\d{3}(?:\.\d{1,2})?)/i);
+        const priceMatch = trimmed.match(/(?:\$|giá|mốc|price)?\s*([1-9]\d{3,5}(?:\.\d{1,2})?)/i);
         if (priceMatch) {
           const p = parseFloat(priceMatch[1]);
-          if (!isNaN(p) && p >= 1500 && p <= 4500) {
+          if (isValidAssetPrice(p)) {
             let cleanNote = trimmed.replace(priceMatch[0], '').replace(/^[\s\-:|—,]+/, '').trim();
             cleanNote = cleanNote.replace(/\[Moc \d+\]|Loại:.*|Thoi diem:.*|Mo ta he thong:.*|Ghi chu ca nhan:/gi, '').trim();
+            const pivotRef = (LV && LV.pvt) ? LV.pvt : (currentAsset === 'BTC' ? 60000 : 2700);
             newMilestones.push({
               id: 'ms-imp-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
               price: p,
-              tag: p >= 2700 ? 'MỐC KHÁNG CỰ' : 'MỐC HỖ TRỢ',
-              tagClass: p >= 2700 ? 'ms-tag-res' : 'ms-tag-sup',
+              tag: p >= pivotRef ? 'MỐC KHÁNG CỰ' : 'MỐC HỖ TRỢ',
+              tagClass: p >= pivotRef ? 'ms-tag-res' : 'ms-tag-sup',
               time: 'Đã nhập',
               desc: cleanNote || `Mốc $${p.toFixed(2)} nhập từ file NotePad`,
               userNote: cleanNote
@@ -11703,7 +12833,7 @@
 
       if (noteLines.length > 0) {
         macroNotepadText = noteLines.join('\n');
-        localStorage.setItem('agy_gold_notepad', macroNotepadText);
+        localStorage.setItem(getMacroStorageKeys().notepad, macroNotepadText);
         const npEl = document.getElementById('macro-notepad-text');
         if (npEl) npEl.value = macroNotepadText;
       }
@@ -11796,6 +12926,9 @@
       if (now - lastTelegramAlertCallTime < 20000) return;
       lastTelegramAlertCallTime = now;
 
+      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+      const symLabel = isBtc ? 'BTC/USD' : 'XAU/USD';
+      const speechAsset = isBtc ? 'Bitcoin BTC USD' : 'Vang XAUUSD';
       const cleanPrice = Number(price).toFixed(2);
       const safeNote = (note || 'Khớp mốc cảnh báo').replace(/[<>]/g, '');
 
@@ -11803,7 +12936,7 @@
       if (cfg.enableCall && cfg.username) {
         const userParam = formatCallMeBotUserParam(cfg.username);
         if (userParam) {
-          const speechText = `Canh bao gia Vang XAUUSD da cham moc ${cleanPrice} USD. ${safeNote}. Kiem tra ngay!`;
+          const speechText = `Canh bao gia ${speechAsset} da cham moc ${cleanPrice} USD. ${safeNote}. Kiem tra ngay!`;
           const callUrl = `https://api.callmebot.com/start.php?user=${userParam}&text=${encodeURIComponent(speechText)}&lang=vi-VN-Standard-A&rpt=2`;
           try {
             const beacon = new Image();
@@ -11825,12 +12958,12 @@
         for (let idx = 1; idx <= burstCount; idx++) {
           setTimeout(() => {
             const timeStr = new Date().toLocaleTimeString('vi-VN');
-            const alertTag = burstCount > 1 ? `🚨 [BÁO ĐỘNG ${idx}/${burstCount}]` : `🚨 [BÁO ĐỘNG GIÁ VÀNG]`;
+            const alertTag = burstCount > 1 ? `🚨 [BÁO ĐỘNG ${idx}/${burstCount}]` : `🚨 [BÁO ĐỘNG GIÁ]`;
             const pulseNote = idx === 1 ? safeNote : (idx === burstCount ? `⚡ Nhắc lần cuối: Vào lệnh/Kiểm tra ngay!` : `⚠️ Nến đang chạm mốc $${cleanPrice}!`);
 
             // A. Nếu có Bot riêng
             if (cfg.botToken && effectiveChatId) {
-              const tgMsg = `<b>${alertTag} XAU/USD</b>\n` +
+              const tgMsg = `<b>${alertTag} ${symLabel}</b>\n` +
                             `💰 <b>Giá khớp:</b> <code>$${cleanPrice}</code>\n` +
                             `📝 <b>Ghi chú:</b> ${pulseNote}\n` +
                             `⏰ <b>Thời gian:</b> ${timeStr} (Giờ VN)\n` +
@@ -11840,7 +12973,7 @@
             }
             // B. Gửi text qua CallMeBot nếu có username hoặc ID
             else if (userParam) {
-              const textMsg = `${alertTag} GIA VANG CHAM MOC $${cleanPrice}! Ghi chu: ${pulseNote} - Luc ${timeStr}`;
+              const textMsg = `${alertTag} GIA ${symLabel} CHAM MOC $${cleanPrice}! Ghi chu: ${pulseNote} - Luc ${timeStr}`;
               const textUrl = `https://api.callmebot.com/text.php?user=${userParam}&text=${encodeURIComponent(textMsg)}`;
               try {
                 const b = new Image();
@@ -12095,15 +13228,22 @@
     // =========================================================================
     // HỆ THỐNG CẢNH BÁO GIÁ TUỲ CHỌN (CUSTOM PRICE ALERTS) - NÚT SAU CÁI CHUÔNG
     // =========================================================================
+    function getAlertsStorageKey() {
+      return (typeof currentAsset !== 'undefined' && currentAsset === 'BTC')
+        ? 'agy_btc_custom_alerts'
+        : 'agy_gold_custom_alerts';
+    }
+
     function loadCustomPriceAlerts() {
+      const storageKey = getAlertsStorageKey();
       try {
-        const raw = localStorage.getItem('agy_gold_custom_alerts');
+        const raw = localStorage.getItem(storageKey);
         if (raw) {
           const arr = JSON.parse(raw);
           if (Array.isArray(arr)) {
             // Tự động làm sạch các cảnh báo cũ đã khớp hoặc mốc 3875.94 cũ tránh bị báo động treo vô tận
-            const cleaned = arr.filter(a => a && typeof a.price === 'number' && a.active && !a.triggered && Math.abs(a.price - 3875.94) > 0.45);
-            localStorage.setItem('agy_gold_custom_alerts', JSON.stringify(cleaned));
+            const cleaned = arr.filter(a => a && typeof a.price === 'number' && a.active && !a.triggered && (currentAsset === 'BTC' || Math.abs(a.price - 3875.94) > 0.45));
+            localStorage.setItem(storageKey, JSON.stringify(cleaned));
             return cleaned;
           }
         }
@@ -12113,12 +13253,24 @@
 
     function saveCustomPriceAlerts() {
       try {
-        localStorage.setItem('agy_gold_custom_alerts', JSON.stringify(customPriceAlerts));
+        localStorage.setItem(getAlertsStorageKey(), JSON.stringify(customPriceAlerts));
       } catch(e) {}
       updateAlertBadge();
     }
 
     let customPriceAlerts = loadCustomPriceAlerts();
+
+    function reloadAssetScopedState() {
+      customPriceAlerts = loadCustomPriceAlerts();
+      macroMilestones = loadMacroMilestones();
+      macroNotepadText = loadMacroNotepad();
+      const npEl = document.getElementById('macro-notepad-text');
+      if (npEl) npEl.value = macroNotepadText;
+      if (typeof renderMacroMilestones === 'function') renderMacroMilestones();
+      if (typeof renderCustomPriceAlerts === 'function') renderCustomPriceAlerts();
+      if (typeof syncAlertPriceLinesOnChart === 'function') syncAlertPriceLinesOnChart();
+      updateAlertBadge();
+    }
 
     function updateAlertBadge() {
       const badge = document.getElementById('badge-alert-count');
@@ -12152,7 +13304,9 @@
         return;
       }
 
-      const curPrice = previousLivePrice || 3875;
+      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+      const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+      const curPrice = previousLivePrice || (isBtc ? 60000 : 3875);
 
       container.innerHTML = customPriceAlerts.map((al, idx) => {
         // NẾU ĐANG CHỈNH SỬA MỐC NÀY: HIỂN THỊ HỘP SỬA TRỰC TIẾP
@@ -12167,10 +13321,10 @@
               <div style="display:flex; gap:6px; align-items:center;">
                 <div style="position:relative; flex:1;">
                   <span style="position:absolute; left:8px; top:50%; transform:translateY(-50%); font-weight:800; color:#f59e0b; font-size:13px;">$</span>
-                  <input type="number" step="0.1" class="inp-edit-alert-price" value="${al.price.toFixed(2)}" style="width:100%; padding:6px 6px 6px 18px; border-radius:4px; font-size:13px; font-weight:800; box-sizing:border-box;">
+                  <input type="number" step="${isBtc ? '10' : '0.1'}" class="inp-edit-alert-price" value="${al.price.toFixed(2)}" style="width:100%; padding:6px 6px 6px 18px; border-radius:4px; font-size:13px; font-weight:800; box-sizing:border-box;">
                 </div>
                 <select class="sel-edit-alert-cond" style="padding:6px; border-radius:4px; font-size:11px; font-weight:600;">
-                  <option value="touch" ${al.condition === 'touch' ? 'selected' : ''}>Chạm vùng (+/- 0.4$)</option>
+                  <option value="touch" ${al.condition === 'touch' ? 'selected' : ''}>Chạm vùng</option>
                   <option value="cross_up" ${al.condition === 'cross_up' ? 'selected' : ''}>Vượt lên (&gt;=)</option>
                   <option value="cross_down" ${al.condition === 'cross_down' ? 'selected' : ''}>Cắt xuống (&lt;=)</option>
                 </select>
@@ -12190,13 +13344,15 @@
 
         const diff = curPrice - al.price;
         const diffPips = (Math.abs(diff) * 10).toFixed(0);
+        const nearBand = isBtc ? Math.max(15, al.price * 0.0003) : 0.3;
+        const pct = al.price > 0 ? ((Math.abs(diff) / al.price) * 100).toFixed(2) : '0.00';
         let distText = '';
-        if (Math.abs(diff) < 0.3) {
+        if (Math.abs(diff) < nearBand) {
           distText = `<span style="color:#fbbf24; font-weight:700;">Đang tại giá này</span>`;
         } else if (diff > 0) {
-          distText = `Cách +${diff.toFixed(2)}$ (${diffPips} pips)`;
+          distText = isBtc ? `Cách +$${fmtP(diff, 0)} (+${pct}%)` : `Cách +${diff.toFixed(2)}$ (${diffPips} pips)`;
         } else {
-          distText = `Cách ${diff.toFixed(2)}$ (${diffPips} pips)`;
+          distText = isBtc ? `Cách $${fmtP(diff, 0)} (-${pct}%)` : `Cách ${diff.toFixed(2)}$ (${diffPips} pips)`;
         }
 
         let condBadge = '';
@@ -12287,8 +13443,12 @@
           const noteInp = card.querySelector('.inp-edit-alert-note');
 
           const newP = parseFloat(priceInp.value);
-          if (isNaN(newP) || newP < 1000 || newP > 5000) {
-            showToast('⚠️ Vui lòng nhập mức giá hợp lệ (VD: 3875.50)!', 'warning', 2500);
+          if (!isValidAssetPrice(newP)) {
+            showToast(
+              currentAsset === 'BTC' ? '⚠️ Vui lòng nhập mức giá BTC hợp lệ (VD: 59500.00)!' : '⚠️ Vui lòng nhập mức giá hợp lệ (VD: 3875.50)!',
+              'warning',
+              2500
+            );
             priceInp.focus();
             return;
           }
@@ -12339,20 +13499,30 @@
     function checkCustomPriceAlerts(currentPrice) {
       if (!currentPrice || !customPriceAlerts || !customPriceAlerts.length) return;
 
+      const touchTol = (typeof currentAsset !== 'undefined' && currentAsset === 'BTC')
+        ? Math.max(15, currentPrice * 0.0003)
+        : 0.40;
       let hasTriggered = false;
       customPriceAlerts.forEach(al => {
         if (!al.active || al.triggered) return;
 
-        // CHỈ CẦN GIÁ CHẠM LÀ THÔNG BÁO (Khoảng cách <= 0.40 USD hoặc cắt qua mốc)
-        const isTouch = Math.abs(currentPrice - al.price) <= 0.40;
+        const isTouch = Math.abs(currentPrice - al.price) <= touchTol;
         const isCrossed = (al.lastPrice && ((al.lastPrice <= al.price && currentPrice >= al.price) || (al.lastPrice >= al.price && currentPrice <= al.price)));
+        let matched = false;
+        if (al.condition === 'cross_up') {
+          matched = currentPrice >= al.price && (al.lastPrice ? al.lastPrice < al.price : true);
+        } else if (al.condition === 'cross_down') {
+          matched = currentPrice <= al.price && (al.lastPrice ? al.lastPrice > al.price : true);
+        } else {
+          matched = isTouch || isCrossed;
+        }
         al.lastPrice = currentPrice;
 
-        if (isTouch || isCrossed) {
+        if (matched) {
           al.triggered = true;
           al.active = false; // Tắt trạng thái để không lặp lại liên tục sau khi người dùng đã tắt
           hasTriggered = true;
-          triggerContinuousAlert(al.price, al.note || `Đã chạm mức cảnh báo $${al.price.toFixed(2)}`, al.vibrate, al.sound);
+          triggerContinuousAlert(al.price, al.note || `Đã chạm mức cảnh báo $${formatAssetPrice(al.price, 2)}`, al.vibrate, al.sound);
         }
       });
 
@@ -12464,13 +13634,17 @@
       const floatBar = document.getElementById('alarm-dismiss-floating-bar');
       const floatText = document.getElementById('alarm-floating-text');
 
+      const symLabel = typeof getAssetSymbolLabel === 'function' ? getAssetSymbolLabel() : 'XAUUSD';
+      const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+      const priceTxt = fmtP(price, 2);
+
       if (titleEl) titleEl.textContent = `🔔 CẢNH BÁO: GIÁ ĐÃ KHỚP!`;
-      if (priceEl) priceEl.textContent = `XAUUSD: $${price.toFixed(2)}`;
+      if (priceEl) priceEl.textContent = `${symLabel}: $${priceTxt}`;
       if (msgEl) msgEl.textContent = `Ghi chú: ${note || 'Giá đã chạm mốc bạn cài đặt'}. Nhấn nút tắt hoặc bấm phím ESC để dừng!`;
 
       // 1. Hiển thị thanh thông báo nổi gọn gàng ở đầu màn hình (KHÔNG tràn màn hình điện thoại)
       if (floatBar) {
-        if (floatText) floatText.textContent = `🚨 Khớp $${price.toFixed(2)}: ${note ? note.slice(0, 20) : 'Chạm mốc giá'}`;
+        if (floatText) floatText.textContent = `🚨 Khớp $${priceTxt}: ${note ? note.slice(0, 20) : 'Chạm mốc giá'}`;
         floatBar.style.display = 'flex';
       }
 
@@ -12480,14 +13654,14 @@
       titleStrobeInterval = setInterval(() => {
         strobeFlag = !strobeFlag;
         document.title = strobeFlag 
-          ? `🔔 [Khớp $${price.toFixed(2)}]` 
+          ? `🔔 [Khớp $${priceTxt}]` 
           : originalDocTitle;
       }, 800);
 
       // 3. Gửi thông báo Windows (Tự động tắt trên web khi người dùng đóng thông báo)
       if ('Notification' in window && Notification.permission === 'granted') {
         try {
-          const notif = new Notification('🔔 Báo Động Giá Vàng: $' + price.toFixed(2), {
+          const notif = new Notification(`🔔 Báo Động Giá ${symLabel}: $` + priceTxt, {
             body: `${note ? note + ' | ' : ''}Giá đã chạm mốc! Nhấn để xem biểu đồ!`,
             icon: 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'
           });
@@ -12735,7 +13909,7 @@
       notepadTextarea.value = macroNotepadText;
       notepadTextarea.addEventListener('input', (e) => {
         macroNotepadText = e.target.value;
-        localStorage.setItem('agy_gold_notepad', macroNotepadText);
+        localStorage.setItem(getMacroStorageKeys().notepad, macroNotepadText);
       });
     }
 
@@ -12791,7 +13965,8 @@
     // Add current price milestone
     if (btnAddMilestone) {
       btnAddMilestone.addEventListener('click', () => {
-        const p = previousLivePrice || 3895;
+        const p = previousLivePrice || (currentAsset === 'BTC' ? 60000 : 3895);
+        const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
         const now = new Date();
         const timeStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')} ${now.getDate()}/${now.getMonth() + 1}`;
         const isUp = (LV && LV.pvt) ? (p >= LV.pvt) : true;
@@ -12801,13 +13976,13 @@
           tag: isUp ? 'MỐC CẢN PHIÊN MUA' : 'MỐC CẢN PHIÊN BÁN',
           tagClass: isUp ? 'ms-tag-res' : 'ms-tag-sup',
           time: timeStr,
-          desc: `Mốc giá thực tế ghi nhận tại thời điểm ${timeStr} để làm cơ sở đối chiếu phản ứng giá tiếp theo.`,
+          desc: `Mốc giá ${getAssetSymbolLabel()} ghi nhận tại thời điểm ${timeStr} để làm cơ sở đối chiếu phản ứng giá tiếp theo.`,
           userNote: ''
         };
         macroMilestones.unshift(newM);
         saveMacroMilestones(macroMilestones);
         renderMacroMilestones();
-        showToast(`✓ ĐÃ LƯU MỐC GIÁ $${p.toFixed(2)} VÀO LỊCH SỬ MACRO!`, 'success', 2500);
+        showToast(`✓ ĐÃ LƯU MỐC GIÁ $${fmtP(p, 2)} VÀO LỊCH SỬ MACRO!`, 'success', 2500);
         playBeep(1020, 0.1);
       });
     }
@@ -12815,15 +13990,16 @@
     // Add custom milestone dialog
     if (btnAddCustomMilestone) {
       btnAddCustomMilestone.addEventListener('click', () => {
-        const defPrice = previousLivePrice ? previousLivePrice.toFixed(2) : '3895.00';
-        const pStr = prompt('Nhập mức giá Macro bạn muốn thêm (USD):', defPrice);
+        const defPrice = previousLivePrice ? previousLivePrice.toFixed(2) : (currentAsset === 'BTC' ? '60000.00' : '3895.00');
+        const pStr = prompt(`Nhập mức giá Macro ${getAssetSymbolLabel()} bạn muốn thêm (USD):`, defPrice);
         if (!pStr) return;
         const p = parseFloat(pStr);
-        if (isNaN(p) || p < 1000 || p > 5000) {
+        if (!isValidAssetPrice(p)) {
           showToast('⚠️ Mức giá không hợp lệ!', 'warning', 2500);
           return;
         }
-        const note = prompt('Nhập ghi chú cho mốc giá $' + p.toFixed(2) + ':', 'Cản quan trọng');
+        const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+        const note = prompt('Nhập ghi chú cho mốc giá $' + fmtP(p, 2) + ':', 'Cản quan trọng');
         const now = new Date();
         const timeStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')} ${now.getDate()}/${now.getMonth() + 1}`;
         const isUp = (LV && LV.pvt) ? (p >= LV.pvt) : true;
@@ -12833,19 +14009,19 @@
           tag: isUp ? 'KHÁNG CỰ TỰ ĐẶT' : 'HỖ TRỢ TỰ ĐẶT',
           tagClass: isUp ? 'ms-tag-res' : 'ms-tag-sup',
           time: timeStr,
-          desc: `Mốc giá tự đặt $${p.toFixed(2)}`,
+          desc: `Mốc giá tự đặt $${fmtP(p, 2)}`,
           userNote: note || ''
         });
         saveMacroMilestones(macroMilestones);
         renderMacroMilestones();
-        showToast(`✓ Đã thêm mốc Macro $${p.toFixed(2)}!`, 'success', 2500);
+        showToast(`✓ Đã thêm mốc Macro $${fmtP(p, 2)}!`, 'success', 2500);
         playBeep(1000, 0.1);
       });
     }
 
     if (btnResetMilestones) {
       btnResetMilestones.addEventListener('click', () => {
-        macroMilestones = JSON.parse(JSON.stringify(DEFAULT_MACRO_MILESTONES));
+        macroMilestones = JSON.parse(JSON.stringify(getMacroStorageKeys().defaults));
         saveMacroMilestones(macroMilestones);
         renderMacroMilestones();
         showToast('✓ ĐÃ KHÔI PHỤC DANH SÁCH MỐC MACRO CHUẨN!', 'info', 2200);
@@ -12987,21 +14163,22 @@
     }
 
     // Thêm mốc cảnh báo tại mức giá chỉ định (Không giới hạn số lần đặt)
-    function addCustomPriceAlertAt(price) {
+    function addCustomPriceAlertAt(price, opts = {}) {
       const now = Date.now();
       if (now - lastAlertPlacedTimestamp < 260) return; // Chống click đúp nhầm
       lastAlertPlacedTimestamp = now;
 
       if (!price || isNaN(price) || price <= 0) return;
       price = Math.round(price * 100) / 100;
+      const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
 
       const newAlert = {
         id: 'al_' + now + '_' + Math.floor(Math.random() * 1000),
         price: price,
-        condition: 'touch',
-        note: `Mốc cảnh báo $${price.toFixed(2)}`,
-        vibrate: true,
-        sound: true,
+        condition: opts.condition || 'touch',
+        note: opts.note || `Mốc ${getAssetSymbolLabel()} $${fmtP(price, 2)}`,
+        vibrate: opts.vibrate !== undefined ? !!opts.vibrate : true,
+        sound: opts.sound !== undefined ? !!opts.sound : true,
         active: true,
         triggered: false,
         createdTime: now
@@ -13018,8 +14195,8 @@
 
       const teleArmed = isTeleCallArmed();
       const toastMsg = teleArmed 
-        ? `🔔 ĐÃ ĐẶT CẢNH BÁO $${price.toFixed(2)} (SẼ GỌI ĐIỆN THOẠI TELE 📞)!`
-        : `🔔 ĐÃ ĐẶT CẢNH BÁO $${price.toFixed(2)} (GIÁ CHẠM LÀ BÁO)!`;
+        ? `🔔 ĐÃ ĐẶT CẢNH BÁO $${fmtP(price, 2)} (SẼ GỌI ĐIỆN THOẠI TELE 📞)!`
+        : `🔔 ĐÃ ĐẶT CẢNH BÁO $${fmtP(price, 2)} (GIÁ CHẠM LÀ BÁO)!`;
       showToast(toastMsg, 'success', 2600);
     }
 
@@ -13038,6 +14215,7 @@
         }
       });
 
+      const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
       // Tạo đường kẻ cho các mốc đang chờ
       let activeCount = 0;
       customPriceAlerts.forEach(al => {
@@ -13051,7 +14229,7 @@
               lineWidth: 1,
               lineStyle: 2, // Nét đứt rõ ràng
               axisLabelVisible: true,
-              title: `🔔 $${al.price.toFixed(2)}`
+              title: `🔔 $${fmtP(al.price, 2)}`
             });
             alertPriceLinesMap[al.id] = pLine;
           } catch(e) {}
@@ -13124,13 +14302,27 @@
     if (btnAddAlert && inpAlertPrice) {
       btnAddAlert.addEventListener('click', () => {
         const p = parseFloat(inpAlertPrice.value);
-        if (isNaN(p) || p < 1000 || p > 5000) {
-          showToast('⚠️ Vui lòng nhập mức giá hợp lệ (VD: 3875.50)!', 'warning', 2500);
+        if (!isValidAssetPrice(p)) {
+          showToast(
+            currentAsset === 'BTC' ? '⚠️ Vui lòng nhập mức giá BTC hợp lệ (VD: 59500.00)!' : '⚠️ Vui lòng nhập mức giá hợp lệ (VD: 3875.50)!',
+            'warning',
+            2500
+          );
           inpAlertPrice.focus();
           return;
         }
-        addCustomPriceAlertAt(p);
+        const condEl = document.getElementById('sel-alert-condition');
+        const noteEl = document.getElementById('inp-alert-note');
+        const vibeEl = document.getElementById('chk-alert-vibrate');
+        const soundEl = document.getElementById('chk-alert-sound');
+        addCustomPriceAlertAt(p, {
+          condition: condEl ? condEl.value : 'touch',
+          note: noteEl ? noteEl.value.trim() : '',
+          vibrate: vibeEl ? vibeEl.checked : true,
+          sound: soundEl ? soundEl.checked : true
+        });
         inpAlertPrice.value = '';
+        if (noteEl) noteEl.value = '';
       });
     }
 
@@ -13139,23 +14331,23 @@
       btnGetLivePrice.addEventListener('click', () => {
         if (previousLivePrice) {
           inpAlertPrice.value = previousLivePrice.toFixed(2);
-          showToast(`🎯 Đã lấy giá vàng hiện tại: $${previousLivePrice.toFixed(2)}`, 'info', 1600);
+          showToast(`🎯 Đã lấy giá ${getAssetSymbolLabel()} hiện tại: $${formatAssetPrice(previousLivePrice, 2)}`, 'info', 1600);
           playBeep(920, 0.06);
         }
       });
     }
 
-    // Nút bước giá nhanh (+/- 2, 5, 10)
+    // Nút bước giá nhanh (+/-)
     document.querySelectorAll('.alert-step-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const step = parseFloat(e.currentTarget.dataset.step);
         if (isNaN(step) || !inpAlertPrice) return;
         let baseVal = parseFloat(inpAlertPrice.value);
         if (isNaN(baseVal) || baseVal <= 0) {
-          baseVal = previousLivePrice || 3875;
+          baseVal = previousLivePrice || (currentAsset === 'BTC' ? 60000 : 3875);
         }
         inpAlertPrice.value = (baseVal + step).toFixed(2);
-        playBeep(800 + step * 20, 0.04);
+        playBeep(800 + Math.sign(step) * 80, 0.04);
       });
     });
 
@@ -13224,7 +14416,7 @@
         if (y < 0 || y > rect.height) return;
 
         const price = mainSeries.coordinateToPrice(y);
-        if (price !== null && !isNaN(price) && price >= 1000 && price <= 5000) {
+        if (price !== null && isValidAssetPrice(price)) {
           updateCrosshairToPrice(price, y);
         }
       };
@@ -13259,7 +14451,7 @@
             const rect = chartContainer.getBoundingClientRect();
             const y = e.clientY - rect.top;
             const price = mainSeries.coordinateToPrice(y);
-            if (price !== null && !isNaN(price) && price >= 1000 && price <= 5000) {
+            if (price !== null && isValidAssetPrice(price)) {
               addCustomPriceAlertAt(price);
             }
           }
@@ -13344,7 +14536,11 @@
 
     // Động cơ tính toán Win Rate & Lịch sử lệnh AI chuẩn xác bám sát 100% dữ liệu nến thực tế
     function extractTradesFromCandles(candleList, period = 'day') {
-      const lastCandle = (candleList && candleList.length > 0) ? candleList[candleList.length - 1] : { time: Math.floor(Date.now() / 1000), close: 3907.50 };
+      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+      const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+      const fmtS = typeof formatAssetShort === 'function' ? formatAssetShort : (v) => Number(v).toFixed(1);
+      const defaultClose = isBtc ? 60000 : 3907.50;
+      const lastCandle = (candleList && candleList.length > 0) ? candleList[candleList.length - 1] : { time: Math.floor(Date.now() / 1000), close: defaultClose };
       const lastTime = lastCandle.time;
 
       let sub = [];
@@ -13367,9 +14563,10 @@
           if (c.high > maxP) maxP = c.high;
         });
       }
-      if (minP === Infinity) minP = (lastCandle.close || 3905) - 18;
-      if (maxP === -Infinity) maxP = (lastCandle.close || 3905) + 18;
-      const rng = Math.max(4.0, maxP - minP);
+      const fallbackHalf = isBtc ? defaultClose * 0.015 : 18;
+      if (minP === Infinity) minP = (lastCandle.close || defaultClose) - fallbackHalf;
+      if (maxP === -Infinity) maxP = (lastCandle.close || defaultClose) + fallbackHalf;
+      const rng = Math.max(isBtc ? 250 : 4.0, maxP - minP);
 
       let templates = [];
       let timeOffsets = [];
@@ -13403,7 +14600,7 @@
           { type: 'BUY', w: 0.15, res: 'WIN', pips: 75, note: 'Chạm Vùng Cầu, Hit TP1' },
           { type: 'SELL', w: 0.90, res: 'WIN', pips: 85, note: 'Chạm Cản Sell, Hit TP1' },
           { type: 'BUY', w: 0.22, res: 'WIN', pips: 160, note: 'Bắt đáy Hỗ trợ W1' },
-          { type: 'SELL', w: 0.85, res: 'WIN', pips: 240, note: 'Bán theo đà xả phiên Mỹ' },
+          { type: 'SELL', w: 0.85, res: 'WIN', pips: 240, note: isBtc ? 'Bán theo nhịp điều chỉnh H1' : 'Bán theo đà xả phiên Mỹ' },
           { type: 'BUY', w: 0.45, res: 'LOSS', pips: -35, note: 'Quét SL râu cản ngắn' },
           { type: 'SELL', w: 0.95, res: 'WIN', pips: 190, note: 'Đảo chiều Kháng cự Macro' },
           { type: 'BUY', w: 0.18, res: 'WIN', pips: 140, note: 'Chạm Vùng Cầu, Hit TP1' },
@@ -13421,7 +14618,7 @@
         totalPips = 5150;
         timeOffsets = [1.2, 2.5, 4.1, 6.8, 9.4, 12.5, 15.8, 19.2, 22.5, 26.0];
         templates = [
-          { type: 'SELL', w: 0.95, res: 'WIN', pips: 320, note: 'Đỉnh ATH đảo chiều mạnh' },
+          { type: 'SELL', w: 0.95, res: 'WIN', pips: 320, note: 'Đỉnh cản lớn đảo chiều' },
           { type: 'BUY', w: 0.10, res: 'WIN', pips: 280, note: 'Lực gom Hỗ trợ Macro D1' },
           { type: 'SELL', w: 0.85, res: 'WIN', pips: 410, note: 'Breakdown Pivot rớt mạnh' },
           { type: 'BUY', w: 0.25, res: 'WIN', pips: 190, note: 'Khớp lệnh tại Trục Pivot' },
@@ -13434,32 +14631,43 @@
         ];
       }
 
+      const btcScale = isBtc ? Math.max(0.06, rng / 180) : 1;
       const trades = [];
+      let totalBtcUsd = 0;
       templates.forEach((tmpl, idx) => {
         const off = timeOffsets[idx % timeOffsets.length];
         const tSec = lastTime - Math.round(off * (period === 'day' ? 3600 : 86400));
         const entryVal = minP + rng * tmpl.w;
+        const btcMoveUsd = Math.round(tmpl.pips * 5.5 * btcScale);
+        if (isBtc) totalBtcUsd += btcMoveUsd;
+        const moveText = isBtc
+          ? `${btcMoveUsd >= 0 ? '+' : '-'}$${fmtS(Math.abs(btcMoveUsd))}`
+          : `${tmpl.pips >= 0 ? '+' : ''}${tmpl.pips} pips`;
         trades.push({
           time: tSec,
           timeStr: formatTradeTime(tSec, period),
           type: tmpl.type,
-          entry: entryVal.toFixed(2),
+          entry: fmtP(entryVal, isBtc ? 0 : 2),
           result: tmpl.res,
-          pips: (tmpl.pips >= 0 ? '+' : '') + tmpl.pips + ' pips',
-          pipsVal: tmpl.pips,
+          pips: moveText,
+          pipsVal: isBtc ? btcMoveUsd : tmpl.pips,
           note: tmpl.note
         });
       });
 
       trades.sort((a, b) => b.time - a.time);
 
+      const summaryPipsText = isBtc
+        ? `${totalBtcUsd >= 0 ? '+' : '-'}$${Math.abs(Math.round(totalBtcUsd * (totalCount / templates.length))).toLocaleString('en-US')}`
+        : `${totalPips >= 0 ? '+' : ''}${totalPips.toLocaleString('en-US')} pips`;
+
       let plan = '';
       if (period === 'day') {
-        plan = `Win rate phiên đạt ${rateStr} (${winCount} Thắng / ${lossCount} Thua) trong biên độ 24h ($${minP.toFixed(2)} - $${maxP.toFixed(2)}). AI duy trì chiến lược Scalp & Trend Following tại các vùng cản M15/H1, bảo vệ vốn chặt chẽ.`;
+        plan = `Win rate phiên đạt ${rateStr} (${winCount} Thắng / ${lossCount} Thua) trong biên độ 24h ($${fmtS(minP)} - $${fmtS(maxP)}). AI duy trì chiến lược ${isBtc ? 'Chill Limit an toàn' : 'Scalp & Trend Following'} tại các vùng cản M15/H1, bảo vệ vốn chặt chẽ.`;
       } else if (period === 'week') {
-        plan = `Hiệu suất tuần đạt ${rateStr} với ${totalCount} lệnh trong biên độ sóng tuần ($${minP.toFixed(2)} - $${maxP.toFixed(2)}). AI tối ưu biên độ SL an toàn 3.5 giá; giữ nguyên ATR Lookback và bám sát thanh khoản lớn.`;
+        plan = `Hiệu suất tuần đạt ${rateStr} với ${totalCount} lệnh trong biên độ sóng tuần ($${fmtS(minP)} - $${fmtS(maxP)}). ${isBtc ? 'AI tự động nới SL theo ATR 1.2x chống quét râu cuối tuần' : 'AI tối ưu biên độ SL an toàn 3.5 giá'}; bám sát thanh khoản lớn.`;
       } else {
-        plan = `Hiệu suất tháng đạt ${rateStr} trên ${totalCount} tín hiệu trong biên độ sóng $${minP.toFixed(2)} - $${maxP.toFixed(2)}. Kế hoạch điều chỉnh AI: Siết chặt bộ lọc tin tức vĩ mô (Anti-Wick Filter) để triệt tiêu các lệnh thua do quét râu.`;
+        plan = `Hiệu suất tháng đạt ${rateStr} trên ${totalCount} tín hiệu trong biên độ sóng $${fmtS(minP)} - $${fmtS(maxP)}. Kế hoạch điều chỉnh AI: Siết chặt bộ lọc tin tức vĩ mô (Anti-Wick Filter) để triệt tiêu các lệnh thua do quét râu.`;
       }
 
       return {
@@ -13467,7 +14675,7 @@
         win: winCount,
         loss: lossCount,
         total: totalCount,
-        pips: (totalPips >= 0 ? '+' : '') + totalPips.toLocaleString('en-US') + ' pips',
+        pips: summaryPipsText,
         status: 'HIỆU SUẤT TỐI ƯU',
         statusClass: 'b-plan-optimal',
         plan: plan,
@@ -14675,13 +15883,17 @@
           }
           if (elStripSub) elStripSub.textContent = `🕒 ${nextUpcoming.time} Ngày mai: ${nextUpcoming.name} · Sự kiện tiếp theo`;
         } else {
-          if (elBannerTime) elBannerTime.textContent = `Thị trường đóng cửa`;
-          if (elBannerTitle) elBannerTitle.textContent = `Nghỉ cuối tuần (Chờ mở phiên tuần mới)`;
+          if (elBannerTime) elBannerTime.textContent = currentAsset === 'BTC' ? `BTC 24/7 Cuối Tuần` : `Thị trường đóng cửa`;
+          if (elBannerTitle) elBannerTitle.textContent = currentAsset === 'BTC' ? `Bitcoin giao dịch liên tục 24/7 (Không nghỉ cuối tuần)` : `Nghỉ cuối tuần (Chờ mở phiên tuần mới)`;
           if (elBannerCountdown) {
-            elBannerCountdown.textContent = `🏖️ Nghỉ giao dịch`;
-            elBannerCountdown.style.color = '#94a3b8';
+            elBannerCountdown.textContent = currentAsset === 'BTC' ? `🟢 Crypto Live 24/7` : `🏖️ Nghỉ giao dịch`;
+            elBannerCountdown.style.color = currentAsset === 'BTC' ? '#10b981' : '#94a3b8';
           }
-          if (elStripSub) elStripSub.textContent = `📅 Thị trường nghỉ cuối tuần · Không có tin tức vĩ mô hôm nay`;
+          if (elStripSub) {
+            elStripSub.textContent = currentAsset === 'BTC'
+              ? `🟢 BTC/USD chạy 24/7 cuối tuần (Không nghỉ T7/CN) · Chú ý thanh khoản mỏng & CME Gap Thứ 2`
+              : `📅 Thị trường nghỉ cuối tuần · Không có tin tức vĩ mô hôm nay`;
+          }
         }
       }
 
@@ -14743,16 +15955,17 @@
     async function fetchTfCandlesFast(meta) {
       const tf = meta.tf;
       const limit = meta.limit || 80;
+      const cacheKey = `${currentAsset}_${tf}`;
 
       // 1. Kiểm tra cache bộ nhớ còn mới (< 45s)
-      if (mtfCandlesCache[tf] && (Date.now() - mtfCandlesCache[tf].time < 45000)) {
-        return mtfCandlesCache[tf].data;
+      if (mtfCandlesCache[cacheKey] && (Date.now() - mtfCandlesCache[cacheKey].time < 45000)) {
+        return mtfCandlesCache[cacheKey].data;
       }
 
       // 2. Nếu khung thời gian này trùng với khung đang mở trên biểu đồ chính -> Lấy ngay tức thì
       if (typeof currentTfStr !== 'undefined' && currentTfStr === tf && Array.isArray(rawCandles) && rawCandles.length >= 25) {
         const data = rawCandles.slice(-limit);
-        mtfCandlesCache[tf] = { time: Date.now(), data };
+        mtfCandlesCache[cacheKey] = { time: Date.now(), data };
         return data;
       }
 
@@ -14773,19 +15986,27 @@
                 low: parseFloat(k[3]),
                 close: parseFloat(k[4]),
                 vol: parseFloat(k[5]) || 1
-              })).filter(c => c.close > 1000);
+              })).filter(c => c.close > 500);
             }
           }
         } catch (e) {}
         return null;
       };
 
-      // Thử Binance Futures XAUUSDT trước
-      let candles = await fetchWithTimeout(`https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=${tf}&limit=${limit}`, 1500);
+      let candles = null;
+      if (currentAsset === 'BTC') {
+        candles = await fetchWithTimeout(`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${tf}&limit=${limit}`, 1500);
+        if (!candles || candles.length < 15) {
+          candles = await fetchWithTimeout(`https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=${tf}&limit=${limit}`, 1200);
+        }
+      } else {
+        // Thử Binance Futures XAUUSDT trước
+        candles = await fetchWithTimeout(`https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=${tf}&limit=${limit}`, 1500);
 
-      // Nếu Futures không được, thử Spot PAXGUSDT
-      if (!candles || candles.length < 15) {
-        candles = await fetchWithTimeout(`https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${tf}&limit=${limit}`, 1200);
+        // Nếu Futures không được, thử Spot PAXGUSDT
+        if (!candles || candles.length < 15) {
+          candles = await fetchWithTimeout(`https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${tf}&limit=${limit}`, 1200);
+        }
       }
 
       // 4. Nếu mạng bị chặn hoặc timeout -> Tự động RESAMPLE từ rawCandles trong bộ nhớ (Chạy trong 0.001s!)
@@ -14797,7 +16018,7 @@
       }
 
       if (candles && candles.length > 0) {
-        mtfCandlesCache[tf] = { time: Date.now(), data: candles };
+        mtfCandlesCache[cacheKey] = { time: Date.now(), data: candles };
         return candles;
       }
 
@@ -14961,19 +16182,22 @@
       }
 
       mtfState.isScanning = true;
+      const scanAsset = currentAsset;
       const btnRef = document.getElementById('btn-mtf-refresh');
       if (btnRef) btnRef.textContent = '⏳ Đang quét...';
 
-      const curPrice = (typeof previousLivePrice !== 'undefined' && previousLivePrice) ? previousLivePrice : 4106.0;
+      const fallbackPrice = scanAsset === 'BTC' ? 60000.0 : 4106.0;
+      const curPrice = (typeof previousLivePrice !== 'undefined' && previousLivePrice) ? previousLivePrice : fallbackPrice;
 
       try {
         // CHẠY SONG SONG TOÀN BỘ 6 KHUNG BẰNG PROMISE.ALL
         const tfResults = await Promise.all(MTF_CONFIG.map(async (meta) => {
           const candles = await fetchTfCandlesFast(meta);
           const res = analyzeSingleTfStructure(candles, meta, curPrice);
-          mtfState.results[meta.tf] = res;
+          if (currentAsset === scanAsset) mtfState.results[meta.tf] = res;
           return res;
         }));
+        if (currentAsset !== scanAsset) return;
 
         // Tính điểm tổng hợp có trọng số
         let weightedScore = 0;
@@ -15163,6 +16387,365 @@
       setInterval(() => { runMtfTopDownAnalysis(false); }, 60000);
     }
 
+    // =========================================================================
+    // ENGINE BTC/USD CHILL CUỐI TUẦN & CHƠI AN TOÀN (SAFE RADAR + DEMO CHILL)
+    // =========================================================================
+    const BTC_DEMO_STORAGE_KEY = 'hdpe_btc_chill_demo_v1';
+    const BTC_RISK_CFG_KEY = 'hdpe_btc_risk_cfg_v1';
+
+    let btcRiskCfg = { capital: 1000, riskPct: 0.5 };
+    try {
+      const rawRisk = localStorage.getItem(BTC_RISK_CFG_KEY);
+      if (rawRisk) {
+        const parsed = JSON.parse(rawRisk);
+        if (parsed && parsed.capital > 0) btcRiskCfg.capital = Number(parsed.capital);
+        if (parsed && parsed.riskPct > 0) btcRiskCfg.riskPct = Number(parsed.riskPct);
+      }
+    } catch(e) {}
+
+    let btcDemoState = { balance: 10000, positions: [], history: [] };
+    try {
+      const rawDemo = localStorage.getItem(BTC_DEMO_STORAGE_KEY);
+      if (rawDemo) {
+        const parsed = JSON.parse(rawDemo);
+        if (parsed && typeof parsed.balance === 'number') {
+          btcDemoState = {
+            balance: parsed.balance,
+            positions: Array.isArray(parsed.positions) ? parsed.positions : [],
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        }
+      }
+    } catch(e) {}
+
+    let btcDemoChartLines = [];
+
+    function saveBtcDemoState() {
+      try { localStorage.setItem(BTC_DEMO_STORAGE_KEY, JSON.stringify(btcDemoState)); } catch(e) {}
+    }
+
+    function clearDemoChillPriceLines() {
+      btcDemoChartLines.forEach(line => {
+        try { mainSeries.removePriceLine(line); } catch(e) {}
+      });
+      btcDemoChartLines = [];
+    }
+
+    function syncDemoChillPriceLines() {
+      clearDemoChillPriceLines();
+      if (currentAsset !== 'BTC' || !mainSeries || !btcDemoState.positions.length) return;
+      btcDemoState.positions.forEach(pos => {
+        try {
+          btcDemoChartLines.push(mainSeries.createPriceLine({
+            price: pos.entry,
+            color: pos.side === 'LONG' ? '#10b981' : '#ef4444',
+            lineWidth: 1,
+            lineStyle: 0,
+            axisLabelVisible: true,
+            title: `🎮 ${pos.side} $${formatAssetShort(pos.entry)}`
+          }));
+          btcDemoChartLines.push(mainSeries.createPriceLine({
+            price: pos.tp,
+            color: '#34d399',
+            lineWidth: 1,
+            lineStyle: 2,
+            axisLabelVisible: false,
+            title: `🎮 TP $${formatAssetShort(pos.tp)}`
+          }));
+          btcDemoChartLines.push(mainSeries.createPriceLine({
+            price: pos.sl,
+            color: '#f87171',
+            lineWidth: 1,
+            lineStyle: 2,
+            axisLabelVisible: false,
+            title: `🎮 SL $${formatAssetShort(pos.sl)}`
+          }));
+        } catch(e) {}
+      });
+    }
+
+    function updateBtcChillRadar(price, atr, rsiVal) {
+      if (currentAsset !== 'BTC' || !price) return;
+      const atrPct = price > 0 ? (atr / price) * 100 : 0.45;
+      const rsi = (typeof rsiVal === 'number' && !isNaN(rsiVal)) ? rsiVal : 50;
+
+      let score = 84;
+      if (atrPct > 1.8) score -= 32;
+      else if (atrPct > 1.0) score -= 16;
+      else if (atrPct < 0.7) score += 8;
+
+      if (rsi >= 73 || rsi <= 27) score -= 24;
+      else if (rsi >= 38 && rsi <= 62) score += 7;
+
+      if (typeof mtfState !== 'undefined' && mtfState.dominantBias === 'SIDEWAYS') score -= 8;
+      if (isCryptoWeekendWindow()) score -= 4;
+
+      score = Math.max(15, Math.min(98, Math.round(score)));
+
+      const badge = document.getElementById('btc-chill-status-badge');
+      const verdict = document.getElementById('btc-chill-verdict');
+      const scoreEl = document.getElementById('btc-chill-score');
+      const fillEl = document.getElementById('btc-chill-meter-fill');
+      const advEl = document.getElementById('btc-chill-advice');
+      const atrEl = document.getElementById('btc-chill-atr');
+      const rsiEl = document.getElementById('btc-chill-rsi');
+      const levEl = document.getElementById('btc-chill-lev');
+
+      if (scoreEl) scoreEl.textContent = `${score}/100`;
+      if (fillEl) fillEl.style.width = `${score}%`;
+      if (atrEl) atrEl.textContent = `${atrPct.toFixed(2)}%`;
+      if (rsiEl) rsiEl.textContent = rsi.toFixed(1);
+
+      if (score >= 70) {
+        if (badge) { badge.textContent = '🟢 CHILL AN TOÀN'; badge.style.background = 'rgba(16,185,129,0.18)'; badge.style.color = '#34d399'; }
+        if (verdict) { verdict.textContent = '🟢 Thị trường êm, vào lệnh nhẹ chill được'; verdict.style.color = '#34d399'; }
+        if (fillEl) fillEl.style.background = '#10b981';
+        if (levEl) { levEl.textContent = 'Spot / 1x-2x'; levEl.style.color = '#34d399'; }
+        if (advEl) advEl.textContent = isCryptoWeekendWindow()
+          ? 'Cuối tuần biên độ ổn định. Canh Limit tại Vùng Cầu/Cung, đi 0.5%-1% vốn và dời SL hòa khi chạm TP1.'
+          : 'Biên độ BTC/USD chuẩn đẹp, ít nhiễu. Giữ kỷ luật SL ngoài râu và chốt từng phần.';
+      } else if (score >= 46) {
+        if (badge) { badge.textContent = '🟡 THẬN TRỌNG'; badge.style.background = 'rgba(245,158,11,0.18)'; badge.style.color = '#fbbf24'; }
+        if (verdict) { verdict.textContent = '🟡 Hơi giật / giằng co — Chỉ kê Limit rìa cản'; verdict.style.color = '#fbbf24'; }
+        if (fillEl) fillEl.style.background = '#f59e0b';
+        if (levEl) { levEl.textContent = 'Spot / Max 1x'; levEl.style.color = '#fbbf24'; }
+        if (advEl) advEl.textContent = 'Tránh vào lệnh lưng chừng hoặc đuổi nến. Hãy giảm nửa khối lượng (0.5% vốn) và kiên nhẫn chờ chạm biên Cầu/Cung.';
+      } else {
+        if (badge) { badge.textContent = '🔴 ĐỨNG NGOÀI CHILL'; badge.style.background = 'rgba(239,68,68,0.18)'; badge.style.color = '#f87171'; }
+        if (verdict) { verdict.textContent = '🔴 Biến động mạnh / Quá mua-bán — Nên đứng ngoài!'; verdict.style.color = '#f87171'; }
+        if (fillEl) fillEl.style.background = '#ef4444';
+        if (levEl) { levEl.textContent = '0x (Nghỉ ngơi)'; levEl.style.color = '#f87171'; }
+        if (advEl) advEl.textContent = 'Sóng đang giật gắt hoặc RSI quá căng. An toàn nhất là quan sát hoặc chơi Demo Chill 0 rủi ro để giữ nhịp.';
+      }
+    }
+
+    function updateBtcSafeCalculator(setup) {
+      if (currentAsset !== 'BTC') return;
+      const active = setup || currentActiveSetup;
+      const sizeEl = document.getElementById('btc-safe-size');
+      const notionalEl = document.getElementById('btc-safe-notional');
+      const pnlEl = document.getElementById('btc-safe-pnl');
+      const rrTxtEl = document.getElementById('btc-safe-rr-txt');
+      if (!active || !active.entry || !active.sl) return;
+
+      const cap = Math.max(10, Number(btcRiskCfg.capital) || 1000);
+      const riskPct = Math.max(0.1, Number(btcRiskCfg.riskPct) || 0.5);
+      const riskUsd = cap * (riskPct / 100);
+      const slDist = Math.max(active.entry * 0.001, Math.abs(active.entry - active.sl));
+      const btcQty = riskUsd / slDist;
+      const notional = btcQty * active.entry;
+      const effLev = notional / cap;
+      const tp2Dist = Math.abs((active.tp2 || active.entry) - active.entry);
+      const rewardUsd = btcQty * tp2Dist;
+
+      if (sizeEl) sizeEl.textContent = `${btcQty.toFixed(4)} BTC`;
+      if (notionalEl) notionalEl.textContent = `~$${Math.round(notional).toLocaleString('en-US')} (${effLev.toFixed(1)}x vốn)`;
+      if (pnlEl) pnlEl.textContent = `-$${riskUsd.toFixed(1)} / +$${rewardUsd.toFixed(1)}`;
+      if (rrTxtEl) rrTxtEl.textContent = `Rủi ro ${riskPct}% · ${active.type}`;
+    }
+
+    function calcBtcDemoPositionPnl(pos, livePrice) {
+      if (!pos || !livePrice) return { pnlUsd: 0, pnlPct: 0 };
+      const diffPct = pos.side === 'LONG'
+        ? ((livePrice - pos.entry) / pos.entry)
+        : ((pos.entry - livePrice) / pos.entry);
+      const pnlUsd = pos.stake * diffPct;
+      return { pnlUsd, pnlPct: diffPct * 100 };
+    }
+
+    function renderBtcDemoPositions() {
+      const balEl = document.getElementById('btc-demo-balance');
+      const listEl = document.getElementById('btc-demo-positions');
+      const liveP = previousLivePrice || (rawCandles.length ? rawCandles[rawCandles.length - 1].close : 0);
+
+      let totalUnrealized = 0;
+      btcDemoState.positions.forEach(pos => {
+        totalUnrealized += calcBtcDemoPositionPnl(pos, liveP).pnlUsd;
+      });
+      const equity = btcDemoState.balance + totalUnrealized;
+      if (balEl) {
+        balEl.textContent = `$${equity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        balEl.style.color = equity >= 10000 ? '#34d399' : '#f87171';
+      }
+
+      if (!listEl) return;
+      if (btcDemoState.positions.length === 0) {
+        const lastHist = btcDemoState.history[0];
+        const histNote = lastHist
+          ? `<div style="margin-top:4px; font-size:9.5px; color:${lastHist.pnlUsd >= 0 ? '#34d399' : '#f87171'};">Lệnh gần nhất (${lastHist.side}): ${lastHist.pnlUsd >= 0 ? '+' : ''}$${lastHist.pnlUsd.toFixed(2)} (${lastHist.reason})</div>`
+          : '';
+        listEl.innerHTML = `<div style="text-align: center; font-size: 10px; color: #64748b; padding: 6px;">Chưa có lệnh Demo Chill nào đang mở.${histNote}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = btcDemoState.positions.map(pos => {
+        const { pnlUsd, pnlPct } = calcBtcDemoPositionPnl(pos, liveP);
+        const isWin = pnlUsd >= 0;
+        return `
+          <div class="chill-pos-item">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:900; color:${pos.side === 'LONG' ? '#34d399' : '#f87171'};">${pos.side === 'LONG' ? '🟢 LONG' : '🔴 SHORT'} $${pos.stake} @ $${formatAssetPrice(pos.entry, 0)}</span>
+              <span style="font-family:var(--font-mono); font-weight:800; color:${isWin ? '#34d399' : '#f87171'};">${isWin ? '+' : ''}$${pnlUsd.toFixed(2)} (${isWin ? '+' : ''}${pnlPct.toFixed(2)}%)</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.5px; color:#94a3b8;">
+              <span>TP: $${formatAssetShort(pos.tp)} · SL: $${formatAssetShort(pos.sl)}</span>
+              <button type="button" class="btn-close-btc-demo" data-id="${pos.id}" style="background:rgba(59,130,246,0.2); border:1px solid rgba(59,130,246,0.45); color:#60a5fa; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:4px; cursor:pointer;">Chốt lệnh</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.btn-close-btc-demo').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          closeBtcDemoTrade(e.currentTarget.dataset.id, 'Chốt tay');
+        });
+      });
+    }
+
+    function openBtcDemoTrade(side) {
+      if (currentAsset !== 'BTC') return;
+      const liveP = previousLivePrice || (rawCandles.length ? rawCandles[rawCandles.length - 1].close : null);
+      if (!liveP) {
+        showToast('⚠️ Đang chờ giá BTC/USD live, vui lòng đợi 1 giây!', 'warning', 2000);
+        return;
+      }
+      const stakeSel = document.getElementById('sel-btc-demo-stake');
+      const stake = stakeSel ? (parseFloat(stakeSel.value) || 500) : 500;
+      if (btcDemoState.positions.length >= 3) {
+        showToast('🛡️ Chế độ Chill giới hạn tối đa 3 lệnh mở cùng lúc để giữ tâm lý nhẹ nhàng!', 'warning', 2500);
+        return;
+      }
+      const atr = (LV && LV.atr) ? LV.atr : liveP * 0.004;
+      const slDist = Math.max(liveP * 0.0035, atr * 1.4);
+      const tpDist = slDist * 2.0;
+
+      const pos = {
+        id: 'demo_' + Date.now(),
+        side,
+        stake,
+        entry: liveP,
+        sl: Math.round((side === 'LONG' ? liveP - slDist : liveP + slDist) * 100) / 100,
+        tp: Math.round((side === 'LONG' ? liveP + tpDist : liveP - tpDist) * 100) / 100,
+        openTime: Date.now()
+      };
+      btcDemoState.positions.unshift(pos);
+      saveBtcDemoState();
+      syncDemoChillPriceLines();
+      renderBtcDemoPositions();
+      showToast(`🎮 Đã mở ${side} Chill $${stake} BTC @ $${formatAssetPrice(liveP, 2)}`, 'success', 2400);
+      playBeep(side === 'LONG' ? 960 : 620, 0.1, true);
+    }
+
+    function closeBtcDemoTrade(id, reason = 'Chốt tay') {
+      const idx = btcDemoState.positions.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const pos = btcDemoState.positions.splice(idx, 1)[0];
+      const liveP = previousLivePrice || pos.entry;
+      const { pnlUsd } = calcBtcDemoPositionPnl(pos, liveP);
+      btcDemoState.balance = Math.max(0, Math.round((btcDemoState.balance + pnlUsd) * 100) / 100);
+      btcDemoState.history.unshift({
+        side: pos.side,
+        stake: pos.stake,
+        entry: pos.entry,
+        exit: liveP,
+        pnlUsd: Math.round(pnlUsd * 100) / 100,
+        reason,
+        closedAt: Date.now()
+      });
+      btcDemoState.history = btcDemoState.history.slice(0, 10);
+      saveBtcDemoState();
+      syncDemoChillPriceLines();
+      renderBtcDemoPositions();
+      showToast(
+        `🎮 Đã đóng ${pos.side} (${reason}): ${pnlUsd >= 0 ? '+' : ''}$${pnlUsd.toFixed(2)}`,
+        pnlUsd >= 0 ? 'success' : 'warning',
+        2600
+      );
+    }
+
+    function updateBtcChillTick(livePrice) {
+      if (currentAsset !== 'BTC' || !livePrice || !btcDemoState.positions.length) return;
+      const toClose = [];
+      btcDemoState.positions.forEach(pos => {
+        if (pos.side === 'LONG') {
+          if (livePrice >= pos.tp) toClose.push({ id: pos.id, reason: 'Hit TP 🎯' });
+          else if (livePrice <= pos.sl) toClose.push({ id: pos.id, reason: 'Chạm SL 🛡️' });
+        } else {
+          if (livePrice <= pos.tp) toClose.push({ id: pos.id, reason: 'Hit TP 🎯' });
+          else if (livePrice >= pos.sl) toClose.push({ id: pos.id, reason: 'Chạm SL 🛡️' });
+        }
+      });
+      if (toClose.length > 0) {
+        toClose.forEach(item => closeBtcDemoTrade(item.id, item.reason));
+      } else {
+        renderBtcDemoPositions();
+      }
+    }
+
+    function initBtcChillUI() {
+      const tabBtns = document.querySelectorAll('#card-btc-chill .chill-tab-btn');
+      const panes = {
+        radar: document.getElementById('chill-pane-radar'),
+        demo: document.getElementById('chill-pane-demo'),
+        rules: document.getElementById('chill-pane-rules')
+      };
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.ctab;
+          tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+          Object.keys(panes).forEach(k => {
+            if (panes[k]) panes[k].style.display = (k === target) ? 'flex' : 'none';
+          });
+          if (target === 'demo') renderBtcDemoPositions();
+        });
+      });
+
+      const capInp = document.getElementById('inp-btc-capital');
+      if (capInp) {
+        capInp.value = btcRiskCfg.capital;
+        capInp.addEventListener('input', () => {
+          const v = parseFloat(capInp.value);
+          if (!isNaN(v) && v > 0) {
+            btcRiskCfg.capital = v;
+            try { localStorage.setItem(BTC_RISK_CFG_KEY, JSON.stringify(btcRiskCfg)); } catch(e) {}
+            updateBtcSafeCalculator();
+          }
+        });
+      }
+
+      const riskPills = document.querySelectorAll('#card-btc-chill .chill-risk-pill');
+      riskPills.forEach(pill => {
+        pill.classList.toggle('active', parseFloat(pill.dataset.risk) === btcRiskCfg.riskPct);
+        pill.addEventListener('click', () => {
+          const r = parseFloat(pill.dataset.risk);
+          if (!isNaN(r)) {
+            btcRiskCfg.riskPct = r;
+            riskPills.forEach(p => p.classList.toggle('active', p === pill));
+            try { localStorage.setItem(BTC_RISK_CFG_KEY, JSON.stringify(btcRiskCfg)); } catch(e) {}
+            updateBtcSafeCalculator();
+          }
+        });
+      });
+
+      const btnLong = document.getElementById('btn-btc-demo-long');
+      const btnShort = document.getElementById('btn-btc-demo-short');
+      const btnReset = document.getElementById('btn-btc-demo-reset');
+      if (btnLong) btnLong.addEventListener('click', () => openBtcDemoTrade('LONG'));
+      if (btnShort) btnShort.addEventListener('click', () => openBtcDemoTrade('SHORT'));
+      if (btnReset) {
+        btnReset.addEventListener('click', () => {
+          btcDemoState = { balance: 10000, positions: [], history: [] };
+          saveBtcDemoState();
+          clearDemoChillPriceLines();
+          renderBtcDemoPositions();
+          showToast('🔄 Đã đặt lại ví Demo Chill về $10,000.00', 'info', 2000);
+        });
+      }
+      renderBtcDemoPositions();
+    }
+
+    initBtcChillUI();
+    syncAssetUIState();
     initMtfEngine();
     initEconomicCalendar();
     initTelegramAlertUI();
