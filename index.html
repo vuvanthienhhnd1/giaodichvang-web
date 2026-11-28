@@ -8722,10 +8722,15 @@
     let currentTF = 300; 
 
     function getTfZoneScale() {
-      if (currentTF >= 2592000) return 12.0; // 1M (Tháng)
-      if (currentTF >= 604800) return 6.0;   // 1W (Tuần)
-      if (currentTF >= 86400) return 2.5;    // 1D (Ngày)
-      return 1.0;                            // 1m -> 4H giữ nguyên chuẩn gốc
+      if (currentTF >= 2592000) return 32.0; // 1M (Tháng)
+      if (currentTF >= 604800) return 16.0;  // 1W (Tuần)
+      if (currentTF >= 86400) return 8.0;    // 1D (Ngày)
+      if (currentTF >= 14400) return 4.2;    // 4H
+      if (currentTF >= 3600) return 2.5;     // 1H
+      if (currentTF >= 1800) return 1.8;     // 30m
+      if (currentTF >= 900) return 1.4;      // 15m
+      if (currentTF >= 300) return 1.0;      // 5m
+      return 0.55;                           // 1m
     }
 
     function calcRecentAtr(candles, fallbackVal) {
@@ -8749,8 +8754,8 @@
         const rawAtr = calcRecentAtr(rawCandles, basePrice * 0.004 * zScale);
         const chillMult = selectedSource === 'btc_chill' ? 1.35 : 1.0;
         const unit = Math.max(basePrice * 0.0018, Math.min(basePrice * 0.045, rawAtr * chillMult));
-        const high = (dayHigh && dayHigh > basePrice) ? dayHigh : (basePrice + unit * 3.0);
-        const low = (dayLow && dayLow < basePrice) ? dayLow : (basePrice - unit * 3.0);
+        const high = (currentTF < 86400 && dayHigh && dayHigh > basePrice) ? dayHigh : (basePrice + unit * 3.0);
+        const low = (currentTF < 86400 && dayLow && dayLow < basePrice) ? dayLow : (basePrice - unit * 3.0);
         const pvt = (high + low + basePrice) / 3;
         const r1 = 2 * pvt - low;
         const s1 = 2 * pvt - high;
@@ -8771,22 +8776,37 @@
           atr: rawAtr
         };
       } else {
-        const high = dayHigh || (basePrice + 15 * zScale);
-        const low = dayLow || (basePrice - 15 * zScale);
+        const baseUnit = 4.8 * zScale;
+        const rawAtr = calcRecentAtr(rawCandles, baseUnit);
+        const unit = Math.max(baseUnit * 0.78, Math.min(baseUnit * 2.1, rawAtr * 0.85 + baseUnit * 0.35));
+
+        let tfHigh = (currentTF < 86400 && dayHigh && dayHigh > basePrice) ? dayHigh : null;
+        let tfLow = (currentTF < 86400 && dayLow && dayLow < basePrice) ? dayLow : null;
+        if ((!tfHigh || !tfLow) && rawCandles && rawCandles.length >= 6) {
+          const recentSlice = rawCandles.slice(-14);
+          tfHigh = Math.max(...recentSlice.map(c => c.high));
+          tfLow = Math.min(...recentSlice.map(c => c.low));
+        }
+        const high = tfHigh || (basePrice + unit * 3.0);
+        const low = tfLow || (basePrice - unit * 3.0);
         const pvt = (high + low + basePrice) / 3;
         const r1 = 2 * pvt - low;
         const s1 = 2 * pvt - high;
 
         LV = { 
-          mSTop: basePrice + 38 * zScale, mSBot: basePrice + 28 * zScale,  // Kháng cự Macro
-          mBTop: basePrice - 28 * zScale, mBBot: basePrice - 38 * zScale,  // Hỗ trợ Macro
-          sTop: basePrice + 12 * zScale,  sBot: basePrice + 7 * zScale,    // Vùng Canh Sell
-          pvt: pvt, 
-          r1: r1,
-          s1: s1,
-          bTop: basePrice - 7 * zScale,   bBot: basePrice - 12 * zScale,   // Vùng Canh Buy
-          slBuffer: 3.50 * zScale,
-          atr: calcRecentAtr(rawCandles, 4.5 * zScale)
+          mSTop: Math.round((basePrice + unit * 5.8) * 100) / 100,
+          mSBot: Math.round((basePrice + unit * 4.3) * 100) / 100,  // Kháng cự Macro theo khung
+          mBTop: Math.round((basePrice - unit * 4.3) * 100) / 100,
+          mBBot: Math.round((basePrice - unit * 5.8) * 100) / 100,  // Hỗ trợ Macro theo khung
+          sTop:  Math.round((basePrice + unit * 2.3) * 100) / 100,
+          sBot:  Math.round((basePrice + unit * 1.45) * 100) / 100, // Vùng Canh Sell theo khung
+          pvt:   Math.round(pvt * 100) / 100, 
+          r1:    Math.round(r1 * 100) / 100,
+          s1:    Math.round(s1 * 100) / 100,
+          bTop:  Math.round((basePrice - unit * 1.45) * 100) / 100,
+          bBot:  Math.round((basePrice - unit * 2.3) * 100) / 100,  // Vùng Canh Buy theo khung
+          slBuffer: Math.round((unit * 0.95) * 100) / 100,
+          atr: rawAtr
         };
       }
 
@@ -8982,7 +9002,7 @@
       const buySL = parseFloat((LV.bBot - slBuffer).toFixed(2));
       const buyTP2 = parseFloat(LV.sBot.toFixed(2));
       let buyTP1 = parseFloat(LV.pvt.toFixed(2));
-      if (isBtc && (buyTP1 <= buyEntry + slBuffer * 0.3 || buyTP1 >= buyTP2 - slBuffer * 0.2)) {
+      if (buyTP1 <= buyEntry + slBuffer * 0.25 || buyTP1 >= buyTP2 - slBuffer * 0.2) {
         buyTP1 = parseFloat((buyEntry + (buyTP2 - buyEntry) * 0.55).toFixed(2));
       }
       const buyRisk = Math.max(0.5, buyEntry - buySL);
@@ -8997,7 +9017,7 @@
       const sellSL = parseFloat((LV.sTop + slBuffer).toFixed(2));
       const sellTP2 = parseFloat(LV.bTop.toFixed(2));
       let sellTP1 = parseFloat(LV.pvt.toFixed(2));
-      if (isBtc && (sellTP1 >= sellEntry - slBuffer * 0.3 || sellTP1 <= sellTP2 + slBuffer * 0.2)) {
+      if (sellTP1 >= sellEntry - slBuffer * 0.25 || sellTP1 <= sellTP2 + slBuffer * 0.2) {
         sellTP1 = parseFloat((sellEntry - (sellEntry - sellTP2) * 0.55).toFixed(2));
       }
       const sellRisk = Math.max(0.5, sellSL - sellEntry);
@@ -11256,8 +11276,8 @@
             volume: parseFloat(item[5])
           }));
 
-          // LỌC BỎ 100% NẾN THỨ BẢY VÀ CHỦ NHẬT (CHUẨN SÀN EXNESS FOREX)
-          if (selectedSource !== 'binance') {
+          // LỌC BỎ NẾN THỨ BẢY VÀ CHỦ NHẬT Ở CÁC KHUNG <= 1D (KHÔNG XÓA NẾN TUẦN/THÁNG KHI NGÀY 1 TRÙNG CUỐI TUẦN)
+          if (selectedSource !== 'binance' && tfStr !== '1w' && tfStr !== '1M') {
             parsed = parsed.filter((c, idx) => {
               const dt = new Date(c.time * 1000);
               const day = dt.getUTCDay(); // 0 = CN, 6 = T7
@@ -11266,7 +11286,7 @@
               if (day === 0) {
                 const isMarketOpenNow = getGoldMarketInfo().isOpen;
                 const isLastCandle = (idx === parsed.length - 1);
-                if (tfStr === '1d' || tfStr === '1w' || tfStr === '1M') {
+                if (tfStr === '1d') {
                   // Chỉ giữ nến ngày hôm nay nếu thị trường đã mở phiên đầu tuần
                   if (!isMarketOpenNow || !isLastCandle) return false;
                 } else {
@@ -11516,7 +11536,7 @@
                 volume: parseFloat(item[5])
               }));
 
-              if (reqAsset === 'XAU' && selectedSource !== 'binance') {
+              if (reqAsset === 'XAU' && selectedSource !== 'binance' && reqTf !== '1w' && reqTf !== '1M') {
                 parsedOlder = parsedOlder.filter(c => {
                   const dt = new Date(c.time * 1000);
                   const day = dt.getUTCDay();
@@ -11524,7 +11544,7 @@
                   const m = dt.getUTCMinutes();
                   if (day === 6) return false;
                   if (day === 0) {
-                    if (reqTf === '1d' || reqTf === '1w' || reqTf === '1M') return false;
+                    if (reqTf === '1d') return false;
                     if (h < 23 || (h === 23 && m < 1)) return false;
                   }
                   if (day === 5 && (h > 21 || (h === 21 && m >= 55))) return false;
@@ -11947,18 +11967,19 @@
       if (meterFill) meterFill.style.width = `${bullPercent}%`;
       if (meterRatio) meterRatio.textContent = `${bearPercent}% Gấu / ${bullPercent}% Bò`;
 
-      // 3. Tính Đỉnh / Đáy Dự Kiến Trong Ngày (dựa trên ATR & Pivot Levels)
-      let dayATR = isBtc ? Math.max(150, price * 0.005) : 18.5;
+      // 3. Tính Đỉnh / Đáy Dự Kiến (dựa trên ATR khung hiện tại & Pivot Levels)
+      const zScale = getTfZoneScale();
+      let dayATR = isBtc ? Math.max(150, price * 0.005) : (4.8 * zScale);
       if (rawCandles && rawCandles.length >= 14) {
         let sumRange = 0;
         const sub = rawCandles.slice(-14);
         sub.forEach(c => { sumRange += (c.high - c.low); });
         dayATR = isBtc
           ? Math.max(price * 0.0025, sumRange / 14)
-          : Math.max(8.0, sumRange / 14);
+          : Math.max(2.0 * zScale, sumRange / 14);
       }
 
-      const fallbackSpan = isBtc ? Math.max(400, price * 0.012) : 18.0;
+      const fallbackSpan = isBtc ? Math.max(400, price * 0.012) : (18.0 * zScale);
       const expectedHigh = parseFloat((Math.max(LV.sTop, LV.r1 || (LV.pvt + fallbackSpan), price + dayATR * (isBtc ? 1.8 : 0.95))).toFixed(2));
       const expectedLow = parseFloat((Math.min(LV.bBot, LV.s1 || (LV.pvt - fallbackSpan), price - dayATR * (isBtc ? 1.8 : 0.95))).toFixed(2));
 
