@@ -14,20 +14,20 @@
   <link rel="icon" type="image/png" href="icon-192.png">
   <title>HDPE ROBOT - Real World Gold Data</title>
   <script>
-    // Tự động ép trình duyệt khách hàng tải bản mới nhất, không bao giờ kẹt cache cũ
-    const BUILD_VERSION = "2026.11.06.2230";
+    // Tự động ép trình duyệt khách hàng tải bản mới nhất, không bao giờ kẹt cache cũ (đặc biệt trên GitHub Pages)
+    const BUILD_VERSION = "2026.11.28.1710";
     try {
       const lastVer = localStorage.getItem('xauusd_client_ver');
       if (lastVer !== BUILD_VERSION) {
         localStorage.setItem('xauusd_client_ver', BUILD_VERSION);
-        if (lastVer && !window.location.search.includes('v=')) {
+        if (lastVer && window.location.protocol !== 'file:' && !window.location.search.includes('v=' + BUILD_VERSION)) {
           window.location.replace(window.location.pathname + '?v=' + BUILD_VERSION);
         }
       }
     } catch(e) {}
   </script>
   <!-- Tải Lightweight Charts từ file nội bộ (offline-ready) hoặc fallback CDN nếu cần -->
-  <script src="lightweight-charts.standalone.production.js"></script>
+  <script src="lightweight-charts.standalone.production.js?v=2026.11.28.1710"></script>
   <script>
     if (typeof LightweightCharts === 'undefined') {
       document.write('<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"><\/script>');
@@ -7785,8 +7785,25 @@
   </div>
 
   <div class="app-toast-container" id="toast-container"></div>
-  <script src="app-core.js"></script>
-  <script src="app-modules.js"></script>
-  <script src="ict-supertrend.js"></script>
+  <script src="app-core.js?v=2026.11.28.1710"></script>
+  <script src="app-modules.js?v=2026.11.28.1710"></script>
+  <script src="ict-supertrend.js?v=2026.11.28.1710"></script>
+  <script>
+    (function () {
+      const missing = [];
+      if (typeof LightweightCharts === 'undefined') missing.push('lightweight-charts.standalone.production.js');
+      if (typeof loadApp !== 'function') missing.push('app-core.js');
+      if (typeof renderWorldNewsUI !== 'function') missing.push('app-modules.js');
+      if (typeof runIctSupertrendEngine !== 'function') missing.push('ict-supertrend.js');
+      if (missing.length > 0) {
+        const lt = document.getElementById('loader-text');
+        const ls = document.getElementById('loader-sub');
+        const msg = 'Thiếu file JS trên GitHub / Server: ' + missing.join(', ');
+        if (lt) lt.innerHTML = '<span style="color:#f87171;">⚠️ ' + msg + '</span>';
+        if (ls) ls.textContent = 'Hãy upload đủ cả 5 file (index.html + 4 file .js) vào cùng 1 thư mục trên GitHub rồi tải lại (Ctrl+F5).';
+        console.error(msg);
+      }
+    })();
+  </script>
 </body>
 </html>
