@@ -5629,6 +5629,208 @@
       color: #1d4ed8 !important;
     }
 
+    /* =========================================================================
+       BỘ LỌC HỢP LƯU ICT + SUPERTREND 4 BƯỚC & VÙNG OB / FVG TRÊN CHART
+       ========================================================================= */
+    .ict-chart-box {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 3px;
+      display: none;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 2px 6px;
+      box-sizing: border-box;
+      z-index: 4;
+    }
+    .ict-chart-box.ict-ob-bull {
+      background: rgba(16, 185, 129, 0.16);
+      border-top: 1.5px solid rgba(16, 185, 129, 0.8);
+      border-bottom: 1.5px solid rgba(16, 185, 129, 0.8);
+      border-left: 2.5px solid #10b981;
+    }
+    .ict-chart-box.ict-ob-bear {
+      background: rgba(239, 68, 68, 0.16);
+      border-top: 1.5px solid rgba(239, 68, 68, 0.8);
+      border-bottom: 1.5px solid rgba(239, 68, 68, 0.8);
+      border-left: 2.5px solid #ef4444;
+    }
+    .ict-chart-box.ict-fvg-bull {
+      background: rgba(56, 189, 248, 0.13);
+      border-top: 1px dashed rgba(56, 189, 248, 0.8);
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.8);
+      border-left: 2px dashed #38bdf8;
+    }
+    .ict-chart-box.ict-fvg-bear {
+      background: rgba(249, 115, 22, 0.13);
+      border-top: 1px dashed rgba(249, 115, 22, 0.8);
+      border-bottom: 1px dashed rgba(249, 115, 22, 0.8);
+      border-left: 2px dashed #f97316;
+    }
+    .ict-box-lbl {
+      font-size: 9px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(11, 14, 20, 0.85);
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .card-ict-st {
+      margin-bottom: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, #101726 0%, #0b101b 100%);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .c-ict-st {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.15), rgba(139, 92, 246, 0.15));
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ict-hero-banner {
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid #243047;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ict-hero-banner.ready-buy {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+    .ict-hero-banner.ready-sell {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+    .ict-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ict-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 5px;
+      background: #0d1320;
+      border: 1px solid #1e293b;
+      font-size: 10px;
+    }
+    .ict-step-row.pass {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .ict-step-row.fail {
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.05);
+    }
+    .ict-step-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      min-width: 0;
+    }
+    .ict-step-val {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ict-setup-box {
+      background: #0d1320;
+      border: 1px solid #243047;
+      border-radius: 6px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ict-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .ict-setup-cell {
+      background: #131b2c;
+      border: 1px solid #1f2a40;
+      border-radius: 4px;
+      padding: 4px 5px;
+      text-align: center;
+    }
+    .ict-actions-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 5px;
+    }
+    .ict-btn-action {
+      border: none;
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ict-btn-apply {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+    }
+    .ict-btn-copy {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid #334155;
+      color: #e2e8f0;
+    }
+    .ict-news-warn {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 5px;
+    }
+    body.light-theme .card-ict-st {
+      background: #ffffff !important;
+      border-color: #93c5fd !important;
+    }
+    body.light-theme .c-ict-st {
+      background: linear-gradient(90deg, #eff6ff, #f5f3ff) !important;
+      border-bottom-color: #cbd5e1 !important;
+    }
+    body.light-theme .c-ict-st span {
+      color: #0f172a !important;
+    }
+    body.light-theme .ict-hero-banner,
+    body.light-theme .ict-step-row,
+    body.light-theme .ict-setup-box,
+    body.light-theme .ict-setup-cell {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #1e293b !important;
+    }
+    body.light-theme .ict-step-left {
+      color: #1e293b !important;
+    }
+    body.light-theme .ict-btn-copy {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+
 </style>
 </head>
 <body>
@@ -6067,12 +6269,14 @@
         <span style="font-size:12px; font-weight:500; color: #94a3b8;" id="loader-sub">Kết nối trực tiếp không qua proxy - tốc độ cao</span>
       </div>
 
-      <!-- LỚP VẼ VÙNG CẢN AI THEO TOẠ ĐỘ CHART -->
+      <!-- LỚP VẼ VÙNG CẢN AI & VÙNG ICT OB/FVG THEO TOẠ ĐỘ CHART -->
       <div id="drawing-layer">
         <div class="hatch-zone macro-sell" id="zone-macro-sell"><div class="tag-lbl bg-macro-red">KHÁNG CỰ MACRO</div></div>
         <div class="hatch-zone macro-buy" id="zone-macro-buy"><div class="tag-lbl bg-macro-cyan">HỖ TRỢ MACRO</div></div>
         <div class="hatch-zone zs-wait" id="zone-sell"><div class="tag-lbl bg-orange" id="lbl-sell">Vùng Canh SELL</div></div>
         <div class="hatch-zone zb-wait" id="zone-buy"><div class="tag-lbl bg-purple" id="lbl-buy">Vùng Canh BUY</div></div>
+        <div class="ict-chart-box" id="ict-zone-ob" style="display:none;"><span class="ict-box-lbl" id="ict-lbl-ob">OB M5</span></div>
+        <div class="ict-chart-box" id="ict-zone-fvg" style="display:none;"><span class="ict-box-lbl" id="ict-lbl-fvg">FVG M5</span></div>
       </div>
 
     </div>
@@ -6278,6 +6482,77 @@
               <div class="mtf-cell" id="mtf-cell-5m" data-tf="5m" title="Khung M5 (Trọng số 6%) - Bấm để chuyển chart">
                 <div style="font-size: 8.5px; font-weight: 700; color: #64748b;">M5</div>
                 <div class="mtf-cell-bias side" id="mtf-bias-5m">--</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             BỘ LỌC HỢP LƯU ICT + SUPERTREND 4 BƯỚC (H1 ➔ M15 ➔ M5 OB/FVG ➔ NẾN)
+             ===================================================================== -->
+        <div class="card card-ict-st" id="card-ict-supertrend">
+          <div class="card-head c-ict-st">
+            <div style="display: flex; align-items: center; gap: 5px; min-width: 0;">
+              <span style="font-size: 12px;">⚡</span>
+              <span style="font-size: 10.5px; font-weight: 900; letter-spacing: 0.2px; color: #38bdf8; white-space: nowrap;">ICT + SUPERTREND</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+              <span class="badge" id="ict-conf-badge" style="background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 4px; white-space: nowrap;">0/4</span>
+              <button type="button" id="btn-ict-toggle-draw" title="Bật/Tắt vẽ vùng OB & FVG trên biểu đồ" style="background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; cursor: pointer; font-size: 9.5px; font-weight: 700; padding: 2px 5px; border-radius: 4px; white-space: nowrap;">👁️ OB/FVG</button>
+              <button type="button" id="btn-ict-refresh" title="Quét lại 4 bước ICT + Supertrend" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #94a3b8; cursor: pointer; font-size: 10px; padding: 2px 5px; border-radius: 4px;">🔄</button>
+            </div>
+          </div>
+
+          <div class="card-body" style="gap: 6px; padding: 8px 10px;">
+            <div class="ict-hero-banner" id="ict-hero-banner">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+                <span id="ict-verdict-title" style="font-size: 10.5px; font-weight: 900; color: #fbbf24;">⏳ ĐANG QUÉT HỢP LƯU 4 BƯỚC...</span>
+                <span id="ict-time-lbl" style="font-size: 9px; color: #64748b; font-family: var(--font-mono);">--:--</span>
+              </div>
+              <div id="ict-verdict-desc" style="font-size: 9.5px; color: #cbd5e1; line-height: 1.35;">
+                H1 Supertrend ➔ M15 BOS/CHoCH ➔ M5 OB/FVG ➔ Nến M5 đóng xác nhận.
+              </div>
+            </div>
+
+            <div class="ict-news-warn" id="ict-news-guard" style="display: none;"></div>
+
+            <div class="ict-steps-list">
+              <div class="ict-step-row" id="ict-step-1">
+                <span class="ict-step-left"><span id="ict-ic-1">⏳</span> <span>1. H1 Supertrend:</span></span>
+                <span class="ict-step-val" id="ict-val-1" style="color: #94a3b8;">Đang quét...</span>
+              </div>
+              <div class="ict-step-row" id="ict-step-2">
+                <span class="ict-step-left"><span id="ict-ic-2">⏳</span> <span>2. M15 BOS / CHoCH:</span></span>
+                <span class="ict-step-val" id="ict-val-2" style="color: #94a3b8;">Đang quét...</span>
+              </div>
+              <div class="ict-step-row" id="ict-step-3">
+                <span class="ict-step-left"><span id="ict-ic-3">⏳</span> <span>3. M5 OB / FVG:</span></span>
+                <span class="ict-step-val" id="ict-val-3" style="color: #94a3b8;">Đang quét...</span>
+              </div>
+              <div class="ict-step-row" id="ict-step-4">
+                <span class="ict-step-left"><span id="ict-ic-4">⏳</span> <span>4. Nến Xác Nhận M5:</span></span>
+                <span class="ict-step-val" id="ict-val-4" style="color: #94a3b8;">Đang quét...</span>
+              </div>
+            </div>
+
+            <div class="ict-setup-box" id="ict-setup-box" style="display: none;">
+              <div class="ict-setup-grid">
+                <div class="ict-setup-cell">
+                  <span style="display:block; font-size: 8.5px; color: #94a3b8; font-weight: 700;">ENTRY OB/FVG</span>
+                  <span id="ict-disp-entry" style="font-family: var(--font-mono); font-size: 10.5px; font-weight: 900; color: #f59e0b;">---</span>
+                </div>
+                <div class="ict-setup-cell">
+                  <span style="display:block; font-size: 8.5px; color: #94a3b8; font-weight: 700;">STOP LOSS</span>
+                  <span id="ict-disp-sl" style="font-family: var(--font-mono); font-size: 10.5px; font-weight: 900; color: #ef4444;">---</span>
+                </div>
+                <div class="ict-setup-cell">
+                  <span style="display:block; font-size: 8.5px; color: #94a3b8; font-weight: 700;" id="ict-lbl-tp">TP1 / TP2</span>
+                  <span id="ict-disp-tp" style="font-family: var(--font-mono); font-size: 10px; font-weight: 900; color: #10b981;">---</span>
+                </div>
+              </div>
+              <div class="ict-actions-row">
+                <button type="button" class="ict-btn-action ict-btn-apply" id="btn-ict-apply-setup" title="Áp dụng điểm Entry / SL / TP của ICT lên Setup AI & Chart">🎯 Áp dụng lên Chart</button>
+                <button type="button" class="ict-btn-action ict-btn-copy" id="btn-ict-copy-setup" title="Sao chép thông số ICT 4 bước">📋 Copy ICT</button>
               </div>
             </div>
           </div>
@@ -8848,6 +9123,49 @@
       }
     }
 
+    function applyIctBoxCoords(el, lblEl, zone, visRange, bullCls, bearCls) {
+      if (!el || !zone || !ictState || !ictState.drawZones) {
+        if (el) el.style.display = 'none';
+        return;
+      }
+      const yT = mainSeries.priceToCoordinate(zone.high);
+      const yB = mainSeries.priceToCoordinate(zone.low);
+      if (yT === null || yB === null) {
+        el.style.display = 'none';
+        return;
+      }
+
+      let leftPx = 0;
+      if (visRange && zone.time > visRange.to) {
+        el.style.display = 'none';
+        return;
+      }
+      if (visRange && zone.time >= visRange.from) {
+        let xCoord = chart.timeScale().timeToCoordinate(zone.time);
+        if (xCoord === null && Array.isArray(rawCandles) && rawCandles.length > 0) {
+          let snapTime = rawCandles[0].time;
+          for (let k = rawCandles.length - 1; k >= 0; k--) {
+            if (rawCandles[k].time <= zone.time) { snapTime = rawCandles[k].time; break; }
+          }
+          xCoord = chart.timeScale().timeToCoordinate(snapTime);
+        }
+        if (xCoord !== null && !isNaN(xCoord)) {
+          leftPx = Math.max(0, xCoord);
+        }
+      }
+
+      el.className = `ict-chart-box ${zone.dir === 1 ? bullCls : bearCls}`;
+      el.style.top = Math.min(yT, yB) + 'px';
+      el.style.height = Math.max(8, Math.abs(yT - yB)) + 'px';
+      el.style.left = leftPx + 'px';
+      el.style.right = '0px';
+      el.style.display = 'flex';
+      if (lblEl) {
+        const fmtS = typeof formatAssetShort === 'function' ? formatAssetShort : (v) => Number(v).toFixed(1);
+        lblEl.textContent = `${zone.tag} ($${fmtS(zone.low)}-$${fmtS(zone.high)})`;
+      }
+    }
+
     function syncZones() { 
       const priceScaleWidth = chart.priceScale('right').width();
       drawLayer.style.right = priceScaleWidth + 'px'; 
@@ -8856,7 +9174,27 @@
         applyCoords(zMacBuy, LV.mBTop, LV.mBBot);
         applyCoords(zSell, LV.sTop, LV.sBot); 
         applyCoords(zBuy, LV.bTop, LV.bBot); 
-      } 
+      }
+      if (typeof ictState !== 'undefined') {
+        let visRange = null;
+        try { visRange = chart.timeScale().getVisibleRange(); } catch(e) {}
+        applyIctBoxCoords(
+          document.getElementById('ict-zone-ob'),
+          document.getElementById('ict-lbl-ob'),
+          ictState.activeOb,
+          visRange,
+          'ict-ob-bull',
+          'ict-ob-bear'
+        );
+        applyIctBoxCoords(
+          document.getElementById('ict-zone-fvg'),
+          document.getElementById('ict-lbl-fvg'),
+          ictState.activeFvg,
+          visRange,
+          'ict-fvg-bull',
+          'ict-fvg-bear'
+        );
+      }
       requestAnimationFrame(syncZones); 
     } 
     requestAnimationFrame(syncZones);
@@ -8993,6 +9331,14 @@
       if (!LV || !LV.bTop || !price || isNaN(price)) return;
 
       const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
+      if (typeof ictState !== 'undefined' && ictState.pinnedToChart && ictState.pinnedAsset === currentAsset && ictState.setup) {
+        currentActiveSetup = Object.assign({}, ictState.setup, { isIctSetup: true });
+        updateChartSignalLines(currentActiveSetup);
+        if (isBtc && typeof updateBtcSafeCalculator === 'function') {
+          updateBtcSafeCalculator(currentActiveSetup);
+        }
+        return;
+      }
       const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
       const fmtS = typeof formatAssetShort === 'function' ? formatAssetShort : (v) => Number(v).toFixed(1);
       const slBuffer = LV.slBuffer || (isBtc ? Math.max(120, price * 0.0025) : 3.50 * getTfZoneScale());
@@ -9218,6 +9564,7 @@
 
       if (tabBuy) {
         tabBuy.addEventListener('click', () => {
+          if (typeof ictState !== 'undefined') ictState.pinnedToChart = false;
           userSelectedSigTab = 'buy';
           if (previousLivePrice) renderTradeSignal(previousLivePrice);
         });
@@ -9225,6 +9572,7 @@
 
       if (tabSell) {
         tabSell.addEventListener('click', () => {
+          if (typeof ictState !== 'undefined') ictState.pinnedToChart = false;
           userSelectedSigTab = 'sell';
           if (previousLivePrice) renderTradeSignal(previousLivePrice);
         });
@@ -9609,6 +9957,24 @@
       checkCustomPriceAlerts(price);
       if (currentAsset === 'BTC' && typeof updateBtcChillTick === 'function') {
         updateBtcChillTick(price);
+      }
+      if (
+        currentTfStr === '5m' &&
+        typeof ictState !== 'undefined' &&
+        typeof mtfState !== 'undefined' &&
+        Array.isArray(rawCandles) && rawCandles.length >= 20 &&
+        mtfState.rawCandlesByTf &&
+        Array.isArray(mtfState.rawCandlesByTf['1h']) && mtfState.rawCandlesByTf['1h'].length >= 15 &&
+        Array.isArray(mtfState.rawCandlesByTf['15m']) && mtfState.rawCandlesByTf['15m'].length >= 15
+      ) {
+        const nowTs = Date.now();
+        if (nowTs - (ictState.lastM5RefreshAt || 0) >= 10000) {
+          ictState.lastM5RefreshAt = nowTs;
+          mtfState.rawCandlesByTf['5m'] = rawCandles.slice(-120);
+          if (typeof runIctSupertrendEngine === 'function') {
+            runIctSupertrendEngine(false);
+          }
+        }
       }
     }
 
@@ -10436,6 +10802,7 @@
         });
       }
       if (typeof clearDemoChillPriceLines === 'function') clearDemoChillPriceLines();
+      if (typeof resetIctStateForSwitch === 'function') resetIctStateForSwitch();
     }
 
     function switchAsset(nextAsset) {
@@ -12217,307 +12584,6 @@
       // 1. Nhận diện Địa chính trị & Xung đột quân sự
       if (
         low.includes('chiến sự') || low.includes('quân sự') || low.includes('xung đột') ||
-        low.includes('tấn công') || low.includes('tên lửa') || low.includes('không kích') ||
-        low.includes('israel') || low.includes('iran') || low.includes('li-băng') || low.includes('lebanon') ||
-        low.includes('gaza') || low.includes('hamas') || low.includes('hezbollah') ||
-        low.includes('nga') || low.includes('ukraine') || low.includes('biển đỏ') || low.includes('houthi') ||
-        low.includes('phòng không') || low.includes('chiến tranh') || low.includes('vũ khí') || low.includes('trực thăng')
-      ) {
-        category = 'ĐỊA CHÍNH TRỊ & XUNG ĐỘT';
-        catGroup = 'geo';
-        tagClass = 'tag-geo';
-        riskText = '🔥 CĂNG THẲNG ĐỊA CHÍNH TRỊ';
-        riskClass = 'risk-high';
-        impact = '<strong>Tác động vàng:</strong> Bùng phát rủi ro địa chính trị kích hoạt tâm lý tháo chạy phòng thủ (Risk-off); vàng hưởng lợi trực tiếp từ lực cầu trú ẩn.';
-      }
-      // 2. Nhận diện Bầu cử & Chính trị quốc tế
-      else if (
-        low.includes('bầu cử') || low.includes('trump') || low.includes('biden') || low.includes('harris') ||
-        low.includes('nhà trắng') || low.includes('quốc hội') || low.includes('thượng viện') || low.includes('hạ viện') ||
-        low.includes('cộng hòa') || low.includes('dân chủ') || low.includes('tổng thống') || low.includes('chính phủ') ||
-        low.includes('ngoại giao') || low.includes('cấm vận') || low.includes('trừng phạt') || low.includes('thuế quan') ||
-        low.includes('thượng đỉnh') || low.includes('hội đàm') || low.includes('bỏ phiếu')
-      ) {
-        category = 'CHÍNH TRỊ QUỐC TẾ & BẦU CỬ';
-        catGroup = 'pol';
-        tagClass = 'tag-pol';
-        riskText = '🔴 BIẾN ĐỘNG CHÍNH TRỊ';
-        riskClass = 'risk-high';
-        impact = '<strong>Tác động vàng:</strong> Sự phân cực chính trị và thay đổi chính sách ngoại giao/thuế quan gây rung lắc mạnh lên đồng Dollar, hỗ trợ xu hướng giá Vàng.';
-      }
-      // 3. Nhận diện Fed, Lãi suất, Vĩ mô
-      else if (
-        low.includes('fed') || low.includes('powell') || low.includes('lãi suất') || low.includes('lạm phát') ||
-        low.includes('cpi') || low.includes('fomc') || low.includes('ecb') || low.includes('boe') ||
-        low.includes('kinh tế mỹ') || low.includes('pmi') || low.includes('ngân hàng trung ương') || low.includes('thất nghiệp')
-      ) {
-        category = 'FED & LÃI SUẤT VĨ MÔ';
-        catGroup = 'fed';
-        tagClass = 'tag-fed';
-        riskText = '🟡 CHÍNH SÁCH TIỀN TỆ';
-        riskClass = 'risk-med';
-        impact = '<strong>Tác động vàng:</strong> Lộ trình hạ lãi suất của Fed làm suy giảm sức hút của trái phiếu Mỹ, tạo động lực bứt phá cho kim loại quý.';
-      }
-      // 4. Nhận diện Giá vàng, BTC, USD, Dòng tiền ETF & Ngân hàng trung ương
-      else if (
-        low.includes('vàng') || low.includes('xauusd') || low.includes('sjc') || low.includes('vàng thế giới') ||
-        low.includes('usd') || low.includes('dxy') || low.includes('pboc') || low.includes('wgc') ||
-        low.includes('etf') || low.includes('spdr') || low.includes('mua ròng') ||
-        low.includes('bitcoin') || low.includes('btc') || low.includes('crypto') || low.includes('tiền số') || low.includes('tiền điện tử')
-      ) {
-        category = (typeof currentAsset !== 'undefined' && currentAsset === 'BTC') ? 'THỊ TRƯỜNG BTC & CRYPTO' : 'THỊ TRƯỜNG VÀNG & USD';
-        catGroup = 'gold';
-        tagClass = 'tag-bank';
-        riskText = '🟢 DÒNG TIỀN TRỰC TIẾP';
-        riskClass = 'risk-low';
-        impact = (typeof currentAsset !== 'undefined' && currentAsset === 'BTC')
-          ? '<strong>Tác động BTC/USD:</strong> Dòng tiền Spot ETF và thanh khoản USD là động lực dẫn dắt trực tiếp xu hướng BTC 24/7.'
-          : '<strong>Tác động vàng:</strong> Động thái gom vàng tích lũy từ các Ngân hàng Trung ương bảo đảm lực nâng đỡ vững chắc cho các nhịp sóng đẩy.';
-      }
-
-      let parsedTime = Date.now() - 15 * 60000;
-      if (pubDateStr) {
-        const t = Date.parse(pubDateStr);
-        if (!isNaN(t)) parsedTime = t;
-      }
-
-      return {
-        id: 'news-' + Math.random().toString(36).substr(2, 9),
-        category,
-        catGroup,
-        tagClass,
-        riskText,
-        riskClass,
-        headline: title,
-        source: sourceText || 'Báo chí Quốc tế',
-        link: linkUrl || 'https://vnexpress.net/the-gioi',
-        impact,
-        pubTime: parsedTime
-      };
-    }
-
-    // Nạp tin tức từ các nguồn RSS Chính trị & Thế giới hàng đầu
-    async function fetchLiveWorldNews(forceRefresh = false) {
-      const btnRefresh = document.getElementById('btn-refresh-news');
-      const lastUpdatedElem = document.getElementById('news-last-updated');
-
-      // 1. Tải nhanh từ localStorage cache trước để người dùng thấy ngay lập tức
-      if (!forceRefresh && liveWorldNewsData.length === 0) {
-        try {
-          const cached = localStorage.getItem('agy_real_news_cache_v3');
-          if (cached) {
-            const parsed = JSON.parse(cached);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              liveWorldNewsData = parsed;
-              renderWorldNewsUI();
-            }
-          }
-        } catch(e) {}
-      }
-
-      // Danh sách các luồng RSS Chính trị Thế giới & Thời sự quốc tế
-      const rssFeeds = [
-        { name: 'VnExpress Thế Giới', url: 'https://vnexpress.net/rss/the-gioi.rss' },
-        { name: 'Tuổi Trẻ Thế Giới', url: 'https://tuoitre.vn/rss/the-gioi.rss' },
-        { name: 'Thanh Niên Thế Giới', url: 'https://thanhnien.vn/rss/the-gioi.rss' },
-        { name: 'VnExpress Hàng Hóa', url: 'https://vnexpress.net/rss/kinh-doanh.rss' }
-      ];
-
-      try {
-        let fetchedArticles = [];
-
-        // Quét song song các luồng tin với timeout 4.5 giây
-        const fetchPromises = rssFeeds.map(feed => {
-          const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
-          return fetch(proxyUrl, { signal: AbortSignal.timeout(4500) })
-            .then(res => res.ok ? res.json() : null)
-            .then(json => {
-              if (json && json.status === 'ok' && Array.isArray(json.items)) {
-                return json.items.slice(0, 5).map(it => classifyNewsItem(it.title, feed.name, it.link, it.pubDate));
-              }
-              return [];
-            })
-            .catch(() => []);
-        });
-
-        const results = await Promise.allSettled(fetchPromises);
-        results.forEach(r => {
-          if (r.status === 'fulfilled' && Array.isArray(r.value)) {
-            fetchedArticles = fetchedArticles.concat(r.value);
-          }
-        });
-
-        if (fetchedArticles.length > 0) {
-          // Lọc trùng tiêu đề bài báo
-          const seen = new Set();
-          const uniqueList = [];
-          fetchedArticles.forEach(item => {
-            const normalized = item.headline.toLowerCase().replace(/[^a-z0-9à-ỹ]/gi, '');
-            if (!seen.has(normalized)) {
-              seen.add(normalized);
-              uniqueList.push(item);
-            }
-          });
-
-          // Sắp xếp bài mới nhất lên đầu
-          uniqueList.sort((a, b) => b.pubTime - a.pubTime);
-
-          liveWorldNewsData = uniqueList.slice(0, 20);
-
-          try {
-            localStorage.setItem('agy_real_news_cache_v3', JSON.stringify(liveWorldNewsData));
-          } catch(e) {}
-        } else if (liveWorldNewsData.length === 0) {
-          liveWorldNewsData = FALLBACK_REAL_NEWS.slice();
-        }
-      } catch (err) {
-        if (liveWorldNewsData.length === 0) {
-          liveWorldNewsData = FALLBACK_REAL_NEWS.slice();
-        }
-      }
-
-      renderWorldNewsUI();
-
-      if (lastUpdatedElem) {
-        lastUpdatedElem.innerHTML = `⏱️ Cập nhật: Vừa xong (Tự động quét liên tục 60s)`;
-      }
-    }
-
-    const FALLBACK_BTC_NEWS = [
-      {
-        id: 'btc-1',
-        category: 'THỊ TRƯỜNG BTC & CRYPTO',
-        catGroup: 'gold',
-        tagClass: 'tag-bank',
-        riskText: '🟢 THANH KHOẢN 24/7',
-        riskClass: 'risk-low',
-        headline: 'BTC/USD giao dịch liên tục 24/7 cuối tuần: Sàn CME tạm nghỉ, ưu tiên đánh nhỏ & chống quét râu',
-        source: 'Binance / CoinDesk',
-        link: 'https://www.coindesk.com',
-        impact: '<strong>Tác động BTC/USD:</strong> Cuối tuần thanh khoản sổ lệnh mỏng hơn ngày thường, giá thường dao động trong biên tích lũy hoặc quét râu 2 đầu nhẹ trước khi mở cửa CME sáng Thứ Hai.',
-        pubTime: Date.now() - 8 * 60000
-      },
-      {
-        id: 'btc-2',
-        category: 'THỊ TRƯỜNG BTC & CRYPTO',
-        catGroup: 'gold',
-        tagClass: 'tag-bank',
-        riskText: '🟢 DÒNG TIỀN ETF & SPOT',
-        riskClass: 'risk-low',
-        headline: 'Dòng vốn Bitcoin Spot ETF và lực mua tích lũy trên sàn Spot tiếp tục giữ vai trò nâng đỡ cấu trúc D1',
-        source: 'Bloomberg / Farside',
-        link: 'https://www.bloomberg.com',
-        impact: '<strong>Tác động BTC/USD:</strong> Khi thanh khoản Spot ổn định và không có tin sốc vĩ mô, ưu tiên chiến lược Chill Limit tại Vùng Cầu/Cung với SL an toàn.',
-        pubTime: Date.now() - 32 * 60000
-      }
-    ];
-
-    // Hiển thị danh sách tin tức lên giao diện kèm bộ lọc chuyên mục
-    function renderWorldNewsUI() {
-      const container = document.getElementById('news-items-container');
-      if (!container) return;
-
-      const isBtc = typeof currentAsset !== 'undefined' && currentAsset === 'BTC';
-      const baseData = (liveWorldNewsData && liveWorldNewsData.length > 0) ? liveWorldNewsData : FALLBACK_REAL_NEWS;
-      const dataToRender = isBtc ? FALLBACK_BTC_NEWS.concat(baseData) : baseData;
-
-      // Cập nhật số lượng bài báo trên các nút chuyên mục
-      const countAll = dataToRender.length;
-      const countPol = dataToRender.filter(i => i.catGroup === 'pol').length;
-      const countGeo = dataToRender.filter(i => i.catGroup === 'geo').length;
-      const countFed = dataToRender.filter(i => i.catGroup === 'fed').length;
-      const countGold = dataToRender.filter(i => i.catGroup === 'gold').length;
-
-      const setCnt = (id, num) => { const el = document.getElementById(id); if (el) el.textContent = num; };
-      setCnt('news-cnt-all', countAll);
-      setCnt('news-cnt-pol', countPol);
-      setCnt('news-cnt-geo', countGeo);
-      setCnt('news-cnt-fed', countFed);
-      setCnt('news-cnt-gold', countGold);
-
-      // Lọc theo danh mục người dùng đang chọn
-      let filtered = dataToRender;
-      if (currentNewsCategory !== 'all') {
-        filtered = dataToRender.filter(i => i.catGroup === currentNewsCategory);
-        if (filtered.length === 0) filtered = dataToRender; // Dự phòng
-      }
-
-      container.innerHTML = filtered.map(item => {
-        const displayImpact = isBtc
-          ? String(item.impact || '').replace(/Tác động vàng:/gi, 'Tác động BTC/USD:').replace(/XAU\/USD/g, 'BTC/USD')
-          : item.impact;
-        return `
-        <div class="news-item">
-          <div class="news-item-top">
-            <span class="news-tag ${item.tagClass}">${item.category}</span>
-            <span class="news-risk-badge ${item.riskClass}">${item.riskText}</span>
-          </div>
-          <div class="news-item-title">${item.headline}</div>
-          <div class="news-item-impact">${displayImpact}</div>
-          <div class="news-item-bottom">
-            <span style="font-weight:700; color:#cbd5e1;">📰 ${item.source}</span>
-            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="news-link-btn" title="Bấm để mở xem bài báo gốc">
-              Đọc tin gốc ↗
-            </a>
-            <span>⏱️ ${formatNewsTimeAgo(item.pubTime)}</span>
-          </div>
-        </div>
-      `;
-      }).join('');
-    }
-
-    // Khởi tạo các nút lọc chuyên mục tin tức
-    function initNewsCategoryFilter() {
-      const catBtns = document.querySelectorAll('#news-category-bar .news-cat-btn');
-      catBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          catBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentNewsCategory = btn.getAttribute('data-cat') || 'all';
-          renderWorldNewsUI();
-        });
-      });
-    }
-
-    // Nút làm mới tin tức thủ công (Manual Refresh)
-    const btnRefreshNews = document.getElementById('btn-refresh-news');
-    if (btnRefreshNews) {
-      btnRefreshNews.addEventListener('click', async () => {
-        btnRefreshNews.classList.add('spinning');
-        await fetchLiveWorldNews(true);
-        setTimeout(() => {
-          btnRefreshNews.classList.remove('spinning');
-          if (typeof showToast === 'function') {
-            showToast('✓ ĐÃ CẬP NHẬT DÒNG TIN CHÍNH TRỊ & ĐỊA CHÍNH TRỊ MỚI NHẤT', 'success', 2500);
-          }
-          if (typeof playBeep === 'function') {
-            playBeep(980, 0.08);
-          }
-        }, 500);
-      });
-    }
-
-    // Khởi chạy hệ thống tin tức
-    initNewsCategoryFilter();
-    fetchLiveWorldNews();
-
-    // Tự động quét cập nhật tin tức liên tục mỗi 60 giây (1 phút)
-    setInterval(() => {
-      fetchLiveWorldNews(true);
-    }, 60000);
-
-    // Cập nhật lại nhãn "X phút trước" mỗi 30 giây
-    setInterval(renderWorldNewsUI, 30000);
-
-        // =========================================================================
-    // HỆ THỐNG LỊCH SỬ MỐC DỮ LIỆU MACRO QUAN TRỌNG & CƠ SỞ NHẬN ĐỊNH VÙNG GIÁ
-    // =========================================================================
-    // HỆ THỐNG LỊCH SỬ MỐC MACRO, SỔ TAY GHI CHÚ & XUẤT NHẬP NOTEPAD THÔNG MINH
-    // =========================================================================
-    const DEFAULT_MACRO_MILESTONES = [
-      { id: 'ms-1', price: 4230.00, tag: 'ATH LỊCH SỬ', tagClass: 'ms-tag-ath', time: 'Tháng 10/2026', desc: 'Đỉnh cao nhất mọi thời đại ATH; vùng phân phối chốt lời mạnh của các quỹ đầu tư toàn cầu.', userNote: 'Đỉnh phân phối dòng tiền lớn, cản vĩ mô tối thượng' },
-      { id: 'ms-2', price: 4180.00, tag: 'KHÁNG CỰ W1', tagClass: 'ms-tag-res', time: 'Khung Tuần W1', desc: 'Vùng kháng cự kỹ thuật khung Tuần; áp lực bán đè giá lớn khi chạm biên cản.', userNote: 'Cản phiên Mỹ quét thanh khoản' },
-      { id: 'ms-3', price: 4085.00, tag: 'LIQUIDITY PIVOT', tagClass: 'ms-tag-pvt', time: 'Khung Ngày D1', desc: 'Điểm xoay thanh khoản trung tâm; nơi tranh chấp cung cầu quyết liệt của dòng tiền lớn.', userNote: 'Trục xoay cân bằng phe Mua & Bán' },
       { id: 'ms-4', price: 4030.00, tag: 'CẢN TRƯỚC PRE-MACRO', tagClass: 'ms-tag-res', time: 'Khung H4', desc: 'Cản trước vĩ mô; mốc đệm xác nhận đà bứt phá hoặc thoái lui.', userNote: 'Vùng đệm sóng tăng' },
       { id: 'ms-5', price: 3890.00, tag: 'HỖ TRỢ MACRO D1', tagClass: 'ms-tag-sup', time: 'Khung D1', desc: 'Vùng gom hàng quyết liệt của Ngân hàng Trung ương và tổ chức lớn; bệ đỡ giá trung dài hạn vững chắc.', userNote: 'Bệ đỡ gom hàng của PBoC' },
       { id: 'ms-6', price: 3850.00, tag: 'ĐÁY TÍCH LŨY SÂU', tagClass: 'ms-tag-sup', time: 'Chu kỳ trước', desc: 'Đáy nền thanh khoản sâu; điểm xuất phát của toàn bộ con sóng tăng trưởng vĩ mô.', userNote: 'Nền giá hỗ trợ an toàn tuyệt đối' }
@@ -15946,6 +16012,7 @@
       confidencePct: 70,
       normScore: 0,
       results: {},
+      rawCandlesByTf: {},
       isScanning: false
     };
 
@@ -15976,7 +16043,7 @@
     async function fetchTfCandlesFast(meta) {
       const tf = meta.tf;
       const limit = meta.limit || 80;
-      const cacheKey = `${currentAsset}_${tf}`;
+      const cacheKey = `${currentAsset}_${selectedSource}_${tf}`;
 
       // 1. Kiểm tra cache bộ nhớ còn mới (< 45s)
       if (mtfCandlesCache[cacheKey] && (Date.now() - mtfCandlesCache[cacheKey].time < 45000)) {
@@ -15989,6 +16056,9 @@
         mtfCandlesCache[cacheKey] = { time: Date.now(), data };
         return data;
       }
+
+      const isWeekendXau = currentAsset === 'XAU' && selectedSource !== 'binance' && !getGoldMarketInfo().isOpen;
+      const friCloseMs = isWeekendXau ? (getFridayCloseTimestamp() * 1000) : null;
 
       // 3. Tải song song qua API với Timeout nghiêm ngặt 1500ms (Không bao giờ để treo)
       const fetchWithTimeout = async (url, ms = 1500) => {
@@ -16021,12 +16091,41 @@
           candles = await fetchWithTimeout(`https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=${tf}&limit=${limit}`, 1200);
         }
       } else {
-        // Thử Binance Futures XAUUSDT trước
-        candles = await fetchWithTimeout(`https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=${tf}&limit=${limit}`, 1500);
-
-        // Nếu Futures không được, thử Spot PAXGUSDT
-        if (!candles || candles.length < 15) {
-          candles = await fetchWithTimeout(`https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${tf}&limit=${limit}`, 1200);
+        const endParam = friCloseMs ? `&endTime=${friCloseMs}` : '';
+        if (selectedSource === 'binance') {
+          candles = await fetchWithTimeout(`https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${tf}&limit=${limit}`, 1500);
+        } else {
+          candles = await fetchWithTimeout(`https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=${tf}&limit=${limit}${endParam}`, 1500);
+          if (!candles || candles.length < 15) {
+            candles = await fetchWithTimeout(`https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${tf}&limit=${limit}${endParam}`, 1200);
+          }
+          if (candles && candles.length > 0) {
+            if (tf !== '1w' && tf !== '1M') {
+              const friSec = friCloseMs ? Math.floor(friCloseMs / 1000) : null;
+              candles = candles.filter(c => {
+                const dt = new Date(c.time * 1000);
+                const day = dt.getUTCDay();
+                const h = dt.getUTCHours();
+                if (day === 6) return false;
+                if (day === 0 && tf !== '1d' && h < 23) return false;
+                if (day === 0 && tf === '1d') return false;
+                if (day === 5 && (h > 21 || (h === 21 && dt.getUTCMinutes() >= 55))) return false;
+                if (friSec && c.time > friSec) return false;
+                return true;
+              });
+            }
+            const delta = typeof currentAlignmentDelta === 'number' ? currentAlignmentDelta : 0;
+            if (delta !== 0) {
+              candles = candles.map(c => ({
+                time: c.time,
+                open: Math.round((c.open + delta) * 100) / 100,
+                high: Math.round((c.high + delta) * 100) / 100,
+                low: Math.round((c.low + delta) * 100) / 100,
+                close: Math.round((c.close + delta) * 100) / 100,
+                vol: c.vol
+              }));
+            }
+          }
         }
       }
 
@@ -16214,6 +16313,7 @@
         // CHẠY SONG SONG TOÀN BỘ 6 KHUNG BẰNG PROMISE.ALL
         const tfResults = await Promise.all(MTF_CONFIG.map(async (meta) => {
           const candles = await fetchTfCandlesFast(meta);
+          if (currentAsset === scanAsset) mtfState.rawCandlesByTf[meta.tf] = candles;
           const res = analyzeSingleTfStructure(candles, meta, curPrice);
           if (currentAsset === scanAsset) mtfState.results[meta.tf] = res;
           return res;
@@ -16280,6 +16380,10 @@
         // Kích hoạt cập nhật lại khuyến nghị tín hiệu AI theo đa khung
         if (typeof renderTradeSignal === 'function' && curPrice) {
           renderTradeSignal(curPrice);
+        }
+        // Chạy Bộ Lọc ICT + Supertrend 4 Bước trên dữ liệu H1, M15, M5 vừa nạp
+        if (typeof runIctSupertrendEngine === 'function') {
+          runIctSupertrendEngine();
         }
       } catch (err) {
         console.warn('Lỗi quét đa khung MTF:', err);
@@ -16765,6 +16869,631 @@
       renderBtcDemoPositions();
     }
 
+    // =========================================================================
+    // ENGINE ICT + SUPERTREND 4 BƯỚC (H1 SUPERTREND ➔ M15 BOS/CHoCH ➔ M5 OB/FVG ➔ NẾN)
+    // =========================================================================
+    let ictState = {
+      drawZones: localStorage.getItem('hdpe_ict_draw_zones') !== 'false',
+      score: 0,
+      dir: 0,
+      activeOb: null,
+      activeFvg: null,
+      setup: null,
+      pinnedToChart: false,
+      pinnedAsset: null,
+      lastM5RefreshAt: 0,
+      lastAlertKey: '',
+      step1: null,
+      step2: null,
+      step3: null,
+      step4: null
+    };
+
+    function resetIctStateForSwitch() {
+      ictState.score = 0;
+      ictState.dir = 0;
+      ictState.activeOb = null;
+      ictState.activeFvg = null;
+      ictState.setup = null;
+      ictState.pinnedToChart = false;
+      ictState.pinnedAsset = null;
+      ictState.lastM5RefreshAt = 0;
+      ictState.step1 = null;
+      ictState.step2 = null;
+      ictState.step3 = null;
+      ictState.step4 = null;
+      const obEl = document.getElementById('ict-zone-ob');
+      const fvgEl = document.getElementById('ict-zone-fvg');
+      if (obEl) obEl.style.display = 'none';
+      if (fvgEl) fvgEl.style.display = 'none';
+      const badge = document.getElementById('ict-conf-badge');
+      if (badge) {
+        badge.textContent = '0/4';
+        badge.style.background = 'rgba(56, 189, 248, 0.16)';
+        badge.style.color = '#38bdf8';
+        badge.style.borderColor = 'rgba(56, 189, 248, 0.35)';
+      }
+      const banner = document.getElementById('ict-hero-banner');
+      if (banner) banner.className = 'ict-hero-banner';
+      const vTitle = document.getElementById('ict-verdict-title');
+      if (vTitle) { vTitle.textContent = '⏳ ĐANG QUÉT HỢP LƯU 4 BƯỚC...'; vTitle.style.color = '#fbbf24'; }
+      const vDesc = document.getElementById('ict-verdict-desc');
+      if (vDesc) vDesc.textContent = 'H1 Supertrend ➔ M15 BOS/CHoCH ➔ M5 OB/FVG ➔ Nến M5 đóng xác nhận.';
+      const timeLbl = document.getElementById('ict-time-lbl');
+      if (timeLbl) timeLbl.textContent = '--:--';
+      const newsGuardEl = document.getElementById('ict-news-guard');
+      if (newsGuardEl) newsGuardEl.style.display = 'none';
+      for (let i = 1; i <= 4; i++) {
+        const row = document.getElementById(`ict-step-${i}`);
+        const ic = document.getElementById(`ict-ic-${i}`);
+        const val = document.getElementById(`ict-val-${i}`);
+        if (row) row.className = 'ict-step-row';
+        if (ic) ic.textContent = '⏳';
+        if (val) { val.textContent = 'Đang quét...'; val.style.color = '#94a3b8'; }
+      }
+      const setupBox = document.getElementById('ict-setup-box');
+      if (setupBox) setupBox.style.display = 'none';
+    }
+
+    function detectM15StructureBosChoch(candles, h1Trend) {
+      if (!Array.isArray(candles) || candles.length < 15) {
+        return { pass: false, kind: null, dir: 0, text: 'Thiếu nến M15', breakPrice: null };
+      }
+      const closed = candles.slice(0, -1);
+      const n = closed.length;
+      const span = 2;
+      const swingHighs = [];
+      const swingLows = [];
+
+      for (let i = span; i < n - span; i++) {
+        const c = closed[i];
+        let isH = true, isL = true;
+        for (let s = 1; s <= span; s++) {
+          if (closed[i - s].high > c.high || closed[i + s].high > c.high) isH = false;
+          if (closed[i - s].low < c.low || closed[i + s].low < c.low) isL = false;
+        }
+        if (isH) swingHighs.push({ idx: i, price: c.high, time: c.time, broken: false });
+        if (isL) swingLows.push({ idx: i, price: c.low, time: c.time, broken: false });
+      }
+
+      if (swingHighs.length === 0 || swingLows.length === 0) {
+        return { pass: false, kind: null, dir: 0, text: 'Chưa đủ đỉnh đáy M15', breakPrice: null };
+      }
+
+      let structTrend = 0;
+      let latestSH = null;
+      let latestSL = null;
+      let shCursor = 0;
+      let slCursor = 0;
+      let latestEvent = null;
+
+      for (let i = span * 2; i < n; i++) {
+        while (shCursor < swingHighs.length && swingHighs[shCursor].idx + span <= i) {
+          latestSH = swingHighs[shCursor];
+          shCursor++;
+        }
+        while (slCursor < swingLows.length && swingLows[slCursor].idx + span <= i) {
+          latestSL = swingLows[slCursor];
+          slCursor++;
+        }
+
+        const c = closed[i];
+        if (latestSH && !latestSH.broken && c.close > latestSH.price) {
+          latestSH.broken = true;
+          const kind = (structTrend === -1) ? 'CHoCH' : 'BOS';
+          structTrend = 1;
+          latestEvent = { dir: 1, kind, breakPrice: latestSH.price, time: c.time, barsAgo: (n - 1) - i };
+        }
+        if (latestSL && !latestSL.broken && c.close < latestSL.price) {
+          latestSL.broken = true;
+          const kind = (structTrend === 1) ? 'CHoCH' : 'BOS';
+          structTrend = -1;
+          latestEvent = { dir: -1, kind, breakPrice: latestSL.price, time: c.time, barsAgo: (n - 1) - i };
+        }
+      }
+
+      if (!latestEvent) {
+        return { pass: false, kind: null, dir: 0, text: '⏳ Chờ phá BOS/CHoCH', breakPrice: null };
+      }
+
+      const fmtS = typeof formatAssetShort === 'function' ? formatAssetShort : (v) => Number(v).toFixed(1);
+      const dirTxt = latestEvent.dir === 1 ? 'Tăng' : 'Giảm';
+      const isFresh = latestEvent.barsAgo <= 32;
+      const aligned = (latestEvent.dir === h1Trend) && isFresh;
+
+      if (aligned) {
+        return {
+          pass: true,
+          kind: latestEvent.kind,
+          dir: latestEvent.dir,
+          breakPrice: latestEvent.breakPrice,
+          text: `✅ ${latestEvent.kind} ${dirTxt} @ $${fmtS(latestEvent.breakPrice)}`
+        };
+      }
+      if (latestEvent.dir !== h1Trend) {
+        return {
+          pass: false,
+          kind: latestEvent.kind,
+          dir: latestEvent.dir,
+          breakPrice: latestEvent.breakPrice,
+          text: `❌ Ngược H1 (${latestEvent.kind} ${dirTxt})`
+        };
+      }
+      return {
+        pass: false,
+        kind: latestEvent.kind,
+        dir: latestEvent.dir,
+        breakPrice: latestEvent.breakPrice,
+        text: `⏳ ${latestEvent.kind} cũ (${latestEvent.barsAgo} nến)`
+      };
+    }
+
+    function detectM5ObAndFvg(candles, targetDir, curPrice, atrM5) {
+      if (!Array.isArray(candles) || candles.length < 15) {
+        return { pass: false, ob: null, fvg: null, primary: null, isInside: false };
+      }
+      const closed = candles.slice(0, -1);
+      const n = closed.length;
+      const scanStart = Math.max(2, n - 72);
+      const minGap = Math.max(currentAsset === 'BTC' ? 4 : 0.12, atrM5 * 0.16);
+      const fvgs = [];
+      const obs = [];
+
+      // 1. Quét Fair Value Gap (FVG) chưa bị lấp hoàn toàn
+      for (let i = scanStart; i < n; i++) {
+        const c0 = closed[i - 2], c1 = closed[i - 1], c2 = closed[i];
+        if (targetDir === 1 && c2.low > c0.high && c1.close > c1.open && (c2.low - c0.high) >= minGap) {
+          let mitigated = false;
+          for (let j = i + 1; j < n; j++) {
+            if (closed[j].close < c0.high) { mitigated = true; break; }
+          }
+          if (!mitigated) {
+            fvgs.push({ type: 'FVG', dir: 1, low: c0.high, high: c2.low, time: c0.time, idx: i, tag: 'FVG Tăng M5' });
+          }
+        } else if (targetDir === -1 && c2.high < c0.low && c1.close < c1.open && (c0.low - c2.high) >= minGap) {
+          let mitigated = false;
+          for (let j = i + 1; j < n; j++) {
+            if (closed[j].close > c0.low) { mitigated = true; break; }
+          }
+          if (!mitigated) {
+            fvgs.push({ type: 'FVG', dir: -1, low: c2.high, high: c0.low, time: c0.time, idx: i, tag: 'FVG Giảm M5' });
+          }
+        }
+      }
+
+      // 2. Quét Order Block (OB) chưa bị phá vỡ
+      for (let i = scanStart - 1; i < n - 2; i++) {
+        if (i < 0) continue;
+        const ob = closed[i], c1 = closed[i + 1], c2 = closed[i + 2];
+        const obRange = Math.max(0.01, ob.high - ob.low);
+        if (targetDir === 1 && ob.close < ob.open) {
+          const strongPush = (c1.close > c1.open && (c2.close > ob.high + atrM5 * 0.65 || c2.low > ob.high));
+          if (strongPush) {
+            const topBody = Math.max(ob.open, ob.close);
+            const zHigh = (ob.high - topBody) > obRange * 0.55 ? topBody : ob.high;
+            let invalidated = false;
+            for (let j = i + 3; j < n; j++) {
+              if (closed[j].close < ob.low) { invalidated = true; break; }
+            }
+            if (!invalidated && zHigh > ob.low) {
+              obs.push({ type: 'OB', dir: 1, low: ob.low, high: zHigh, time: ob.time, idx: i, tag: 'OB Cầu M5' });
+            }
+          }
+        } else if (targetDir === -1 && ob.close > ob.open) {
+          const strongDrop = (c1.close < c1.open && (c2.close < ob.low - atrM5 * 0.65 || c2.high < ob.low));
+          if (strongDrop) {
+            const botBody = Math.min(ob.open, ob.close);
+            const zLow = (botBody - ob.low) > obRange * 0.55 ? botBody : ob.low;
+            let invalidated = false;
+            for (let j = i + 3; j < n; j++) {
+              if (closed[j].close > ob.high) { invalidated = true; break; }
+            }
+            if (!invalidated && ob.high > zLow) {
+              obs.push({ type: 'OB', dir: -1, low: zLow, high: ob.high, time: ob.time, idx: i, tag: 'OB Cung M5' });
+            }
+          }
+        }
+      }
+
+      // Chọn OB và FVG mới nhất & gần giá hiện tại nhất nằm đúng phía chờ hồi
+      const pickBest = (list) => {
+        if (!list.length) return null;
+        const validSide = list.filter(z => targetDir === 1 ? z.low <= curPrice + atrM5 * 0.9 : z.high >= curPrice - atrM5 * 0.9);
+        const pool = validSide.length ? validSide : list;
+        return pool[pool.length - 1];
+      };
+
+      const bestOb = pickBest(obs);
+      const bestFvg = pickBest(fvgs);
+      const primary = bestOb || bestFvg;
+
+      const tol = atrM5 * 0.25;
+      const checkTouch = (z) => z && curPrice >= (z.low - tol) && curPrice <= (z.high + tol);
+      const isInside = checkTouch(bestOb) || checkTouch(bestFvg);
+
+      return { pass: !!primary, ob: bestOb, fvg: bestFvg, primary, isInside };
+    }
+
+    function detectM5ConfirmationCandle(candles, targetDir, zone, curPrice, atrM5) {
+      if (!Array.isArray(candles) || candles.length < 4 || !zone) {
+        return { pass: false, statusText: '⏳ Chờ vùng OB/FVG', pattern: null, closedTime: null };
+      }
+
+      const n = candles.length;
+      const c = candles[n - 2];    // Nến M5 vừa đóng cửa (chống repaint!)
+      const prev = candles[n - 3]; // Nến M5 trước đó
+      const live = candles[n - 1]; // Nến M5 đang chạy
+      const tol = atrM5 * 0.25;
+
+      const cTouched = targetDir === 1
+        ? (c.low <= zone.high + tol && c.close >= zone.low - tol)
+        : (c.high >= zone.low - tol && c.close <= zone.high + tol);
+      const prevTouched = targetDir === 1
+        ? (prev.low <= zone.high + tol && prev.high >= zone.low - tol)
+        : (prev.high >= zone.low - tol && prev.low <= zone.high + tol);
+      const liveInZone = curPrice >= (zone.low - tol) && curPrice <= (zone.high + tol);
+
+      if (!cTouched && !prevTouched) {
+        return {
+          pass: false,
+          statusText: liveInZone ? '⏳ Đang test vùng — Chờ đóng nến' : '⏳ Chờ giá hồi về OB/FVG',
+          pattern: null,
+          closedTime: c.time
+        };
+      }
+
+      const rng = Math.max(0.0001, c.high - c.low);
+      const body = Math.abs(c.close - c.open);
+      const prevBody = Math.abs(prev.close - prev.open);
+      const upperWick = c.high - Math.max(c.open, c.close);
+      const lowerWick = Math.min(c.open, c.close) - c.low;
+      const closePos = (c.close - c.low) / rng;
+
+      let pattern = null;
+      if (targetDir === 1) {
+        if (lowerWick >= body * 1.65 && lowerWick >= rng * 0.42 && closePos >= 0.55) {
+          pattern = 'Pin Bar Rút Chân';
+        } else if (c.close > c.open && prev.close < prev.open && c.close >= prev.open && body >= prevBody * 0.85) {
+          pattern = 'Bullish Engulfing';
+        } else if (c.close > c.open && c.close > prev.high && body >= rng * 0.45) {
+          pattern = 'Nến Đẩy Tăng M5';
+        }
+      } else {
+        if (upperWick >= body * 1.65 && upperWick >= rng * 0.42 && closePos <= 0.45) {
+          pattern = 'Shooting Star Rút Râu';
+        } else if (c.close < c.open && prev.close > prev.open && c.close <= prev.open && body >= prevBody * 0.85) {
+          pattern = 'Bearish Engulfing';
+        } else if (c.close < c.open && c.close < prev.low && body >= rng * 0.45) {
+          pattern = 'Nến Đẩy Giảm M5';
+        }
+      }
+
+      if (pattern) {
+        return { pass: true, statusText: `✅ ${pattern}`, pattern, closedTime: c.time };
+      }
+      return {
+        pass: false,
+        statusText: liveInZone ? '⏳ Đã chạm vùng — Chờ nến đảo chiều' : '⏳ Chờ đóng nến M5 xác nhận',
+        pattern: null,
+        closedTime: c.time
+      };
+    }
+
+    function checkRedNewsProximityGuard() {
+      if (!Array.isArray(ECON_EVENTS_DATABASE)) return null;
+      const now = Date.now();
+      const urgent = ECON_EVENTS_DATABASE.find(ev => {
+        if (!ev || ev.stars !== 3 || ev.currency !== 'USD' || !ev.timestamp) return false;
+        const diffMin = (ev.timestamp - now) / 60000;
+        return diffMin >= -15 && diffMin <= 20;
+      });
+      return urgent || null;
+    }
+
+    async function runIctSupertrendEngine(forceFetch = false) {
+      const scanAsset = currentAsset;
+      try {
+        let h1 = mtfState.rawCandlesByTf['1h'];
+        let m15 = mtfState.rawCandlesByTf['15m'];
+        let m5 = mtfState.rawCandlesByTf['5m'];
+
+        if (forceFetch || !Array.isArray(h1) || h1.length < 20 || !Array.isArray(m15) || m15.length < 20 || !Array.isArray(m5) || m5.length < 20) {
+          const [cH1, cM15, cM5] = await Promise.all([
+            fetchTfCandlesFast(MTF_CONFIG.find(m => m.tf === '1h')),
+            fetchTfCandlesFast(MTF_CONFIG.find(m => m.tf === '15m')),
+            fetchTfCandlesFast(MTF_CONFIG.find(m => m.tf === '5m'))
+          ]);
+          h1 = cH1; m15 = cM15; m5 = cM5;
+          mtfState.rawCandlesByTf['1h'] = h1;
+          mtfState.rawCandlesByTf['15m'] = m15;
+          mtfState.rawCandlesByTf['5m'] = m5;
+        }
+        if (currentAsset !== scanAsset) return;
+        if (!Array.isArray(h1) || h1.length < 15 || !Array.isArray(m15) || m15.length < 15 || !Array.isArray(m5) || m5.length < 15) {
+          return;
+        }
+
+        const curPrice = previousLivePrice || m5[m5.length - 1].close;
+        const stPeriod = (indConfig && indConfig.supertrend && indConfig.supertrend.period) ? indConfig.supertrend.period : 10;
+        const stMult = (indConfig && indConfig.supertrend && indConfig.supertrend.mult) ? indConfig.supertrend.mult : 3.0;
+
+        // Bước 1: H1 Supertrend
+        const h1St = calcSuperTrend(h1, stPeriod, stMult);
+        const h1Dir = h1St.currentTrend === -1 ? -1 : 1;
+        const h1Stop = h1St.line.length ? h1St.line[h1St.line.length - 1].value : curPrice;
+
+        // Bước 2: M15 BOS / CHoCH
+        const m15Res = detectM15StructureBosChoch(m15, h1Dir);
+
+        // Bước 3: M5 OB / FVG
+        const atrM5 = calcRecentAtr(m5, curPrice * 0.002);
+        const m5ZoneRes = detectM5ObAndFvg(m5, h1Dir, curPrice, atrM5);
+
+        // Bước 4: Nến M5 xác nhận tại OB / FVG
+        const confirmRes = detectM5ConfirmationCandle(m5, h1Dir, m5ZoneRes.primary, curPrice, atrM5);
+
+        let score = 1; // Bước 1 luôn xác định hướng H1 (Xanh hoặc Đỏ)
+        if (m15Res.pass) score++;
+        if (m5ZoneRes.pass) score++;
+        if (confirmRes.pass && m15Res.pass && m5ZoneRes.pass) score++;
+
+        let setup = null;
+        if (m5ZoneRes.primary) {
+          const z = m5ZoneRes.primary;
+          const entry = Math.round(((z.low + z.high) / 2) * 100) / 100;
+          const slPad = atrM5 * (currentAsset === 'BTC' && selectedSource === 'btc_chill' ? 0.85 : 0.6);
+          const sl = Math.round((h1Dir === 1 ? (z.low - slPad) : (z.high + slPad)) * 100) / 100;
+          const risk = Math.max(currentAsset === 'BTC' ? 20 : 0.4, Math.abs(entry - sl));
+          const tp1 = Math.round((h1Dir === 1 ? (entry + risk * 1.5) : (entry - risk * 1.5)) * 100) / 100;
+          const tp2 = Math.round((h1Dir === 1 ? (entry + risk * 2.5) : (entry - risk * 2.5)) * 100) / 100;
+          setup = {
+            type: h1Dir === 1 ? 'BUY' : 'SELL',
+            action: score === 4 ? `⚡ ICT ${h1Dir === 1 ? 'BUY' : 'SELL'} (4/4)` : `ICT ${h1Dir === 1 ? 'BUY' : 'SELL'} LIMIT`,
+            entry,
+            entryStr: `${formatAssetPrice(z.low, 2)} - ${formatAssetPrice(z.high, 2)}`,
+            sl,
+            tp1,
+            tp2,
+            rr: '2.5',
+            slPips: Math.round(risk * 10),
+            tp1Pips: Math.round(risk * 15),
+            tp2Pips: Math.round(risk * 25),
+            zoneTag: z.tag,
+            pattern: confirmRes.pattern || 'Chờ nến M5'
+          };
+        }
+
+        ictState.score = score;
+        ictState.dir = h1Dir;
+        ictState.activeOb = m5ZoneRes.ob;
+        ictState.activeFvg = m5ZoneRes.fvg;
+        ictState.setup = setup;
+        ictState.step1 = { pass: true, dir: h1Dir, stop: h1Stop };
+        ictState.step2 = m15Res;
+        ictState.step3 = m5ZoneRes;
+        ictState.step4 = confirmRes;
+
+        renderIctSupertrendUI();
+
+        // Thông báo 1 lần mỗi nến M5 khi hội tụ đủ 4/4
+        if (score === 4 && confirmRes.closedTime) {
+          const alertKey = `${currentAsset}_${h1Dir}_${confirmRes.closedTime}`;
+          if (ictState.lastAlertKey !== alertKey) {
+            ictState.lastAlertKey = alertKey;
+            const dirLabel = h1Dir === 1 ? 'BUY' : 'SELL';
+            showToast(
+              `⚡ ICT + SUPERTREND HỘI TỤ 4/4: ${dirLabel} ${getAssetSymbolLabel()} (${confirmRes.pattern}) @ $${formatAssetPrice(setup.entry, 2)}!`,
+              'success',
+              5000
+            );
+            playChime();
+          }
+        }
+      } catch (e) {
+        console.warn('ICT Engine error:', e);
+      }
+    }
+
+    function renderIctSupertrendUI() {
+      const fmtS = typeof formatAssetShort === 'function' ? formatAssetShort : (v) => Number(v).toFixed(1);
+      const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+      const badge = document.getElementById('ict-conf-badge');
+      const banner = document.getElementById('ict-hero-banner');
+      const vTitle = document.getElementById('ict-verdict-title');
+      const vDesc = document.getElementById('ict-verdict-desc');
+      const timeLbl = document.getElementById('ict-time-lbl');
+      const newsGuardEl = document.getElementById('ict-news-guard');
+
+      const d = new Date();
+      if (timeLbl) timeLbl.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+
+      const urgentNews = checkRedNewsProximityGuard();
+      if (newsGuardEl) {
+        if (urgentNews && currentAsset === 'XAU') {
+          newsGuardEl.style.display = 'block';
+          newsGuardEl.textContent = `🚨 Sắp/Đang ra Tin Đỏ (${urgentNews.name} · ${urgentNews.time}) — Tránh vào mới quanh OB/FVG!`;
+        } else {
+          newsGuardEl.style.display = 'none';
+        }
+      }
+
+      const s1 = ictState.step1, s2 = ictState.step2, s3 = ictState.step3, s4 = ictState.step4;
+      const dirWord = ictState.dir === 1 ? 'BUY' : 'SELL';
+
+      if (badge) {
+        badge.textContent = `${ictState.score}/4 HỘI TỤ`;
+        if (ictState.score === 4) {
+          badge.style.background = ictState.dir === 1 ? 'rgba(16,185,129,0.22)' : 'rgba(239,68,68,0.22)';
+          badge.style.color = ictState.dir === 1 ? '#34d399' : '#f87171';
+          badge.style.borderColor = ictState.dir === 1 ? '#10b981' : '#ef4444';
+        } else if (ictState.score >= 3) {
+          badge.style.background = 'rgba(245,158,11,0.18)';
+          badge.style.color = '#fbbf24';
+          badge.style.borderColor = 'rgba(245,158,11,0.45)';
+        } else {
+          badge.style.background = 'rgba(56,189,248,0.16)';
+          badge.style.color = '#38bdf8';
+          badge.style.borderColor = 'rgba(56,189,248,0.35)';
+        }
+      }
+
+      if (banner && vTitle && vDesc) {
+        banner.className = 'ict-hero-banner';
+        if (ictState.score === 4) {
+          banner.classList.add(ictState.dir === 1 ? 'ready-buy' : 'ready-sell');
+          vTitle.textContent = `🎯 ĐỦ 4/4 HỘI TỤ: CÂN NHẮC ${dirWord} NGAY!`;
+          vTitle.style.color = ictState.dir === 1 ? '#34d399' : '#f87171';
+          vDesc.textContent = `H1 ${ictState.dir === 1 ? 'Xanh' : 'Đỏ'} + M15 ${s2.kind} + M5 chạm ${s3.primary.tag} + ${s4.pattern} xác nhận!`;
+        } else if (ictState.score === 3 && s2.pass && s3.pass) {
+          vTitle.textContent = `⏳ 3/4 SẴN SÀNG ${dirWord} — ${s3.isInside ? 'ĐANG CHẠM VÙNG!' : 'CANH HỒI VỀ OB/FVG'}`;
+          vTitle.style.color = '#fbbf24';
+          vDesc.textContent = `Đã có H1 Supertrend + M15 ${s2.kind} + vùng ${s3.primary.tag}. Kiên nhẫn chờ nến M5 đóng xác nhận đảo chiều.`;
+        } else {
+          vTitle.textContent = `🛡️ ${ictState.score}/4 ĐỨNG NGOÀI QUAN SÁT (${dirWord})`;
+          vTitle.style.color = '#38bdf8';
+          vDesc.textContent = !s2?.pass
+            ? `H1 đang ${ictState.dir === 1 ? 'Xanh (Tăng)' : 'Đỏ (Giảm)'} nhưng M15 chưa xác nhận BOS/CHoCH đồng pha — không vào sớm.`
+            : `Đang chờ M5 tạo vùng OB/FVG đẹp chưa bị lấp để kê lệnh an toàn.`;
+        }
+      }
+
+      const setStep = (idx, pass, isFail, valTxt, color) => {
+        const row = document.getElementById(`ict-step-${idx}`);
+        const ic = document.getElementById(`ict-ic-${idx}`);
+        const val = document.getElementById(`ict-val-${idx}`);
+        if (row) row.className = `ict-step-row ${pass ? 'pass' : (isFail ? 'fail' : '')}`;
+        if (ic) ic.textContent = pass ? '✅' : (isFail ? '❌' : '⏳');
+        if (val) { val.textContent = valTxt; val.style.color = color; }
+      };
+
+      if (s1) {
+        setStep(1, true, false, s1.dir === 1 ? `🟢 XANH (>$${fmtS(s1.stop)})` : `🔴 ĐỎ (<$${fmtS(s1.stop)})`, s1.dir === 1 ? '#34d399' : '#f87171');
+      }
+      if (s2) {
+        setStep(2, s2.pass, !s2.pass && s2.dir !== 0 && s2.dir !== ictState.dir, s2.text, s2.pass ? '#34d399' : (s2.dir !== ictState.dir && s2.dir !== 0 ? '#f87171' : '#fbbf24'));
+      }
+      if (s3) {
+        const zTxt = s3.primary
+          ? `${s3.isInside ? '🎯' : '📍'} ${s3.primary.type} $${fmtS(s3.primary.low)}-$${fmtS(s3.primary.high)}`
+          : '⏳ Chưa có OB/FVG sạch';
+        setStep(3, s3.pass, false, zTxt, s3.isInside ? '#34d399' : (s3.pass ? '#38bdf8' : '#94a3b8'));
+      }
+      if (s4) {
+        const fullyConfirmed = s4.pass && s2?.pass && s3?.pass;
+        setStep(4, fullyConfirmed, false, s4.statusText, fullyConfirmed ? '#34d399' : '#fbbf24');
+      }
+
+      const setupBox = document.getElementById('ict-setup-box');
+      if (setupBox) {
+        if (ictState.setup) {
+          setupBox.style.display = 'flex';
+          const eEl = document.getElementById('ict-disp-entry');
+          const sEl = document.getElementById('ict-disp-sl');
+          const tEl = document.getElementById('ict-disp-tp');
+          if (eEl) eEl.textContent = `$${fmtP(ictState.setup.entry, 2)}`;
+          if (sEl) sEl.textContent = `$${fmtP(ictState.setup.sl, 2)}`;
+          if (tEl) tEl.textContent = `$${fmtS(ictState.setup.tp1)} / $${fmtS(ictState.setup.tp2)}`;
+        } else {
+          setupBox.style.display = 'none';
+        }
+      }
+    }
+
+    function applyIctSetupToMainChart() {
+      if (!ictState.setup) {
+        showToast('⏳ Chưa có vùng OB/FVG hợp lệ để áp dụng!', 'warning', 2200);
+        return;
+      }
+      const s = ictState.setup;
+      ictState.pinnedToChart = true;
+      ictState.pinnedAsset = currentAsset;
+      currentActiveSetup = Object.assign({}, s, { isIctSetup: true });
+      updateChartSignalLines(currentActiveSetup);
+
+      const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+      const fmtS = typeof formatAssetShort === 'function' ? formatAssetShort : (v) => Number(v).toFixed(1);
+      const isBuy = s.type === 'BUY';
+      userSelectedSigTab = isBuy ? 'buy' : 'sell';
+      if (ui.sigTabBuy) ui.sigTabBuy.classList.toggle('active', isBuy);
+      if (ui.sigTabSell) ui.sigTabSell.classList.toggle('active', !isBuy);
+      if (ui.sigActionBadge) {
+        ui.sigActionBadge.textContent = s.action;
+        ui.sigActionBadge.className = `badge ${isBuy ? 'b-signal-active' : 'b-signal-active sell'}`;
+      }
+      if (ui.sigStatusText) {
+        ui.sigStatusText.textContent = `⚡ Đang áp dụng Setup ICT (${s.zoneTag}) — H1 Supertrend + M15 ${ictState.step2?.kind || 'Structure'}`;
+      }
+      if (ui.sigDispEntry) ui.sigDispEntry.textContent = fmtP(s.entry, 2);
+      if (ui.sigDispEntryRange) ui.sigDispEntryRange.textContent = `Vùng: ${s.entryStr}`;
+      if (ui.sigDispSl) ui.sigDispSl.textContent = fmtP(s.sl, 2);
+      if (ui.sigDispTp1) ui.sigDispTp1.textContent = fmtP(s.tp1, 2);
+      if (ui.sigDispTp2) ui.sigDispTp2.textContent = fmtP(s.tp2, 2);
+      if (ui.sigDispRr) ui.sigDispRr.textContent = `1 : ${s.rr}`;
+      if (ui.sigDispStrategy) ui.sigDispStrategy.textContent = 'ICT + SUPERTREND';
+      if (ui.sigSlDist) ui.sigSlDist.textContent = `Cách: -${fmtS(Math.abs(s.entry - s.sl))} USD`;
+
+      if (currentAsset === 'BTC' && typeof updateBtcSafeCalculator === 'function') {
+        updateBtcSafeCalculator(currentActiveSetup);
+      }
+      showToast(`🎯 Đã đồng bộ Setup ICT (${s.type} @ $${fmtP(s.entry, 2)}) lên Chart!`, 'success', 2600);
+    }
+
+    function initIctSupertrendEngine() {
+      const btnDraw = document.getElementById('btn-ict-toggle-draw');
+      const syncDrawBtn = () => {
+        if (!btnDraw) return;
+        btnDraw.style.background = ictState.drawZones ? 'rgba(16, 185, 129, 0.18)' : 'rgba(148, 163, 184, 0.12)';
+        btnDraw.style.borderColor = ictState.drawZones ? 'rgba(16, 185, 129, 0.4)' : 'rgba(148, 163, 184, 0.3)';
+        btnDraw.style.color = ictState.drawZones ? '#34d399' : '#94a3b8';
+        btnDraw.textContent = ictState.drawZones ? '👁️ OB/FVG' : '🙈 Ẩn OB';
+      };
+      syncDrawBtn();
+
+      if (btnDraw) {
+        btnDraw.addEventListener('click', () => {
+          ictState.drawZones = !ictState.drawZones;
+          try { localStorage.setItem('hdpe_ict_draw_zones', ictState.drawZones ? 'true' : 'false'); } catch(e) {}
+          syncDrawBtn();
+          showToast(ictState.drawZones ? '👁️ Đã bật vẽ vùng OB & FVG trên chart' : '🙈 Đã ẩn vùng OB & FVG trên chart', 'info', 1800);
+        });
+      }
+
+      const btnRef = document.getElementById('btn-ict-refresh');
+      if (btnRef) {
+        btnRef.addEventListener('click', () => {
+          showToast('⚡ Đang quét lại ICT + Supertrend 4 bước...', 'info', 1800);
+          runMtfTopDownAnalysis(true);
+        });
+      }
+
+      const btnApply = document.getElementById('btn-ict-apply-setup');
+      if (btnApply) btnApply.addEventListener('click', applyIctSetupToMainChart);
+
+      const btnCopy = document.getElementById('btn-ict-copy-setup');
+      if (btnCopy) {
+        btnCopy.addEventListener('click', () => {
+          if (!ictState.setup) return;
+          const s = ictState.setup;
+          const fmtP = typeof formatAssetPrice === 'function' ? formatAssetPrice : (v) => Number(v).toFixed(2);
+          const txt = `⚡ [ICT + SUPERTREND · ${getAssetSymbolLabel()}] ${s.action} (${ictState.score}/4)\n` +
+            `1️⃣ H1 Supertrend: ${ictState.dir === 1 ? '🟢 TĂNG' : '🔴 GIẢM'}\n` +
+            `2️⃣ M15 Cấu trúc: ${ictState.step2?.text || '--'}\n` +
+            `3️⃣ M5 Vùng chờ (${s.zoneTag}): ${s.entryStr}\n` +
+            `4️⃣ Nến M5: ${ictState.step4?.statusText || '--'}\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `• Entry: $${fmtP(s.entry, 2)}\n` +
+            `• SL: $${fmtP(s.sl, 2)}\n` +
+            `• TP1: $${fmtP(s.tp1, 2)} | TP2: $${fmtP(s.tp2, 2)} (R:R 1:${s.rr})`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => {
+              showToast('📋 Đã copy tín hiệu ICT + Supertrend 4 bước!', 'success', 2200);
+            }).catch(() => {});
+          }
+        });
+      }
+    }
+
+    initIctSupertrendEngine();
     initBtcChillUI();
     syncAssetUIState();
     initMtfEngine();
